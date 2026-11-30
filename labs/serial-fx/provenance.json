@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "baseline": "1bf0ad598471b7158ef76e836e0aa4dca0464b26",
+  "globalVersion": "0.3.0",
+  "globalPinSha256": "12a30fa547017f695921aceedbf9dc8bbc423c931ccbbd517c0d20689f8620e5",
+  "files": {
+    "labs/serial-fx/core.js": "5ba472335db818900138ba988c4e2d12b9c956e73bd1b152a2077c42a2a041d3",
+    "labs/serial-fx/index.html": "65a2f34dd91e89fced09d66a05fa68c607e6b954b016b55fcea51c05dd7972dd",
+    "labs/serial-fx/plan.js": "ab7638ae818f0d0d1643c80ddf9d8771d4ffbdee0077f33bee9569042d3a543c",
+    "labs/serial-fx/source.js": "5cc1b4020d567cd68767fbf9637dba7cebbdbdd6c6191b4a38904a844d4eb8cc",
+    "labs/serial-fx/ui.js": "56542b0cea5e02d6b0cad5224aeece04a8a96c316dd65422d67bf90232b88e0e"
+  }
+}

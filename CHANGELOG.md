@@ -2,6 +2,13 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
+## Unreleased — INDEX Benchmark 0.4.0 CANDIDATE
+
+- Consolidated Global and Serial FX acquisition interfaces into browser-local INDEX Benchmark; Single, Paired FX, Standard, Global, Serial FX and trusted local A/B modes.
+- Preserved the original acquisition kernels and 1,156 accepted Intel reference records; added lightweight per-revision performance summaries and details to shared tool pages.
+- Removed the proposed community submission infrastructure. Official dataset updates remain explicit offline maintainer operations. Updated privacy disclosure for local journal and voluntary exports.
+- Pending: native browser/HTTPS UI and final comparative M5 validation. Platform version and creative modules unchanged; no release or deployment.
+
 ## [0.22.1] — 2026-11-25 (Playground Refinements)
 
 - Fixed ImageBitmap generator vertical orientation in WebGL2 composition without changing FX orientation.

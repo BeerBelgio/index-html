@@ -741,6 +741,7 @@
       els.category.parentElement.dataset.label=els.category.selectedOptions[0].textContent;
       populatePicker(runtime.data.tools.filter(t=>t.toolType===tool.toolType),tool.slug);
       renderEditorial(tool);
+      window.IndexToolPerformance?.show(tool);
     } else {
       document.title = `INDEX HTML - ${tool.name}`;
     }

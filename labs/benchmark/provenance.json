@@ -1,0 +1,21 @@
+{
+  "version": "0.4.0",
+  "baseline": "1bf0ad598471b7158ef76e836e0aa4dca0464b26",
+  "files": {
+    "labs/benchmark/index.html": "38a47d63825cb180b8ff1f8949edf54da8541a0a198b3f85c01a58364410a423",
+    "labs/benchmark/experiment.html": "1d8c70ab97bd1c8366e63197fd8310b58e0e9558d36d82debeb8ec76302324d8",
+    "labs/benchmark/benchmark-ui.js": "892df44cd79c5d7844d256bacacbd83a3333c6e09900bbc44fecd7d84148d37d",
+    "labs/benchmark/experiment.js": "d02e132e2862d0a2cf7d438f3781f8f39cdac8b1507d736a7cb0c0632893369d",
+    "labs/benchmark/home.js": "a9199f2930730f66f6025139a4856c8c9e9617949f1f39d80208ec0cbe22922c",
+    "labs/benchmark/serial-ui.js": "ee25760fbde5e5371819e933b04ca3d2331c91a7de2163b60d1abfa1985fb000",
+    "labs/benchmark/serial.html": "3108a727b555ac6fbee2412eb4b994edc8cff66aca695a80212dd85709faa3d8",
+    "labs/benchmark/controller.js": "40c126e98c34c6a78f0eebd356865cb078d71c05524e29b0872cdeaf43cc212a",
+    "labs/benchmark/protocol-extension.js": "874fed1e35bc1b1000b0679e1bde8c3c45db9b5fa5274bf2c319a2948186ca77",
+    "labs/benchmark/data.js": "4486e78a406f00dca0ba2edd2999c1338de6913039619505ce418977afea718e",
+    "labs/benchmark/integrity.js": "7ebb83d34b79489019631754016b7db015595bc626ad839203d561ae404f7ee5",
+    "labs/benchmark/policy.js": "47e6e506b2bf85c55237d77cf685847bc68a1fb00f060ed35e27720ddf9592b8",
+    "labs/benchmark/benchmark.html": "dae3a261a4ea664ef8915345e53026a9d41b4cbc37d4347d897ef807adf912a4",
+    "performance/README.md": "958520b53b0bf7dea467cfc5d278a4fd8d2725d82962e9b6860f2f752da202bb",
+    "performance/dataset.json": "ae8647d2b39355954e4ad269d4ace62e02d4e855c0e3a12262ca5cdef028a64f"
+  }
+}

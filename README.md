@@ -30,6 +30,12 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 - Developers integrating a host should use the [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md) for manifests and rendering. Host communication transports remain integration-specific; no cross-host wire protocol is frozen yet.
 - Tool paths, identifiers, categories, editorial copy and lineage are recorded in [`data/tools.json`](data/tools.json). Parameters and defaults must be read from the HTML manifest.
 
+## INDEX Benchmark — 0.4.0 CANDIDATE
+
+The [benchmark](labs/benchmark/) consolidates the earlier local Global and Serial FX laboratories into a static browser-local interface. Single, Paired FX, Standard, Global and Serial FX modes require no account or result submission service. Experimental A/B requires a separate trusted local installation. The public website has no automatic contribution or dataset write path.
+
+[Performance evidence and maintainer workflow](performance/README.md): 1,156 accepted compact records, 58 exact tool revisions, versioned derived summaries and explicit owner-only offline import. The reference baseline is Intel; final native M5 and public HTTPS UI validation are pending. The benchmark version is independent from platform release 0.22.1. This candidate is not a release or deployment.
+
 ## Project structure
 
 - `<tool-slug>/`: canonical current HTML, optional older version files, and tool-specific `README.md`.
