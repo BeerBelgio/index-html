@@ -15,7 +15,7 @@
     "labs/benchmark/integrity.js": "7ebb83d34b79489019631754016b7db015595bc626ad839203d561ae404f7ee5",
     "labs/benchmark/policy.js": "47e6e506b2bf85c55237d77cf685847bc68a1fb00f060ed35e27720ddf9592b8",
     "labs/benchmark/benchmark.html": "dae3a261a4ea664ef8915345e53026a9d41b4cbc37d4347d897ef807adf912a4",
-    "performance/README.md": "958520b53b0bf7dea467cfc5d278a4fd8d2725d82962e9b6860f2f752da202bb",
-    "performance/dataset.json": "ae8647d2b39355954e4ad269d4ace62e02d4e855c0e3a12262ca5cdef028a64f"
+    "performance/README.md": "79c779abfcf17296ed99081675a33bd481f1b12445845c35bdb08fd5e1b81b6c",
+    "performance/dataset.json": "f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1"
   }
 }
