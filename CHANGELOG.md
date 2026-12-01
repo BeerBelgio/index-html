@@ -2,13 +2,13 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
-## Unreleased — INDEX Benchmark 0.4.0 CANDIDATE
+## [0.23.0] — 2026-12-01 (OpenMosh FX & INDEX Benchmark)
 
-- Consolidated Global and Serial FX acquisition interfaces into browser-local INDEX Benchmark; Single, Paired FX, Standard, Global, Serial FX and trusted local A/B modes.
-- Preserved the original acquisition kernels and 2,308 accepted Intel and Apple M5 reference records; added lightweight per-revision performance summaries and details to shared tool pages.
-- Removed the proposed community submission infrastructure. Official dataset updates remain explicit offline maintainer operations. Updated privacy disclosure for local journal and voluntary exports.
-- Accepted both 980-job Global and 172-job Serial matrices on Intel and Apple M5. FX classes (26/9/2/1) use paired GPU p95 maxima; generator classes (8/2/4/6) use mean JS pipeline p95. See `performance/COMPARISON.md`.
-- Pending: final native browser UI and public HTTPS validation. Platform version and creative modules unchanged; no release or deployment.
+- Added 38 MIT-licensed OpenMosh FX adapted by zivavu, independent FX catalogue, integrated previews and Playground layer selection. Preserved all upstream exports and the 20 original generators.
+- Added INDEX Benchmark 0.4.0: graphical Reference Dataset, Classic+, Serial FX and trusted local A/B, local journal and voluntary exports. Global uses separately approved 3s and 8s phases.
+- Published 2,308 accepted reference records from Intel and Apple M5, per-revision performance classes and lazy tool details. No community uploads or backend. Owner-only offline dataset updates.
+- Unified site navigation, shortened homepage copy and aligned platform/build and generator-only Download All metadata without changing the historical catalogue bytes.
+- Validation: #17 and #18 CI passed, #19 integration gate 92/92 (including Chromium journal/export and A/B setup), native reference matrices and Intel visual review accepted. Original acquisition kernels, pins and dataset preserved. CF-001 remains open; broad browser/GPU parity, native 4K and Bridge FX compatibility are not certified.
 
 ## [0.22.1] — 2026-11-25 (Playground Refinements)
 

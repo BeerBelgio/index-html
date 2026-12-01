@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/index-benchmark-0.4.0-20261130
+      - chore/release-0.23.0-20261201
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +46,17 @@ jobs:
           node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/benchmark-integration.html "$RUNNER_TEMP/index-benchmark-result.html" "$browser"
           node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab-result.html" "$browser"
           git diff --exit-code
+      - name: Published HTTPS read-only initialization (pre-promotion)
+        if: github.ref_name == 'chore/release-0.23.0-20261201'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          base=https://beerbelgio.github.io/index-html/labs/benchmark/
+          node tests/benchmark-public-https.mjs "$base" "$RUNNER_TEMP/index-public-reference.html" "$browser"
+          node tests/benchmark-public-https.mjs "${base}benchmark.html" "$RUNNER_TEMP/index-public-classic.html" "$browser"
+          node tests/benchmark-public-https.mjs "${base}serial.html" "$RUNNER_TEMP/index-public-serial.html" "$browser"
+          node tests/benchmark-public-https.mjs "${base}experiment.html" "$RUNNER_TEMP/index-public-ab.html" "$browser"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -54,4 +66,5 @@ jobs:
             ${{ runner.temp }}/index-ab-result.html
             ${{ runner.temp }}/index-main-http.log
             ${{ runner.temp }}/index-ab-http.log
+            ${{ runner.temp }}/index-public-*.html
           retention-days: 7

@@ -1,4 +1,4 @@
-# INDEX Benchmark 0.4.0 CANDIDATE
+# INDEX Benchmark 0.4.0 FINAL
 
 Public, browser-local performance testing. No result submission endpoint, backend, tracking or public write path. Single, Paired FX, Standard (196 jobs), Global (two separate 980-job matrices, 3 s then 8 s), Serial FX (172 jobs) and trusted local Experimental A/B. The last mode requires a separate loopback installation; never run untrusted HTML on the public origin. No automatic benchmarks. Use a visible, unchanged tab and export results before clearing local browser data.
 
@@ -18,4 +18,4 @@ To update official evidence, review the full report and manifest first; use `nod
 
 ## Gates
 
-Candidate only. Intel and M5 native matrices accepted on the pinned acquisition kernels; final consolidated UI on real browsers and actual Pages HTTPS remain pending. Historical global and serial acquisition engines preserved byte-for-byte, including original base commit/tree pins. Site presentation and reference dataset may change without rewriting that historical pin. No Bridge or creative code changes.
+Intel and M5 native reference matrices accepted on the pinned acquisition kernels. The maintainer accepted the consolidated UI on Intel; the integration gate passed 92/92 checks, including one real Chromium software-rendered single job, journal reopening, export and isolated A/B initialization. This does not certify exhaustive native execution or A/B performance. Platform release metadata is separate from the byte-pinned historical generator catalogue (`project.releaseBuild` 0.22.1). Historical global and serial acquisition engines preserved byte-for-byte, including original base commit/tree pins. Site presentation and reference dataset may change without rewriting that historical pin. No Bridge or creative code changes.
