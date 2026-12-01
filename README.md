@@ -1,12 +1,13 @@
 # INDEX HTML
 
 **CREATIVE CODE FOR VISUAL SYSTEMS**  
-An independently developed, source-available collection of 20 standalone HTML visual tools by BeerBelgio.
+An independently developed, source-available visual tool ecosystem by BeerBelgio: 20 original HTML generators and 38 OpenMosh effects, a five-layer Playground and a browser-local Benchmark.
 
 - **Website:** https://beerbelgio.github.io/index-html/
 - **Playground:** https://beerbelgio.github.io/index-html/playground.html
 - **Repository:** https://github.com/BeerBelgio/index-html
-- **Current platform release:** `0.22.1` (WebGL2 orientation fix, safer HTML imports and clearer Playground diagnostics; generator contract v1.0 unchanged).
+- **Current platform build:** `0.23.0` (OpenMosh FX library and INDEX Benchmark 0.4.0). The generator contract v1.0 remains unchanged.
+- **Benchmark:** https://beerbelgio.github.io/index-html/labs/benchmark/
 
 ## What INDEX is
 
@@ -18,7 +19,7 @@ INDEX Playground is a five-layer browser environment for loading catalog or loca
 
 The canonical manifest is `window.INDEX_TOOL`, with `indexDraw(state, hostContext)` and `indexResize(width, height)` for generator tools. Each manifest declares `role`, `toolId`, `capabilities`, controls and defaults. See [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md).
 
-All 20 generators also expose a Sketch-compatible *derived mirror* (`SKETCH_TOOL`, `sketchDraw`, `sketchResize`) inside the same HTML. INDEX provides backwards compatibility for legacy Sketch manifests; new development uses INDEX as the source of truth. The current 20 generators require either Canvas2D or WebGL1; host capabilities determine support. The Playground includes an experimental `fragment-webgl2` FX API for local multipass and per-instance GPU history ([provisional FX documentation](docs/labs/FX-WEBGL2-PROVISIONAL-API.md)); this FX contract is **not frozen**, is not proven numerically equivalent to Bridge, and does not claim OpenMosh compatibility. Two-input compositors and direct audio-driven engines remain future work.
+All 20 generators also expose a Sketch-compatible *derived mirror* (`SKETCH_TOOL`, `sketchDraw`, `sketchResize`) inside the same HTML. INDEX provides backwards compatibility for legacy Sketch manifests; new development uses INDEX as the source of truth. The current 20 generators require either Canvas2D or WebGL1; host capabilities determine support. The Playground includes an experimental `fragment-webgl2` FX API for local multipass and per-instance GPU history ([provisional FX documentation](docs/labs/FX-WEBGL2-PROVISIONAL-API.md)); this FX contract is **not frozen**, is not proven numerically equivalent to Bridge, and supports the 38 specifically adapted OpenMosh exports; compatibility with other OpenMosh versions, arbitrary FX or Bridge is not certified. Two-input compositors and direct audio-driven engines remain future work.
 
 The tool's color `hostContext.colorOpacity` values range from 0 to 1 without consuming numeric parameter slots. The INDEX schema itself is not limited by the present 12-parameter/4-color Bridge UI.
 
@@ -30,13 +31,17 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 - Developers integrating a host should use the [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md) for manifests and rendering. Host communication transports remain integration-specific; no cross-host wire protocol is frozen yet.
 - Tool paths, identifiers, categories, editorial copy and lineage are recorded in [`data/tools.json`](data/tools.json). Parameters and defaults must be read from the HTML manifest.
 
-## INDEX Benchmark — 0.4.0 CANDIDATE
+## OpenMosh FX
+
+38 standalone effects adapted and exported by [zivavu](https://github.com/zivavu) from [OpenMosh](https://github.com/zivavu/OpenMosh), preserved under MIT with upstream notices. They have their own catalogue and can be previewed, downloaded individually and loaded into the Playground. Download All remains a generator-only bundle.
+
+## INDEX Benchmark — 0.4.0 FINAL
 
 <img src="labs/benchmark/wordmark.svg" alt="INDEX Benchmark" width="640">
 
 The [benchmark](labs/benchmark/) consolidates the earlier local Global and Serial FX laboratories into a static browser-local interface. Single, Paired FX, Standard, Global and Serial FX modes require no account or result submission service. Experimental A/B requires a separate trusted local installation. The public website has no automatic contribution or dataset write path.
 
-[Performance evidence and maintainer workflow](performance/README.md): 2,308 accepted compact records from Intel and Apple M5, 58 exact tool revisions, versioned derived summaries and explicit owner-only offline import. Both native matrices are accepted; final browser UI and public HTTPS validation remain pending. The benchmark version is independent from platform release 0.22.1. This candidate is not a release or deployment.
+[Performance evidence and maintainer workflow](performance/README.md): 2,308 accepted compact records from Intel and Apple M5, 58 exact tool revisions, versioned derived summaries and explicit owner-only offline import. Both native matrices are accepted. Maintainer visual review on Intel and the 92-check integration gate passed, including a software-rendered Chromium smoke, persistent journal and isolated A/B initialization. The benchmark version is independent from the platform build. Reference evidence is unchanged.
 
 ## Project structure
 
@@ -44,7 +49,7 @@ The [benchmark](labs/benchmark/) consolidates the earlier local Global and Seria
 - `data/tools.json`: editorial catalog, file paths and stable tool identity metadata.
 - `assets/`: site UI, scripts, styles, artwork and bundled fonts.
 - `docs/THIRD_PARTY_NOTICES.md`: creative lineage and third-party credits.
-- `data/fx.json`: independent editorial FX catalogue, integration candidate; technical parameters and shaders remain in the HTML exports.
+- `data/fx.json`: independent editorial FX catalogue; technical parameters and shaders remain in the HTML exports.
 - `openmosh-fx/`: effects exported from OpenMosh for the WebGL2 FX path (MIT, generated; see its `README.md`).
 - `LICENSE.md`: repository-level licensing summary (kept at root for discoverability).
 - `index.html`, `tool.html`, `about.html`, `playground.html`: public site pages.
@@ -66,6 +71,10 @@ The INDEX-native migration was based on successful user testing of 20 generators
 The WebGL2 compositor, local FX loader and history passed automated Chromium software-WebGL regression tests. The maintainer also confirmed five functional/visual checks on a native M5 on 2026-11-21 (desktop Tool header, layer selection, ON/OFF/CLEAR, opacity and generator/FX import). This targeted smoke test does not establish exhaustive native M5/Intel GPU parity, Safari/Firefox support or Bridge/OpenMosh FX compatibility. Known standalone issue [CF-001](docs/KNOWN_ISSUES.md) remains open. The twenty generator algorithms, manifests and creative defaults are unchanged in 0.22.0.
 
 For 0.22.1, the final feature baseline passed 188/188 automated Chromium regression checks (PR #14, final head). On 2026-11-25 the maintainer confirmed live orientation and import feedback/UI testing after the relevant merges. The generator algorithms, manifests and creative defaults remain unchanged. Broad native GPU/browser parity and Bridge/OpenMosh FX compatibility are not certified.
+
+For 0.23.0, PRs #16–19 preserve original OpenMosh ancestry and the 20 generator modules. The consolidated Benchmark passed 92/92 CI checks (72 Node contract/data/UI checks and 20 real Chromium checks); the accepted Intel/M5 acquisitions are separate evidence. No new native matrix or A/B performance claim. Broad browser/GPU parity and Bridge FX compatibility remain unverified; CF-001 remains open. See [integration gate](https://github.com/BeerBelgio/index-html/actions/runs/46639400224).
+
+Platform build metadata is carried by the public page `index-html-build` meta tag and used by Download All. The generator catalogue retains its historical `project.releaseBuild` (`0.22.1`) byte-for-byte because that file is a pinned acquisition dependency; it identifies the reference catalogue snapshot, not the current website build.
 
 ## License and provenance
 

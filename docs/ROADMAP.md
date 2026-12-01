@@ -1,7 +1,7 @@
 # INDEX HTML — Development roadmap
 
-**Status:** Active working reference · **Last reviewed:** 2026-11-25  
-**Current platform release:** `0.22.1`  
+**Status:** Active working reference · **Last reviewed:** 2026-12-01  
+**Current platform build:** `0.23.0`  
 **Scope:** INDEX HTML website, Playground and standalone tool ecosystem; **not** the separately versioned INDEX-HTML Bridge.
 
 This roadmap records approved directions and open technical questions. It is **not** a release promise, schedule, frozen feature specification or change to the [INDEX Tool Contract](INDEX-TOOL-CONTRACT.md). Priorities may change after experimentation and maintainer review.
@@ -13,11 +13,12 @@ This roadmap records approved directions and open technical questions. It is **n
 - Public catalogue, tool pages, multi-layer Playground and Download All; site releases follow [Release Policy](RELEASE_POLICY.md).
 - The Playground has a WebGL2 compositing path with local HTML FX import, multipass and per-instance GPU history. The generator contract remains v1.0; the FX API and direct audio-input interfaces are **not frozen**.
 
-- Playground imports now preflight compatibility, preserve active layers on rejection and expose concise diagnostics; ImageBitmap orientation corrected. Third-party FX porting is still candidate work.
+- Playground imports now preflight compatibility, preserve active layers on rejection and expose concise diagnostics; ImageBitmap orientation corrected. 38 OpenMosh effects are integrated under MIT, with separate catalogue and preserved upstream provenance.
+- INDEX Benchmark 0.4.0 provides local-only acquisitions and a graphical reference dataset (2,308 accepted records across Intel and M5). Historical acquisition kernels and dataset remain pinned; no community collection infrastructure.
 
 ## Next work — candidates, scope not yet frozen
 
-- **INDEX-native FX:** use the available local WebGL2 Playground runtime to prototype and test new standalone FX, then verify at least one real third-party effect before considering broader compatibility or an FX contract freeze. This does not certify Bridge or OpenMosh parity.
+- **INDEX-native FX:** continue targeted tests and optimization of the integrated OpenMosh exports before considering broader compatibility or an FX contract freeze. Use trusted local A/B to investigate individual revisions; preserve reference evidence. This does not certify Bridge or OpenMosh parity.
 - **Tool development:** continue generator/FX experiments under the existing [development and FREEZE guidelines](INDEX-TOOL-CONTRACT.md), preserving quality and host-independent creative controls.
 - **Host compatibility:** validate new capabilities per host without inheriting Sketch/Bridge parameter-bank limits as native INDEX architecture.
 

@@ -26,7 +26,7 @@ def stage(source,dest,tool_id,variant):
  check(relay not in serial['files'] and relay not in pin['files'],'Unexpected active DES relay pin')
  # Match IndexGlobalProtocol.canonical over the files map (not the JSON file bytes).
  check(sha(json.dumps(pins['files'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf-8'))==serial['globalPinSha256'],'Serial/global provenance mismatch')
- excluded=('tool.html','assets/js/tool-page.js','index.html','about.html','README.md','CHANGELOG.md',relay)
+ excluded=('tool.html','assets/js/tool-page.js','index.html','about.html','README.md','CHANGELOG.md','docs/ROADMAP.md',relay)
  for manifest in ({k:v for k,v in pins['files'].items() if k not in excluded},serial['files'],pin['files']):
   for name,digest in manifest.items():
    actual=read(source,name)
@@ -36,7 +36,16 @@ def stage(source,dest,tool_id,variant):
     css=b'<link rel="stylesheet" href="labs/benchmark/site-nav.css">\n'
     check(actual.count(link)==1 and actual.count(css)==1,'Unexpected Playground navigation delta')
     restored=actual.replace(link,b'<a href="playground.html" aria-current="page">PLAYGROUND</a>',1).replace(css,b'',1)
+    # The platform version is not a creative or acquisition change; reverse only the exact meta delta.
+    old_meta=b'name="index-html-build" content="0.22.1"'
+    current_meta=re.findall(rb'name="index-html-build" content="[0-9]+\.[0-9]+\.[0-9]+"',restored)
+    check(len(current_meta)==1,'Unexpected Playground build metadata')
+    restored=restored.replace(current_meta[0],old_meta,1)
     check(sha(restored)==digest,'Pin mismatch '+name)
+   elif name=='assets/js/download-all.js' and sha(actual)!=digest:
+    # Reverse exactly the site-build packaging adapter, not arbitrary executable changes.
+    adapter="    // Site build metadata is independent of the byte-pinned reference catalogue.\n    const platformBuild = globalThis.document?.querySelector('meta[name=\"index-html-build\"]')?.content;\n    if (/^\\d+\\.\\d+\\.\\d+$/.test(platformBuild || '')) catalogue.project = {...catalogue.project, releaseBuild: platformBuild};\n"
+    adapter=adapter.encode('utf-8');check(actual.count(adapter)==1 and sha(actual.replace(adapter,b'',1))==digest,'Pin mismatch '+name)
    else:check(sha(actual)==digest,'Pin mismatch '+name)
  tools=[t for cat in ('data/tools.json','data/fx.json') for t in json.loads(read(source,cat))['tools']];t=next((x for x in tools if x['toolId']==tool_id),None);check(t,'Unknown tool ID');original=t['file'];old=sha(read(source,original));check(old==pins['files'][original],'Original revision mismatch')
  if variant is None:b=read(source,original)+b'\n<!-- INDEX Benchmark identity probe: no intended behavior change -->\n'
