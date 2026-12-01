@@ -25,6 +25,8 @@
   <meta name="twitter:image" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-favicon-og.jpg" />
   <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/tool-page.css?v=0220-fx-int03" />
+  <link rel="stylesheet" href="assets/css/tool-performance.css?v=benchmark04" />
+<link rel="stylesheet" href="labs/benchmark/site-nav.css">
 </head>
 <body>
   <div id="standard-page">
@@ -36,6 +38,7 @@
 
       <div class="tool-switcher" id="tool-switcher">
         <a class="tool-playground-link" href="playground.html">PLAYGROUND</a>
+        <a class="tool-playground-link" href="labs/benchmark/">BENCHMARK</a>
         <span class="tool-switcher-label">CHANGE TOOL</span>
         <span class="tool-category-shell" data-label="GENERATORS"><select id="tool-category" aria-label="Tool category"><option value="generator">GENERATORS</option><option value="effect">FX</option></select></span>
         <button id="tool-picker-button" class="tool-picker-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tool-picker-menu">
@@ -109,6 +112,8 @@
           <div id="parameters" class="parameters-list"></div>
         </article>
 
+        <article class="content-card" id="tool-performance" aria-label="Performance" hidden></article>
+
         <article class="content-card">
           <p class="section-kicker">LINEAGE</p>
           <div id="lineage"></div>
@@ -160,6 +165,7 @@
   <script src="assets/js/playground-import-preflight.js?v=fx-int01"></script>
   <script src="assets/js/playground-webgl2-lab.js?v=fx-webgl2-bitmapflip-01"></script>
   <script src="assets/js/index-fx-preview.js?v=fx-int02"></script>
-  <script src="assets/js/tool-page.js?v=fx-int03"></script>
+  <script src="assets/js/tool-performance.js?v=benchmark04-m5"></script>
+  <script src="assets/js/tool-page.js?v=fx-int03-benchmark04"></script>
 </body>
 </html>

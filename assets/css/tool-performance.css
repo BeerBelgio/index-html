@@ -1,0 +1,23 @@
+/* CB-02 scoped to one content card. Inherit INDEX typography. */
+#tool-performance[hidden]{display:none}
+#tool-performance .perf-content{display:grid;gap:14px;min-width:0}
+#tool-performance .perf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#tool-performance .perf-stat{display:flex;flex-direction:column;gap:5px;min-width:0}
+#tool-performance .perf-stat strong{font-size:clamp(20px,3vw,32px);line-height:1.15;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#tool-performance .perf-label,#tool-performance .perf-note,#tool-performance .perf-scale-label{font-size:12px;line-height:1.5;margin:0}
+#tool-performance .perf-note{opacity:.82}
+#tool-performance .perf-scale{display:grid;grid-template-columns:35fr 30fr 35fr 20fr;height:8px;position:relative;margin-top:8px}
+#tool-performance .perf-band{background:var(--perf-color)}
+#tool-performance .perf-light{--perf-color:#397e65} #tool-performance .perf-moderate{--perf-color:#778b43} #tool-performance .perf-heavy{--perf-color:#aa6a21} #tool-performance .perf-intensive{--perf-color:#aa4542}
+#tool-performance .perf-stat strong{color:var(--perf-color,inherit)}
+#tool-performance .perf-scale i{position:absolute;top:-7px;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
+#tool-performance .perf-details{border-top:1px solid currentColor;padding-top:12px;min-width:0}
+#tool-performance .perf-details summary{cursor:pointer;font-size:13px;font-weight:500;line-height:1.5}
+#tool-performance .perf-filters{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+#tool-performance .perf-filter{display:flex;flex-direction:column;gap:4px;font-size:12px}
+#tool-performance select{font:inherit;color:inherit;background:transparent;padding:6px;border:1px solid currentColor;max-width:100%}
+#tool-performance .perf-table-scroll{overflow:auto;max-width:100%;margin-bottom:10px}
+#tool-performance .perf-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+#tool-performance .perf-table th,#tool-performance .perf-table td{text-align:left;padding:8px;vertical-align:top;border-bottom:1px solid #8885;white-space:nowrap}
+#tool-performance .perf-link{justify-self:start;max-width:100%;white-space:normal}
+@media(max-width:480px){#tool-performance .perf-stats{gap:8px}#tool-performance .perf-stat strong{font-size:20px}}

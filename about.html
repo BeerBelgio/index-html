@@ -26,6 +26,7 @@
   <meta name="twitter:image" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-favicon-og.jpg" />
   <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/home-page.css?v=0193" />
+<link rel="stylesheet" href="labs/benchmark/site-nav.css">
 </head>
 <body>
   <header class="home-header shell about-header">
@@ -34,6 +35,7 @@
     </a>
     <nav class="home-nav" aria-label="Main navigation">
       <a href="./#tools">TOOLS</a>
+      <a href="labs/benchmark/">BENCHMARK</a>
       <a href="https://github.com/BeerBelgio/index-html" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><img class="github-icon" src="assets/icon-github.svg" alt="" aria-hidden="true" /></a>
     </nav>
   </header>
@@ -75,6 +77,16 @@
       <p class="about-lead">Your local files stay in your browser. Nothing gets uploaded.</p>
       <div class="about-links">
         <a href="playground.html">OPEN PLAYGROUND<span class="arrow-icon" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section id="benchmark" class="about-section content-card">
+      <p class="section-kicker">INDEX BENCHMARK</p>
+      <h2>Measure. Compare. Optimize.</h2>
+      <p class="about-lead">Measure the performance of generators and FX on your own hardware, from a single tool to a full catalogue matrix. The benchmark runs in your browser, without uploading measurements or changing the official reference dataset.</p>
+      <p class="about-lead">Tool pages show owner-verified reference measurements for the exact code revision. These figures are reference observations, not a guarantee of performance on every device. Advanced serial FX and trusted local A/B testing support ongoing development.</p>
+      <div class="about-links">
+        <a href="labs/benchmark/">OPEN INDEX BENCHMARK<span class="arrow-icon" aria-hidden="true"></span></a>
       </div>
     </section>
 
@@ -152,6 +164,14 @@
         </article>
 
         <article>
+          <h3>INDEX BENCHMARK / LOCAL RESULTS</h3>
+          <p>Benchmark measurements are produced locally in your browser. INDEX does not collect, transmit or automatically publish your benchmark results. No account is required. The benchmark reads catalogue tools, reference data and test assets from this site.</p>
+          <p>Single, Standard and Global benchmark runs use local browser storage (IndexedDB) to retain results and support resuming interrupted runs. Serial FX results are held in memory until exported. You can remove saved runs by clearing this site's browser data; export anything you wish to keep first.</p>
+          <p>Full diagnostic exports can contain detailed browser and hardware information, a local machine label and sampled preview images. Compact exports omit these detailed identifiers and images. Exports are downloaded only when you request them; review them before sharing. Only maintainer-verified reference measurements are published in the official dataset.</p>
+          <p>Experimental A/B testing of trusted local code requires a separate local installation and origin. It is not executed on the public website.</p>
+        </article>
+
+        <article>
           <h3>HOSTING</h3>
           <p>The site is hosted with GitHub Pages. GitHub states that visitors’ IP addresses are logged and stored for security purposes.</p>
           <p><a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement<span class="arrow-icon" aria-hidden="true"></span></a></p>
@@ -167,7 +187,7 @@
           <p class="privacy-contact-line">Matteo Belgiovine — Turin, Italy · <a class="inline-link" href="mailto:matteo.sonodgtl@gmail.com">matteo.sonodgtl@gmail.com<span class="arrow-icon" aria-hidden="true"></span></a> · <a class="inline-link privacy-beerbelgio-link" href="https://beerbelgio.github.io/" target="_blank" rel="noopener"><span>BeerBelgio</span><img src="assets/BeerBelgio-button.svg" alt="" aria-hidden="true" /><span class="arrow-icon" aria-hidden="true"></span></a></p>
         </article>
 
-        <p class="privacy-updated">Last updated: 10 October 2026.</p>
+        <p class="privacy-updated">Last updated: 30 November 2026.</p>
       </div>
     </section>
   </main>

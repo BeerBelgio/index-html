@@ -1,0 +1,27 @@
+{
+  "version": "0.4.0",
+  "baseline": "1bf0ad598471b7158ef76e836e0aa4dca0464b26",
+  "files": {
+    "labs/benchmark/index.html": "276888f2c28ebd4de84233e7025db87feae4668ad0ea339c54e4d36713ede364",
+    "labs/benchmark/experiment.html": "9f0275ebec9104acfa81e0b1d958113891932fbbde7941cc5a14e7e18f71004b",
+    "labs/benchmark/benchmark-ui.js": "865e90f5e6e066d029e5e6d7bcf1fcf43a05baa94d41b48ac6069e958671b8eb",
+    "labs/benchmark/experiment.js": "5917d8ba86bf57254f67e453c77f4402fd0281c9e056c88a8d6eb53cbae28c55",
+    "labs/benchmark/home.js": "0a884e378d592d94b2caf6475ce00cf69debcb2bbebf93e462680561bc112f45",
+    "labs/benchmark/serial-ui.js": "f275f7714b53264080fab78fd994cad4925edb463fe2fb5021caaa9e80a385c9",
+    "labs/benchmark/serial.html": "9efab54dad7aff06017ab62530d65fde8d96e769e294bdba20c732627e96eb54",
+    "labs/benchmark/controller.js": "40c126e98c34c6a78f0eebd356865cb078d71c05524e29b0872cdeaf43cc212a",
+    "labs/benchmark/protocol-extension.js": "874fed1e35bc1b1000b0679e1bde8c3c45db9b5fa5274bf2c319a2948186ca77",
+    "labs/benchmark/data.js": "4486e78a406f00dca0ba2edd2999c1338de6913039619505ce418977afea718e",
+    "labs/benchmark/integrity.js": "7ebb83d34b79489019631754016b7db015595bc626ad839203d561ae404f7ee5",
+    "labs/benchmark/policy.js": "47e6e506b2bf85c55237d77cf685847bc68a1fb00f060ed35e27720ddf9592b8",
+    "labs/benchmark/benchmark.html": "13d0fe32cefcea82a3d5aa39bd3ce57f60d6b58cbfa83d345772069c5b0875ee",
+    "performance/README.md": "d5364e831d0077dbaf4dca9965fadde58d4048212b50f7d613c91bd6fe03837a",
+    "performance/dataset.json": "f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1",
+    "labs/benchmark/wordmark.svg": "0cd92028bfafb8df1140a4be2804b695c251066f992e421d4b8c4312a7e85bd5",
+    "labs/benchmark/shell.css": "e4eaf44fd6b0b98da8e26ed1f5f4f7ce9431aa60ab30c205f7cffa846fcf47cb",
+    "labs/benchmark/shell.js": "51564ec5f60d6aa4ae9d093c7259cdfcfe181b09e7811d123b05a012392c89e5",
+    "labs/benchmark/classic-flow.js": "ce166c1386a8363f09e5a16eb57617c1d85238d99abf2d3f9d33669132b14711",
+    "labs/benchmark/site-nav.css": "7aa99f8adc348aaad79c25ae9ead0452473da1f106c9070c39afd1b04d55a836",
+    "performance/summary.json": "8645296367034467f295c9c6de7a8dd4f64d50a054fd52d543d67721e5161192"
+  }
+}
