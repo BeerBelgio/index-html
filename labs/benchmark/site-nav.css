@@ -1,0 +1,5 @@
+/* Navigation addition only; no layout or engine changes outside headers. */
+.home-nav a[aria-current="page"]{color:var(--orange)}
+@media(max-width:900px){.home-header{gap:12px}.home-nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;column-gap:12px;row-gap:6px}}
+@media(max-width:480px){.home-header{gap:8px}.home-nav{column-gap:9px;row-gap:4px}.home-nav a{font-size:10px;letter-spacing:.04em}}
+@media(max-width:700px){.site-header .tool-switcher{flex-wrap:wrap;justify-content:flex-end}}

@@ -18,7 +18,26 @@ def stage(source,dest,tool_id,variant):
  check(not git('status','--porcelain','--untracked-files=no'),'Tracked checkout must be clean')
  names=git('ls-files','-z').decode().rstrip('\x00').split('\x00');check('labs/benchmark/provenance.json' in names and 'labs/benchmark/variant.json' not in names,'Use consolidated benchmark checkout')
  pins=json.loads(read(source,'labs/global-performance/provenance.json'));serial=json.loads(read(source,'labs/serial-fx/provenance.json'));pin=json.loads(read(source,'labs/benchmark/provenance.json'))
- for name,digest in {**{k:v for k,v in pins['files'].items() if k not in ('tool.html','assets/js/tool-page.js','index.html','about.html','README.md','CHANGELOG.md')},**serial['files'],**pin['files']}.items():check(sha(read(source,name))==digest,'Pin mismatch '+name)
+ # The retired DES relay is historical provenance, not an experiment dependency.
+ # Permit only its exact historical pin, and require it to remain absent.
+ relay='.github/workflows/signal-des-growth.yml'
+ check(relay not in names and not os.path.lexists(source/relay),'Retired DES relay must remain absent')
+ check(pins['files'].get(relay)=='768547c165220ea2ba1ac7325e7aee35ce4ba8cfb49026bb092af75065784f3c','Unexpected historical DES relay pin')
+ check(relay not in serial['files'] and relay not in pin['files'],'Unexpected active DES relay pin')
+ # Match IndexGlobalProtocol.canonical over the files map (not the JSON file bytes).
+ check(sha(json.dumps(pins['files'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf-8'))==serial['globalPinSha256'],'Serial/global provenance mismatch')
+ excluded=('tool.html','assets/js/tool-page.js','index.html','about.html','README.md','CHANGELOG.md',relay)
+ for manifest in ({k:v for k,v in pins['files'].items() if k not in excluded},serial['files'],pin['files']):
+  for name,digest in manifest.items():
+   actual=read(source,name)
+   if name=='playground.html' and sha(actual)!=digest and 'labs/benchmark/site-nav.css' in pin['files']:
+    # Only the exact navigation-only delta may differ from the historical Playground shell.
+    link=b'<a href="playground.html" aria-current="page">PLAYGROUND</a><a href="labs/benchmark/">BENCHMARK</a>'
+    css=b'<link rel="stylesheet" href="labs/benchmark/site-nav.css">\n'
+    check(actual.count(link)==1 and actual.count(css)==1,'Unexpected Playground navigation delta')
+    restored=actual.replace(link,b'<a href="playground.html" aria-current="page">PLAYGROUND</a>',1).replace(css,b'',1)
+    check(sha(restored)==digest,'Pin mismatch '+name)
+   else:check(sha(actual)==digest,'Pin mismatch '+name)
  tools=[t for cat in ('data/tools.json','data/fx.json') for t in json.loads(read(source,cat))['tools']];t=next((x for x in tools if x['toolId']==tool_id),None);check(t,'Unknown tool ID');original=t['file'];old=sha(read(source,original));check(old==pins['files'][original],'Original revision mismatch')
  if variant is None:b=read(source,original)+b'\n<!-- INDEX Benchmark identity probe: no intended behavior change -->\n'
  else:check(variant.suffix.lower()=='.html' and variant.is_file() and not variant.is_symlink(),'Trusted regular HTML required');b=variant.read_bytes()
@@ -38,7 +57,7 @@ def stage(source,dest,tool_id,variant):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',required=True,type=Path);p.add_argument('--dest',required=True,type=Path);p.add_argument('--tool',required=True);c=p.add_mutually_exclusive_group(required=True);c.add_argument('--variant',type=Path);c.add_argument('--identity-probe',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8781);a=p.parse_args();dest=a.dest.expanduser().resolve()
  try:
-  check(1024<=a.port<=65535 and a.port not in (8771,8773,8775,8779),'Use separate experiment port');stage(a.source.expanduser().resolve(),dest,a.tool,a.variant.expanduser() if a.variant else None)
+  check(1024<=a.port<=65535 and a.port not in (8771,8773,8775,8779,8783),'Use separate experiment port');stage(a.source.expanduser().resolve(),dest,a.tool,a.variant.expanduser() if a.variant else None)
   if a.serve:
    from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
    from functools import partial
