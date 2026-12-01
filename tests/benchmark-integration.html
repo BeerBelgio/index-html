@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>INDEX Benchmark integration gate</title></head>
+<body><pre id="results" data-result="PENDING"></pre><iframe id="app-frame" width="1000" height="650" title="Benchmark smoke"></iframe>
+<script>
+(async()=>{
+ 'use strict';
+ const out=document.getElementById('results'),frame=document.getElementById('app-frame');
+ let n=0;
+ const ck=(ok,name)=>{if(!ok)throw Error(name);out.textContent+='PASS '+name+'\n';n++;};
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async(fn,name,ms=18000)=>{const end=Date.now()+ms;while(Date.now()<end){if(fn())return;const status=frame.contentDocument?.getElementById('status')?.textContent||'';if(status.startsWith('BLOCKED:')&&!name.includes('blocked'))throw Error(name+': '+status);await sleep(100);}throw Error('Timeout: '+name);};
+ const open=async path=>{await new Promise((ok,bad)=>{const timer=setTimeout(()=>bad(Error('Page load timeout '+path)),10000);frame.onload=()=>{clearTimeout(timer);ok();};frame.src='../labs/benchmark/'+path;});};
+ const d=()=>frame.contentDocument,$=id=>d().getElementById(id),w=()=>frame.contentWindow;
+ const status=()=>$('status')?.textContent||'';
+ const label=()=>{$('machine').value='CI software smoke only';$('machine').dispatchEvent(new (w().Event)('input',{bubbles:true}));};
+ const modes=()=>[...d().querySelectorAll('a.cb-mode .cb-mode-title')].map(e=>e.textContent.trim()).join('|');
+ const expected='Reference Dataset|Classic+|Serial FX|A/B';
+ try{
+  const staged=(await fetch('../labs/benchmark/variant.json',{cache:'no-store'})).ok;
+  if(staged){
+   await open('experiment.html');
+   await wait(()=>status().startsWith('Staged variant verified.'),'staged A/B ready');
+   ck(modes()===expected,'staged shell and mode order');
+   ck($('run').disabled&&$('export').disabled,'A/B waits for machine label');
+   label();ck(!$('run').disabled,'trusted staged A/B enabled');
+   const variant=await(await fetch('../labs/benchmark/variant.json')).json();
+   const inv=await w().IndexGlobalRuntime.verify();
+   const plan=w().IndexCBExperiment.makePlan(inv,variant,30,[640,360]);
+   ck(plan.map(j=>j.label).join(',')==='Dry,A,B,Dry,B,A,Dry,A,B,Dry,B,A','A/B and B/A with dry controls for both FX sources');
+  }else{
+   await open('index.html');
+   await wait(()=>$('ref-content')&&!$('ref-content').hidden&&$('ref-filter-status').textContent==='58 of 58 tools','reference dashboard');
+   ck(modes()===expected,'reference first, four shared selectors');
+   ck($('ref-records').textContent==='2,308'&&$('ref-tools').textContent==='58'&&$('ref-machines').textContent==='2','accepted dataset coverage');
+   ck([...$('ref-chart').querySelectorAll('.cb-chart-total')].map(e=>e.textContent).join(',')==='34,11,6,7','approved class distribution');
+   $('ref-chart').querySelector('button').click();
+   ck($('ref-filter-status').textContent==='34 of 58 tools · Light','chart class filter');
+   d().querySelector('[data-ref-kind="effect"]').click();
+   ck($('ref-filter-status').textContent==='26 of 58 tools · Light','family filter');
+   $('ref-clear-class').click();$('ref-search').value='openmosh-grain';$('ref-search').dispatchEvent(new (w().Event)('input',{bubbles:true}));
+   ck($('ref-filter-status').textContent==='1 of 58 tools','search exact Grain ID');
+   await open('benchmark.html');
+   await wait(()=>status().startsWith('Integrity PASS'),'Classic+ integrity');
+   ck(modes()===expected&&$('single').disabled&&$('global').disabled&&$('standard').disabled,'Classic+ initial gates');
+   label();await wait(()=>!$('single').disabled&&!$('software').disabled,'label qualification');
+   ck($('global').disabled&&$('standard').disabled,'matrix blocked without approved pilots');
+   $('family').value='generator';$('family').dispatchEvent(new (w().Event)('change',{bubbles:true}));
+   $('tool').value='IDX-001';$('resolution').value='640x360';$('fps').value='30';$('duration').value='3';
+   await wait(()=>!$('single').disabled,'single ready');
+   ck($('tool').value==='IDX-001','one generator selected');
+   $('single').click();
+   await wait(()=>status().startsWith('COMPLETE')&&!$('export').disabled,'single software-rendered smoke complete',20000);
+   const store=await w().IndexGlobalStore.open(),runs=await store.runs(),run=runs.find(r=>r.mode==='single');
+   ck(runs.length===1&&run?.plan.length===1&&run.settings.durationSeconds===3,'one smoke run only');
+   const report=await w().IndexGlobalController.exportData(store,run),parsed=JSON.parse(report.json);
+   ck(parsed.completion.PASS===1&&parsed.attempts.length===1&&parsed.attempts[0].measurement.cleanup==='PASS','real IndexedDB attempt and export');
+   ck(report.manifest.includes(await w().IndexGlobalProtocol.hash(report.json)),'export SHA-256 manifest');
+   await open('benchmark.html');
+   await wait(()=>status().startsWith('Integrity PASS'),'Classic+ reopened');
+   $('saved').value=run.runId;$('saved').dispatchEvent(new (w().Event)('change',{bubbles:true}));
+   await wait(()=>!$('export').disabled,'persisted run reopened');
+   ck($('counts').textContent.includes('PASS 1'),'journal survives navigation');
+   await open('serial.html');
+   await wait(()=>status().startsWith('Integrity PASS'),'Serial FX integrity');
+   ck(modes()===expected&&$('pilot').disabled&&$('matrix').disabled,'Serial FX initial gates');
+   label();ck(!$('pilot').disabled&&$('matrix').disabled&&$('export').disabled,'Serial requires pilot approval');
+   await open('experiment.html');
+   await wait(()=>status().startsWith('BLOCKED: No staged variant'),'blocked A/B without staging');
+   ck(modes()===expected&&$('app')&&!$('app').hidden&&$('run').disabled&&$('export').disabled,'unstaged A/B visible and fail closed');
+  }
+  out.textContent+='TOTAL '+n+' PASS (software smoke only; not reference evidence)\n';out.dataset.result='PASS';
+ }catch(e){out.textContent+='FAIL '+e.message+'\n';out.dataset.result='FAIL';}
+})();
+</script></body></html>
