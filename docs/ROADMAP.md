@@ -1,6 +1,6 @@
 # INDEX HTML — Development roadmap
 
-**Status:** Active working reference · **Last reviewed:** 2026-12-01  
+**Status:** Active working reference · **Last reviewed:** 2026-12-02  
 **Current platform build:** `0.23.0`  
 **Scope:** INDEX HTML website, Playground and standalone tool ecosystem; **not** the separately versioned INDEX-HTML Bridge.
 
@@ -17,6 +17,8 @@ This roadmap records approved directions and open technical questions. It is **n
 - INDEX Benchmark 0.4.0 provides local-only acquisitions and a graphical reference dataset (2,308 accepted records across Intel and M5). Historical acquisition kernels and dataset remain pinned; no community collection infrastructure.
 
 ## Next work — candidates, scope not yet frozen
+
+- **INDEX-BG-001 — Background base (owner-approved direction, exploratory):** optional opaque solid colour below L1–L5, outside the five-slot budget; OFF by default. Explore an internal constant source using the unchanged pinned compositor before deciding whether a separate live framebuffer-clear revision is necessary. Preserve INDEX Benchmark 0.4.0, historical acquisition evidence and rollback. See [exploratory mandate](labs/INDEX-BG-001.md). Target platform 0.24.0 is a proposal, not a released version. Bridge integration is independently governed.
 
 - **INDEX-native FX:** continue targeted tests and optimization of the integrated OpenMosh exports before considering broader compatibility or an FX contract freeze. Use trusted local A/B to investigate individual revisions; preserve reference evidence. This does not certify Bridge or OpenMosh parity.
 - **Tool development:** continue generator/FX experiments under the existing [development and FREEZE guidelines](INDEX-TOOL-CONTRACT.md), preserving quality and host-independent creative controls.

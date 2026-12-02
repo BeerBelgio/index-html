@@ -1,0 +1,38 @@
+name: INDEX BG B0 exploration
+on:
+  push:
+    branches:
+      - study/index-bg-001-20261202
+permissions:
+  contents: read
+jobs:
+  bg-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check frozen renderer and dataset
+        run: |
+          echo 'b76950573e1261f9f4e49d169eb47a2a30b6c737b7e14cc2f095155509786258  assets/js/playground-webgl2-lab.js' | sha256sum -c -
+          echo 'f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1  performance/dataset.json' | sha256sum -c -
+      - name: Isolated real Chromium BG oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/bg-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/index-bg-exploration.html "$RUNNER_TEMP/bg-result.html" "$browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-bg-b0-evidence
+          path: |
+            ${{ runner.temp }}/bg-result.html
+            ${{ runner.temp }}/bg-http.log
+          retention-days: 7
