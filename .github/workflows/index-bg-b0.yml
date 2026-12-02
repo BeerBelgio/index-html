@@ -28,6 +28,16 @@ jobs:
           sleep 1
           if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
           node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/index-bg-exploration.html "$RUNNER_TEMP/bg-result.html" "$browser"
+      - name: B1 paired pilot smoke (software only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8780 --bind 127.0.0.1 >"$RUNNER_TEMP/bg-pilot-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8780/tests/index-bg-pilot-smoke.html "$RUNNER_TEMP/bg-pilot-result.html" "$browser"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,4 +45,6 @@ jobs:
           path: |
             ${{ runner.temp }}/bg-result.html
             ${{ runner.temp }}/bg-http.log
+            ${{ runner.temp }}/bg-pilot-http.log
+            ${{ runner.temp }}/bg-pilot-result.html
           retention-days: 7

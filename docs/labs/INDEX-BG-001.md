@@ -58,3 +58,9 @@ The test owns only synthetic in-memory sources/FX and does not import owner meas
 
 No production Playground, catalogue, acquisition kernels, pin files, data, Bridge, DES relay, licence, release tag or main writes during B0. No automatic merge. The study PR stays draft at review. Historical documents remain historical; report actual evidence and uncertainty.
 
+
+## 7. B0 receipt and B1 native pilot — 2026-12-02
+
+B0 exact head `fa8f77e21f6f3a6b9e58eaa15c5b00765b8bf107`: [25/25 PASS](https://github.com/BeerBelgio/index-html/actions/runs/46850515007). Frozen renderer and dataset SHA checks passed. Constant 1×1 source is functionally viable with unchanged compositor; no native overhead conclusion yet. Owner GO to continue with B1.
+
+B1 pilot: `labs/bg-study/`, loopback only. No production UI or full acquisition. Static semitransparent deterministic source, exact Mirror v1.0 shader (SHA-256 `9a9b81f53cdc3bdf9f598f2e09ecd5386b2a91fafa72ae851bcd55bc444391de`), dry and Mirror scenes. 1280×720 and 1920×1080 at 30/60 target slots, OFF/ON/ON/OFF per scene, 8 warmups and 3 measured seconds per window, 32 windows per machine. Same renderer/fixture state across adjacent pairs, one unchanged upload texture; no generated source work timed. CPU submission wall time and asynchronous GPU composite p95 are distinct, not source/full pipeline or display FPS. Check actual renderer (software backends rejected), query coverage/disjoint, cadence, consistency across order, cleanup and texture estimate. GPU timing unavailable is unknown, never zero. Stop on hidden tab, partial export retained. CI smoke is deliberately a separate mode (4 windows, 320×180, 400ms), not native evidence. No automatic selection of architecture. Review both native JSON exports and SHA-256 manifests before B2; if cost inconclusive, repeat only affected configuration or propose direct-clear study.
