@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><base href="../../"><title>INDEX BG — B1 paired native pilot</title>
+<style>body{font:15px system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#222;background:#faf7f0}h1{font-size:1.6rem}button,select{font:inherit;padding:.5rem}#surface{position:relative;width:min(100%,640px);aspect-ratio:16/9;background:#222}#legacy{width:100%;height:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}label{display:inline-block;margin:.5rem}progress{width:100%}</style></head>
+<body><h1>INDEX-BG-001 · B1 native pilot</h1>
+<p>OFF / ON / ON / OFF · 720p &amp; FHD · 30 / 60 FPS · dry and Mirror · 32 short windows. Same source and runtime. Local only. No official dataset writes. Keep this tab visible and close other GPU-intensive work.</p>
+<label>Machine <select id="machine"><option value="">Select…</option><option>Intel UHD 630</option><option>Apple M5</option></select></label>
+<button id="run" disabled>RUN B1</button> <button id="stop" disabled>STOP</button> <button id="export" disabled>EXPORT JSON</button>
+<p id="status" role="status">Verifying origin and frozen source…</p><progress id="progress" max="32" value="0"></progress>
+<div id="surface"><canvas id="legacy"></canvas><div id="end" hidden></div></div><pre id="results"></pre>
+<script src="assets/js/playground-webgl2-lab.js"></script><script src="labs/fx-qa-core.js"></script><script src="labs/bg-study/pilot.js"></script></body></html>
