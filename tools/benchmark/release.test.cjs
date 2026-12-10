@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(roo
 const version='0.25.0',bench='0.4.0 FINAL',hash=b=>createHash('sha256').update(b).digest('hex');
 let n=0;const ck=(ok,name)=>{assert(ok,name);console.log('PASS '+name);n++;};
 (async()=>{
- for(const page of ['index.html','about.html','tool.html','playground.html'])assert.equal((read(page).toString().match(/name="index-html-build" content="0\.24\.0"/g)||[]).length,1,page);
+ for(const page of ['index.html','about.html','tool.html','playground.html'])assert.equal((read(page).toString().match(/name="index-html-build" content="0\.25\.0"/g)||[]).length,1,page);
  ck(true,'all four platform build labels aligned');
  for(const page of ['index','benchmark','serial','experiment'])assert(read('labs/benchmark/'+page+'.html').toString().includes(bench),page);
  ck(true,'all four benchmark release labels aligned');
