@@ -1,5 +1,7 @@
 # Editorial audit — findings and non-changes
-10 December 2026 · Owner review
+10 December 2026 · First-candidate technical audit (historical)
+
+**Current dispositions:** the owner-reviewed workbook supersedes the proposed wording below. See [owner-review.json](owner-review.json) for the exact accepted/rejected decisions and residual issues. No historical technical observation is erased; retained figurative short texts and the drift_bpm comment are not new technical assertions.
 
 All issues below concern documentation, interpretation or potential follow-up. No shader, algorithm, manifest or identity correction is made. Original personal wording involved in generator technical corrections is retained in generator-corrections.json.
 

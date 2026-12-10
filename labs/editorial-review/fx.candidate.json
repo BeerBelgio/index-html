@@ -26,16 +26,16 @@
       ],
       "copy": {
         "short": "A smooth Gaussian blur.",
-        "about": "Take the sharp edges out of the picture without moving its overall geometry. Fine lines soften into a wash, while broad colour areas survive; a useful way to make a busy layer sit further back in a composition.",
+        "about": "Take the sharp edges out of the picture without moving its overall geometry. Fine lines soften into a wash, while broad colour areas survive.",
         "implementation": "Three WebGL2 passes: 33 weighted, linearly filtered taps horizontally, 33 vertically, then a copy pass. Sampling reflects at the image boundary; both RGB and alpha are averaged. The radius is expressed in the export's resolution-normalised sampling space."
       },
       "parameters": [
         {
           "key": "radius",
           "label": "Radius",
-          "behaviour": "Widens the Gaussian sampling footprint in both axes; zero collapses it to the original sampling position.",
-          "explanation": "The shader's spread is three times Radius in its normalised coordinate system, not a promise of that many physical pixels.",
-          "mapping": "Try a soft attack and long release on Radius to dissolve a sharp layer between accents."
+          "behaviour": "Widens the blur in both axes; zero collapses it to the original sampling position.",
+          "explanation": null,
+          "mapping": null
         }
       ],
       "lineage": [
@@ -49,7 +49,7 @@
         }
       ],
       "development": {
-        "limitations": "Heavy in the FHD60 INDEX reference; three passes remain part of the export even at zero radius. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Heavy in the tests; three passes remain part of the export even at zero radius. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
       },
       "capabilities": {
         "requires": {
@@ -96,7 +96,7 @@
       ],
       "copy": {
         "short": "Pushes the frame out from a point, or pinches it in.",
-        "about": "A little lens you can drag through the picture. Positive Amount magnifies the centre inside a bounded region; negative Amount pinches it. Everything outside the radius keeps its original sampling position.",
+        "about": "A little lens you can drag through the picture. Positive Amount magnifies the centre inside a bounded region; negative Amount pinches it.",
         "implementation": "One stateless nearest-sampled fragment pass. A squared radial falloff changes the UV distance from the chosen centre; positive magnification is bounded and the radius is in normalised UV space."
       },
       "parameters": [
@@ -105,13 +105,13 @@
           "label": "Amount",
           "behaviour": "Controls signed lens strength: positive bulges, negative pinches, zero leaves the input coordinates alone.",
           "explanation": null,
-          "mapping": "Try a bipolar LFO around zero to alternate inflation and pinching."
+          "mapping": null
         },
         {
           "key": "radius",
           "label": "Radius",
           "behaviour": "Sets the extent of the affected area around the centre.",
-          "explanation": "Increasing Radius spreads the distortion over more of the frame without changing Amount.",
+          "explanation": null,
           "mapping": "Move Radius slowly against Amount for a small strong lens or a broad gentle one."
         },
         {
@@ -119,14 +119,14 @@
           "label": "Center X",
           "behaviour": "Moves the distortion centre horizontally from left to right.",
           "explanation": null,
-          "mapping": "Use a slow X sweep while Center Y stays fixed."
+          "mapping": null
         },
         {
           "key": "centerY",
           "label": "Center Y",
           "behaviour": "Moves the distortion centre vertically from top to bottom.",
           "explanation": null,
-          "mapping": "Pair with a slower, differently phased X movement to trace a wandering lens."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -140,7 +140,7 @@
         }
       ],
       "development": {
-        "limitations": "The distortion is not aspect-corrected, so its physical footprint can be elliptical on a non-square frame. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "The distortion is not aspect-corrected, so its physical footprint can be elliptical on a non-square frame. "
       },
       "capabilities": {
         "requires": {
@@ -186,7 +186,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Pulls red, green and blue apart, in a line, from the centre or as a prism.",
+        "short": "Pulls the Color Channels apart, in a line, from the centre or as a prism.",
         "about": "Separate red and blue from a stable green reference. Linear makes coloured fringes along a chosen axis; Radial pulls channels apart with distance from the centre; Prismatic adds a drifting, coloured refraction-like breakup. The three modes are different operations, not just presets for the same offset.",
         "implementation": "One fragment pass with independent RGB texture reads. Linear uses direction and pixel-scaled offsets, Radial uses a centre-distance power law, and Prismatic offsets along a projected coordinate then rotates colour around the neutral RGB axis. The first two modes keep centre-sample alpha; Prismatic takes the widest alpha of its taps."
       },
@@ -195,29 +195,29 @@
           "key": "mode",
           "label": "Mode",
           "behaviour": "Selects Linear (0), Radial (1) or Prismatic (2).",
-          "explanation": "Linear uses Angle; Radial uses Falloff; Prismatic uses Angle, Speed and Hue Shift.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Increases channel displacement in all three modes; also contributes to Prismatic hue rotation.",
-          "explanation": "Zero removes spatial separation, but the animated Prismatic hue term can still be active.",
-          "mapping": "Use short envelopes for coloured edge accents; select the mode before shaping the envelope."
+          "behaviour": "Increases channel displacement and contributes to Prismatic hue rotation.",
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "angle",
           "label": "Angle",
           "behaviour": "Sets the direction of Linear displacement or the projection axis of Prismatic.",
-          "explanation": "Not used by Radial.",
-          "mapping": "Sweep Angle slowly while Amount stays moderate."
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "falloff",
           "label": "Falloff",
           "behaviour": "Changes the exponent of the distance-based Radial displacement.",
-          "explanation": "Higher values suppress separation nearer the centre; ignored in Linear and Prismatic.",
-          "mapping": "Use a slow envelope in Radial to keep the centre together while the edges separate."
+          "explanation": "Higher values suppress separation nearer the centre",
+          "mapping": null
         },
         {
           "key": "speed",
@@ -230,8 +230,8 @@
           "key": "saturation",
           "label": "Hue Shift",
           "behaviour": "Controls how much of Prismatic's hue-rotated colour is mixed into the split RGB result.",
-          "explanation": "Despite the key name, this is a hue-rotation mix, not ordinary saturation; it has no effect in Linear or Radial.",
-          "mapping": "Try a slower Hue Shift envelope than the Amount accents in Prismatic."
+          "explanation": "This is a hue-rotation mix, not ordinary saturation; it has no effect in Linear or Radial.",
+          "mapping": null
         }
       ],
       "lineage": [
@@ -245,7 +245,7 @@
         }
       ],
       "development": {
-        "limitations": "Angle, Falloff, Speed and Hue Shift are mode-dependent. No separate source or physical dispersion simulation. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -292,23 +292,23 @@
       ],
       "copy": {
         "short": "Squeeze the frame into a circular window, then turn the window on its axis.",
-        "about": "A rectangular image is remapped through vertical chords of a circle. Radius and Width change its footprint; Rotation turns the mapping and Feather softens its edge. Useful for circular cut-outs and folded circular imagery without pretending to be a three-dimensional lens.",
+        "about": "A rectangular image is remapped through vertical chords of a circle. Radius and Width change its footprint; Rotation turns the mapping and Feather softens its edge.",
         "implementation": "One linearly sampled pass: horizontal width scaling, aspect conversion, rotation, a circular distance test and vertical chord remapping. The shader emits transparent pixels outside the circular region and multiplies sampled alpha by the feather mask."
       },
       "parameters": [
         {
           "key": "radius",
           "label": "Radius",
-          "behaviour": "Sets the radius of the circular region in the aspect-adjusted coordinate space.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a slow envelope to open or close the circular footprint."
+          "mapping": null
         },
         {
           "key": "width",
           "label": "Width",
-          "behaviour": "Scales the mapping horizontally, widening or narrowing the visible footprint.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Contrast Width with Radius for a changing oval-like silhouette."
+          "mapping": null
         },
         {
           "key": "rotation",
@@ -336,7 +336,7 @@
         }
       ],
       "development": {
-        "limitations": "The FX layer is composited over the lower image by the host; transparent shader output does not automatically erase that lower composite. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "The FX layer is composited over the lower image by the host; transparent shader output does not automatically erase that lower composite."
       },
       "capabilities": {
         "requires": {
@@ -392,28 +392,28 @@
           "label": "Intensity",
           "behaviour": "Increases the length of corruption zones and the accumulated raster-order shift.",
           "explanation": "The shader uses the raw declared number; zero does not disable all zone-based corruption.",
-          "mapping": "Try small, bounded accents before sweeping the full range."
+          "mapping": null
         },
         {
           "key": "corruption",
           "label": "Corruption",
           "behaviour": "Controls the number of hashed corruption zones, from 2 to 12.",
           "explanation": "It changes the number of runs, not a percentage of damaged pixels.",
-          "mapping": "Step this control between musical phrases to change the density of broken regions."
+          "mapping": null
         },
         {
           "key": "channelShift",
           "label": "Channel Shift",
           "behaviour": "Separates the green and blue sample positions horizontally from red.",
           "explanation": "Blue receives twice the green offset.",
-          "mapping": "Give the RGB separation a different envelope from Intensity."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales the host time before corruption layouts are quantised.",
-          "explanation": "Layouts are recalculated at floor(0.8 × scaled time), not on actual audio beats.",
-          "mapping": "Keep a fixed speed and accent Intensity for more predictable changes."
+          "explanation": null,
+          "mapping": null
         }
       ],
       "lineage": [
@@ -427,7 +427,7 @@
         }
       ],
       "development": {
-        "limitations": "No actual file-byte or codec corruption. Intensity is passed as the declared 0–100 number; even zero can retain corruption zones. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No actual file-byte or codec corruption. Intensity is passed as the declared 0–100 number; even zero can retain corruption zones."
       },
       "capabilities": {
         "requires": {
@@ -474,8 +474,8 @@
       ],
       "copy": {
         "short": "Maps shadows and highlights to two colours of your choice.",
-        "about": "Turn the incoming image into a two-colour print. The dark end of the image moves towards Shadow, the bright end towards Highlight; midtones become mixtures rather than hard thresholds. Choosing close or opposing colours changes the mood without changing the source geometry.",
-        "implementation": "One nearest-sampled pass computes weighted RGB luma (0.299/0.587/0.114), interpolates the two selected RGB colours and mixes that result with the original RGB. Input alpha is retained."
+        "about": "Turn the incoming image into a two-colour print. The dark end of the image moves towards Shadow, the bright end towards Highlight; midtones become mixtures rather than hard thresholds. ",
+        "implementation": null
       },
       "parameters": [
         {
@@ -483,20 +483,20 @@
           "label": "Intensity",
           "behaviour": "Mixes the original RGB with the two-colour remapping; 0 is original, 1 fully remapped.",
           "explanation": null,
-          "mapping": "Use a slow envelope to move between the source palette and the two-colour print."
+          "mapping": null
         },
         {
           "key": "shadowColor",
           "label": "Shadow",
-          "behaviour": "Sets the colour at the darkest end of the luma ramp.",
-          "explanation": "It also contributes to midtones; this is not a mask for only the darkest pixels.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "highlightColor",
           "label": "Highlight",
-          "behaviour": "Sets the colour at the brightest end of the luma ramp.",
-          "explanation": "Together with Shadow it determines the whole continuous palette.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -511,7 +511,7 @@
         }
       ],
       "development": {
-        "limitations": "The colour controls are not in audio[] and the export does not use per-colour alpha. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -559,7 +559,7 @@
       ],
       "copy": {
         "short": "Layers each frame over the last, scaled, turned and hue shifted.",
-        "about": "Let the picture remember what it looked like a moment ago. The retained image can expand, shrink, turn, curl and change hue as fresh imagery is folded in. A static input can develop trails too; the interesting part is what survives from one committed frame to the next.",
+        "about": "Let the picture remember what it looked like a moment ago. The retained image can expand, shrink, turn, curl and change hue as fresh imagery is folded in. A static input can develop trails too...",
         "implementation": "One history-enabled fragment pass. The previous FX output is resampled around the centre, optionally noise-displaced and hue-rotated; exponential delta-scaled decay attenuates it before Max, Screen or Add merges the fresh RGB. Output alpha is the maximum of fresh and decayed previous alpha."
       },
       "parameters": [
@@ -567,29 +567,29 @@
           "key": "decay",
           "label": "Decay",
           "behaviour": "Controls how quickly the retained image loses intensity and alpha.",
-          "explanation": "Higher Decay gives shorter trails; the minimum still fades.",
-          "mapping": "Use a slow release on Decay to extend echoes after an accent, then increase it to clean up."
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "scale",
           "label": "Scale",
           "behaviour": "Controls the signed per-second scale change of the history sample.",
           "explanation": "Positive values produce expanding traces; negative values contract them.",
-          "mapping": "Try a bipolar LFO to alternate expansion and contraction."
+          "mapping": null
         },
         {
           "key": "rotate",
           "label": "Rotate",
-          "behaviour": "Sets signed angular movement of the retained image in degrees per second, applied with frame delta.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Keep the fresh source steady and sweep Rotate slowly through zero."
+          "mapping": null
         },
         {
           "key": "warp",
           "label": "Warp",
           "behaviour": "Adds noise-driven drifting displacement to the history.",
           "explanation": "It bends the retained trace rather than moving the whole fresh image.",
-          "mapping": "Bring Warp in gradually while Scale is active for curling trails."
+          "mapping": null
         },
         {
           "key": "hue",
@@ -617,7 +617,7 @@
         }
       ],
       "development": {
-        "limitations": "History is per instance and host-managed. Reset History clears the retained output, not the current control values; pauses do not commit new frames. Internal Blend is separate from host layer blending. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "History is per instance and host-managed. Reset History clears the retained output, not the current control values; pauses do not commit new frames. Internal Blend is separate from host layer blending."
       },
       "capabilities": {
         "requires": {
@@ -664,7 +664,7 @@
       ],
       "copy": {
         "short": "Comb the picture into stretched fibres, with a choice between shredded threads and silky ones.",
-        "about": "Instead of a simple sideways displacement, this turns regions of the image into directional fibres. A narrow pull can become a combed streak; Sheen adds curved glints and subtle colour separation along the strands. Fine and coarse fibres can look very different on the same input.",
+        "about": "Instead of a simple sideways displacement, this turns regions of the image into directional fibres. A narrow pull can become a combed streak; Sheen adds curved glints and subtle colour separation along the strands. ",
         "implementation": "A single aspect-aware fragment pass builds noise-driven thread displacement and samples 14 linearly filtered positions per pixel along each pull. Comb changes tap weights; RGB-dependent weights, cylindrical specular shaping and hue rotation produce the sheen. Alpha follows the green-channel weights."
       },
       "parameters": [
@@ -673,14 +673,14 @@
           "label": "Pull",
           "behaviour": "Sets the displacement distance along each fibre.",
           "explanation": "At zero the pull collapses, but Sheen can still colour and light the threads.",
-          "mapping": "Use a moderate envelope to stretch fibres on sustained sounds."
+          "mapping": null
         },
         {
           "key": "density",
           "label": "Fiber Density",
-          "behaviour": "Sets the spatial frequency of the weave across the thread direction.",
+          "behaviour": null,
           "explanation": "At high density the code softens thin thread edges.",
-          "mapping": "Slowly increase Density as Pull decreases for finer texture."
+          "mapping": null
         },
         {
           "key": "comb",
@@ -692,22 +692,22 @@
         {
           "key": "angle",
           "label": "Angle",
-          "behaviour": "Sets the direction of the thread field in degrees.",
-          "explanation": "The shader corrects for frame aspect when constructing the weave.",
-          "mapping": "A slow rotation of the weave works well over a static source."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "chrome",
           "label": "Sheen",
           "behaviour": "Controls chromatic separation, hue variation and cylinder-like specular sheen.",
-          "explanation": "The UI calls this Sheen; it changes several colour/shading terms together.",
-          "mapping": "Bring Sheen up on longer accents rather than treating it as a brightness-only knob."
+          "explanation": "It changes several colour/shading terms together.",
+          "mapping": null
         },
         {
           "key": "smoothness",
           "label": "Silk",
           "behaviour": "Interpolates between cell-like shredded fibres and smoother multi-scale noise.",
-          "explanation": "The UI calls this Silk; it changes the structure of the displacement field.",
+          "explanation": "It changes the structure of the displacement field.",
           "mapping": null
         }
       ],
@@ -722,7 +722,7 @@
         }
       ],
       "development": {
-        "limitations": "Heavy in the FHD60 INDEX reference. The fibre field is spatial, not a history buffer; no independent animation clock control. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Heavy in the tests reference. The fibre field is spatial, not a history buffer; no independent animation clock control."
       },
       "capabilities": {
         "requires": {
@@ -770,7 +770,7 @@
       ],
       "copy": {
         "short": "Bands the picture by brightness and slides the bands against each other.",
-        "about": "Turn the source into bands of colour that shear and slide like a moving map. Each brightness band gets its own colour treatment, and nearby bands push against one another through retained imagery. Ridges catch a little light as the result evolves.",
+        "about": "Turn the source into bands of colour that shear and slide like a moving map. Each brightness band gets its own colour treatment, and nearby bands push against one another through retained imagery.",
         "implementation": "One history-enabled pass calculates a local luma gradient from neighbouring samples, quantises brightness into bands, displaces the prior output along alternating gradient directions and blends toward the fresh quantised image with a delta-scaled exponential factor. Derivative-aware contour seams receive a tinted highlight."
       },
       "parameters": [
@@ -779,7 +779,7 @@
           "label": "Bands",
           "behaviour": "Sets the number of quantised brightness intervals.",
           "explanation": null,
-          "mapping": "Use stepped changes to move from broad topographic regions to fine bands."
+          "mapping": null
         },
         {
           "key": "flow",
@@ -793,14 +793,14 @@
           "label": "Hue Cycle",
           "behaviour": "Scales the hue rotation across band index and time.",
           "explanation": null,
-          "mapping": "Let Hue Cycle move slowly against a stable band count."
+          "mapping": null
         },
         {
           "key": "sheen",
           "label": "Sheen",
           "behaviour": "Controls the strength of the lit contour seams.",
           "explanation": "Highlights are tinted and directionally weighted by the local gradient.",
-          "mapping": "Give Sheen brief accents while Flow remains slow."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -814,7 +814,7 @@
         }
       ],
       "development": {
-        "limitations": "Not physical fluid simulation or optical flow. Motion and healing depend on committed-frame delta; a paused preview need not reflect parameter changes immediately in its retained history. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Not physical fluid simulation or optical flow. Motion and healing depend on committed-frame delta; a paused preview need not reflect parameter changes immediately in its retained history."
       },
       "capabilities": {
         "requires": {
@@ -860,7 +860,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Quiet stretches, then fits of torn bands and colour shifts.",
+        "short": "triplet made stretches, then fits of torn bands and colour shifts.",
         "about": "This glitch refuses to keep perfect time. Several horizontal bands roll different events on different clocks: repeated strips, shifting rows, colour twists and occasional full-frame interruptions. Quiet intervals make the bursts more noticeable.",
         "implementation": "A stateless shader uses six independently hashed band clocks and a low-frequency activity envelope. It chooses alternate sample coordinates, repeated rows, spatial ghost blends, hue rotation and rare inversion events from the current input. No frame history is stored."
       },
@@ -870,14 +870,14 @@
           "label": "Amount",
           "behaviour": "Scales activity and several spatial displacement strengths.",
           "explanation": "Some row substitutions, colour events and ghosts may remain at zero; use host bypass for a definite dry image.",
-          "mapping": "Use a modest envelope to accent a burst rather than relying on zero Amount as a bypass."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales the host time feeding the independent band and burst clocks.",
           "explanation": "Not tempo synchronisation; moving Speed can change the phase abruptly.",
-          "mapping": "Set a stable speed and use Amount for accents."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -891,7 +891,7 @@
         }
       ],
       "development": {
-        "limitations": "Amount 0 is not a guaranteed bypass: some event branches are not multiplied by Amount. Rapid colour changes or inversions can flash. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Amount 0 is not a guaranteed bypass: some event branches are not multiplied by Amount. Rapid colour changes or inversions can flash."
       },
       "capabilities": {
         "requires": {
@@ -938,16 +938,16 @@
       ],
       "copy": {
         "short": "Film grain, in mono or colour, mixed in three ways.",
-        "about": "Give smooth areas a restless surface, from monochrome grain to small coloured specks. The three internal blend choices make the same noise behave quite differently in dark and bright areas; try it on flat graphics as well as footage.",
+        "about": "Give smooth areas a restless surface, from monochrome grain to small coloured specks. The three internal blend choices make the same noise behave quite differently in dark and bright areas.",
         "implementation": "One stateless pass uses an integer PCG hash indexed by pixel and a 24-step-per-second time counter. A weighted 5×5 neighbourhood softens the noise and compensates its variance, then an additive, soft-light or multiplicative operation changes RGB while retaining input alpha."
       },
       "parameters": [
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Controls how strongly the noise alters the original RGB.",
+          "behaviour": null,
           "explanation": "The blend formulas differ, so equal Amount values do not mean equal visible contrast.",
-          "mapping": "Use a slow envelope to let texture emerge from otherwise clean areas."
+          "mapping": null
         },
         {
           "key": "rgb",
@@ -975,7 +975,7 @@
         }
       ],
       "development": {
-        "limitations": "Moderate in the FHD60 INDEX reference. No film-stock model; the time counter follows the host clock. RGB and Blend Mode are manual choices in the manifest. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1022,23 +1022,23 @@
       ],
       "copy": {
         "short": "Patches of the frame twitch out of place, each on its own clock.",
-        "about": "Tiny groups of pixels develop a nervous twitch. Rows and columns shift in different proportions, and an occasional larger kick interrupts the smaller movements. The separate colour-channel offsets add a shimmer along sharp edges.",
+        "about": "Tiny groups of pixels develop a nervous twitch. Rows and columns shift in different proportions, and an occasional larger glitch interrupts the smaller movements. The separate colour-channel offsets add a shimmer along sharp edges.",
         "implementation": "One nearest-sampled pass builds spatial noise zones, independently quantised patch clocks and row/column hash offsets. Red and blue sample different multiples of the displacement from the main sample; no feedback texture is used."
       },
       "parameters": [
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Scales the row/column displacement and resulting RGB shimmer; zero removes the offsets.",
+          "behaviour": "Scales the row/column displacement and resulting RGB shimmer.",
           "explanation": null,
-          "mapping": "Try short, small Amount accents over a stable source to punctuate edges."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
-          "behaviour": "Scales the time driving the patch clocks and zone changes.",
+          "behaviour": null,
           "explanation": "There is no integrated tempo clock in the export.",
-          "mapping": "Use a fixed speed and a slower Amount envelope for more controllable movement."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1052,7 +1052,7 @@
         }
       ],
       "development": {
-        "limitations": "The effect is procedural displacement, not camera shake or motion tracking. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1099,30 +1099,30 @@
       ],
       "copy": {
         "short": "Repeats a wedge of the frame around the centre.",
-        "about": "Fold a wedge of the picture into a repeated radial pattern. Small changes of angle can completely reorganise familiar imagery; Amount lets you fade between the original picture and its folded version.",
+        "about": "Fold a wedge of the picture into a repeated radial pattern. ",
         "implementation": "One fragment pass converts UV coordinates about the centre into radius and angle, folds the angle into a mirrored sector of 2π/Sides, reflects out-of-range coordinates and mixes the sampled result with the original RGBA."
       },
       "parameters": [
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Mixes the original and mirrored-wedge image, from dry to fully folded.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a slow envelope to bring the radial pattern in and out."
+          "mapping": null
         },
         {
           "key": "sides",
           "label": "Sides",
           "behaviour": "Sets the number of angular sectors used by the fold.",
           "explanation": "The control is integer-stepped; neighbouring values can reorganise the entire pattern.",
-          "mapping": "Use stepped changes at section boundaries instead of rapid continuous sweeps."
+          "mapping": null
         },
         {
           "key": "angle",
           "label": "Angle",
-          "behaviour": "Rotates the sampling wedge in degrees.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow rotating LFO against fixed Sides reveals new repeated fragments."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1136,7 +1136,7 @@
         }
       ],
       "development": {
-        "limitations": "Radial geometry is in UV space; the export does not compensate for non-square aspect in this effect. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1184,37 +1184,37 @@
       ],
       "copy": {
         "short": "Refracts the frame through slow, merging blobs of liquid.",
-        "about": "Imagine the incoming picture beneath a slowly shifting oily surface. A procedural cell field bends the colours at its rims while retained dye drifts sideways and gradually returns to the live image. The result can remain recognisable even while the colours wander.",
+        "about": "Imagine the incoming picture beneath a slowly shifting oily surface. A procedural cell field bends the colours at its rims while retained dye drifts sideways and gradually returns to the live image.",
         "implementation": "One history-enabled pass evaluates a warped multi-scale noise field and finite-difference gradient. RGB is sampled at different refraction offsets, with rim-weighted hue rotation. Previous output is advected along the gradient tangent and mixed toward the new sample using a delta-scaled healing term."
       },
       "parameters": [
         {
           "key": "scale",
           "label": "Cell Size",
-          "behaviour": "Controls cell size by inversely changing the procedural noise frequency; higher values produce larger cells.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow cell-size sweep can reveal finer or broader liquid patterns."
+          "mapping": null
         },
         {
           "key": "flow",
           "label": "Flow",
           "behaviour": "Changes the noise-field movement, history advection and rate of return to the live image.",
           "explanation": "Higher Flow gives more movement and slower healing; zero is not a freeze.",
-          "mapping": "Use a sustained envelope to let colour drift, then lower Flow for a quicker return."
+          "mapping": null
         },
         {
           "key": "refraction",
           "label": "Refraction",
           "behaviour": "Scales the gradient-based spatial displacement of the RGB samples.",
           "explanation": null,
-          "mapping": "Raise Refraction gently during a long sound while Cell Size stays fixed."
+          "mapping": null
         },
         {
           "key": "dispersion",
           "label": "Dispersion",
           "behaviour": "Separates the red and blue refraction distances and increases iridescent hue rotation on cell rims.",
           "explanation": null,
-          "mapping": "Use a contrasting slow envelope against Refraction to separate bending from colour."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1228,7 +1228,7 @@
         }
       ],
       "development": {
-        "limitations": "No optical or physical liquid simulation. Flow at zero still has a base field-time rate and healing; Dispersion can tint rims even with Refraction low. History needs committed frames. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No optical or physical liquid simulation. Flow at zero still has a base field-time rate and healing; Dispersion can tint rims even with Refraction low. History needs committed frames."
       },
       "capabilities": {
         "requires": {
@@ -1283,16 +1283,16 @@
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Sets the front advance, fall distance and healing rate.",
+          "behaviour": null,
           "explanation": "Higher Amount drips faster and heals more slowly; at zero the front mask leaves the live source.",
-          "mapping": "Try a sustained envelope rather than repeated tiny on/off triggers."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales both host time and frame delta in the export.",
           "explanation": "Changes can move the time-dependent front abruptly; not a separate integrated clock.",
-          "mapping": "Choose a stable speed and shape Amount for the actual melt gesture."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1306,7 +1306,7 @@
         }
       ],
       "development": {
-        "limitations": "The front depends on scaled host time, not time since the control was changed; Reset History reseeds pixels but does not reset the host clock. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "The front depends on scaled host time, not time since the control was changed; Reset History reseeds pixels but does not reset the host clock. "
       },
       "capabilities": {
         "requires": {
@@ -1360,23 +1360,23 @@
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Mixes original and reflected pixels; 0 dry, 1 full reflection.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a short envelope to reveal a reflected image and return to the original."
+          "mapping": null
         },
         {
           "key": "side",
           "label": "Side",
           "behaviour": "Chooses the mirrored region: 0 replaces the right side, 1 the left, 2 the bottom, 3 the top.",
-          "explanation": "The unchanged side supplies the reflected pixels. Coordinates are top-down in this export.",
-          "mapping": "If used in a host accepting this eligible key, use discrete values rather than continuous sweeps."
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "position",
           "label": "Position",
-          "behaviour": "Moves the vertical or horizontal reflection seam through the normalised frame.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow Position sweep turns the fold into a moving graphic edge."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1390,7 +1390,7 @@
         }
       ],
       "development": {
-        "limitations": "Side is an integer 0–3 range, not a choice descriptor in this manifest. Partial Amount can reveal both images. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Side is an integer 0–3 range, not a choice descriptor in this manifest."
       },
       "capabilities": {
         "requires": {
@@ -1446,14 +1446,14 @@
           "label": "Amount",
           "behaviour": "Increases the spacing between the ten samples along the flow direction.",
           "explanation": "Zero leaves the base step length, so it is not guaranteed dry.",
-          "mapping": "Use a slow envelope to lengthen and shorten the painted streaks."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales time for the procedural drift component.",
           "explanation": "It does not set the speed of tracked objects; no tracking is performed.",
-          "mapping": "Keep Amount stable and slowly vary Speed if a change in drift activity is wanted."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1467,7 +1467,7 @@
         }
       ],
       "development": {
-        "limitations": "Despite the name, no temporal optical-flow estimation, vector field from video motion or history buffer is present. Amount zero still uses a finite sampling step. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Despite the name, no temporal optical-flow estimation, vector field from video motion or history buffer is present. Amount zero still uses a finite sampling step. "
       },
       "capabilities": {
         "requires": {
@@ -1523,21 +1523,21 @@
           "label": "H Frequency",
           "behaviour": "Sets signed horizontal shift frequency in Sinusoidal mode, or row-dependent horizontal slope in linear mode.",
           "explanation": "In sinusoidal mode zero removes the signed wave term.",
-          "mapping": "Try a bipolar LFO on this axis while V Frequency remains still."
+          "mapping": null
         },
         {
           "key": "hPhase",
           "label": "H Phase",
           "behaviour": "Offsets the horizontal wave phase, or adds a horizontal shift in linear mode.",
           "explanation": null,
-          "mapping": "A cyclic slow phase ramp moves the horizontal pattern through the image."
+          "mapping": null
         },
         {
           "key": "hRandom",
           "label": "H Random",
           "behaviour": "Scales the independent time-varying hashed horizontal offset.",
           "explanation": null,
-          "mapping": "Add a short amount of randomness to break a regular fold."
+          "mapping": null
         },
         {
           "key": "vFrequency",
@@ -1586,7 +1586,7 @@
         }
       ],
       "development": {
-        "limitations": "The axes are coupled in order (horizontal first). Zero frequency behaves differently in sinusoidal and linear modes; neither switch is audio-eligible. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1642,7 +1642,7 @@
           "label": "Threshold",
           "behaviour": "One endpoint of the luma interval mapped to displacement.",
           "explanation": "The shader orders Threshold and Ceiling by minimum/maximum, so crossing them swaps their roles.",
-          "mapping": "Move Threshold slowly to change which brightness levels start to stretch."
+          "mapping": null
         },
         {
           "key": "ceiling",
@@ -1656,7 +1656,7 @@
           "label": "Range",
           "behaviour": "Sets maximum displacement in the export's normalised pixel scale; zero removes the shift.",
           "explanation": null,
-          "mapping": "Pulse Range for directional streaks without changing brightness selection."
+          "mapping": null
         },
         {
           "key": "direction",
@@ -1668,7 +1668,7 @@
         {
           "key": "reverse",
           "label": "Reverse",
-          "behaviour": "Reverses the sign of the selected-axis displacement when enabled.",
+          "behaviour": "Reverses the selected-axis displacement.",
           "explanation": null,
           "mapping": null
         }
@@ -1684,7 +1684,7 @@
         }
       ],
       "development": {
-        "limitations": "No actual sorting or contiguous-run reconstruction. Tones above the upper limit receive maximum displacement, not exclusion; a collapsed interval gives zero displacement. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No actual sorting or contiguous-run reconstruction. Tones above the upper limit receive maximum displacement, not exclusion; a collapsed interval gives zero displacement. "
       },
       "capabilities": {
         "requires": {
@@ -1730,7 +1730,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Red and blue streak outward and inward in decaying colour bursts.",
+        "short": "Noise bursts throw each colour channel a different way.",
         "about": "A short chromatic punch around a slightly varying centre, with green left as the reference image. Each clock cycle produces a new direction and centre; the colour streaks fade until the next cycle starts.",
         "implementation": "One linearly sampled pass hashes the cycle index, creates an exponential burst envelope and a radial/directional offset, then averages twelve red and twelve blue taps on opposite sides. Green and alpha come from the original sample."
       },
@@ -1740,21 +1740,21 @@
           "label": "Amplitude",
           "behaviour": "Scales the maximum distance of the red and blue streaks.",
           "explanation": null,
-          "mapping": "Use a bounded attack envelope on Amplitude when a burst should be more pronounced."
+          "mapping": null
         },
         {
           "key": "decay",
           "label": "Decay",
           "behaviour": "Sets the fraction of a cycle over which the burst falls towards roughly five percent.",
-          "explanation": "Higher values prolong the streaks within each cycle.",
-          "mapping": "Use longer Decay for sustained colour trails and shorter Decay for punctuation."
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales the host clock driving the burst cycles.",
           "explanation": "At constant speed a new cycle begins each unit of scaled time; changing Speed can jump the phase.",
-          "mapping": "Choose a steady cycle rate rather than expecting an audio-synchronised trigger."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1768,7 +1768,7 @@
         }
       ],
       "development": {
-        "limitations": "No audio-beat detection or independent RGB displacement controls. A speed of zero freezes the scaled phase at the first cycle, not necessarily a dry image. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1815,21 +1815,21 @@
       ],
       "copy": {
         "short": "Each colour channel flips to its negative on its own beat.",
-        "about": "Turn individual RGB channels into alternating negative-image pulses. Stagger separates their phases; Duty changes how long each enabled channel stays inverted. Try the effect on a single selected channel for a different colour relationship than all three together.",
+        "about": "Turn individual RGB channels into alternating negative-image pulses. Stagger separates their phases; Duty changes how long each enabled channel stays inverted. ",
         "implementation": "One stateless nearest-sampled pass computes three fractional time phases separated by Stagger, compares each with Duty and mixes the original channel with its inverse. Channel toggles gate inversion; input alpha is unchanged."
       },
       "parameters": [
         {
           "key": "speed",
           "label": "Rate",
-          "behaviour": "Sets the rate of channel-inversion cycles in scaled host time.",
-          "explanation": "A fixed value produces a repeating cycle; no beat detection is present.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "stagger",
           "label": "Stagger",
-          "behaviour": "Offsets each successive channel by a fraction of a cycle.",
+          "behaviour": null,
           "explanation": "Zero aligns all enabled channels; the third channel receives twice the offset.",
           "mapping": null
         },
@@ -1843,21 +1843,21 @@
         {
           "key": "red",
           "label": "Red",
-          "behaviour": "Enables inversion of the red channel; off leaves red unchanged.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "green",
           "label": "Green",
-          "behaviour": "Enables inversion of the green channel; off leaves green unchanged.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "blue",
           "label": "Blue",
-          "behaviour": "Enables inversion of the blue channel; off leaves blue unchanged.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         }
@@ -1873,7 +1873,7 @@
         }
       ],
       "development": {
-        "limitations": "Contains flashing imagery; use caution around photosensitive viewers and avoid rapid high-contrast modulation. Rate is host-time scaling, not audio synchronisation. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Contains flashing imagery; use caution around photosensitive viewers and avoid rapid high-contrast modulation. Rate is host-time scaling."
       },
       "capabilities": {
         "requires": {
@@ -1927,9 +1927,9 @@
         {
           "key": "strength",
           "label": "Strength",
-          "behaviour": "Sets the length of the radial sampling line; zero collapses it to the original sample.",
-          "explanation": "Pixels farther from the centre are displaced more.",
-          "mapping": "Use a short attack with a smoother release to create a zoom-like accent."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         }
       ],
       "lineage": [
@@ -1943,7 +1943,7 @@
         }
       ],
       "development": {
-        "limitations": "Fixed centre; radial coordinates are normalised UV, not a configurable camera model. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -1989,7 +1989,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Brightness becomes a height field; the picture looks as though it has been carved into a tilted surface.",
+        "short": "Reads brightness as height and lights it like embossed metal.",
         "about": "Give a flat image a displaced, relief-like depth using its own brightness. High and low tones are sampled as if they were heights along an angled ray, so turning Angle can reveal quite different apparent folds. It is an image-space illusion rather than actual geometry or a lighting model.",
         "implementation": "A single fragment pass treats weighted luma as surface height and marches a descending ray through 64 fixed steps along the chosen direction. It interpolates the first height intersection, then samples the original colour at that location. There is no separate normal-map lighting or cast-shadow calculation."
       },
@@ -1998,15 +1998,15 @@
           "key": "amount",
           "label": "Depth",
           "behaviour": "Sets ray travel distance (Depth), controlling how strongly luma-driven displacement appears.",
-          "explanation": "Zero Depth leaves the original sampling position; it does not remove the fixed shader loop.",
-          "mapping": "Use small slow Depth changes rather than assuming high values are cheap."
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "angle",
           "label": "Angle",
           "behaviour": "Sets the direction of the virtual ray in degrees.",
           "explanation": "It changes the apparent viewing direction, not a light source's angle.",
-          "mapping": "Sweep Angle slowly while holding a moderate Depth."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -2020,7 +2020,7 @@
         }
       ],
       "development": {
-        "limitations": "Intensive in the FHD60 INDEX reference. The loop retains 64 iterations, even when Depth is small; this is not a mesh or physical illumination simulation. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Intensive in the tests reference. The loop retains 64 iterations, even when Depth is small; this is not a mesh or physical illumination simulation."
       },
       "capabilities": {
         "requires": {
@@ -2075,63 +2075,63 @@
           "key": "chance",
           "label": "Chance",
           "behaviour": "Controls how often the hashed tick selects the resized state.",
-          "explanation": "One forces resizing every tick; no event normally occurs at zero apart from a possible exact zero hash.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "speed",
           "label": "Rate",
-          "behaviour": "Sets the rate of tick changes by scaling host time.",
-          "explanation": "Changing Rate can jump the current event index.",
-          "mapping": "Use a steady rate and shape Chance for changes in event density."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "levelX",
           "label": "Level X",
-          "behaviour": "Sets the horizontal scale factor, or its upper factor when Random Width is enabled.",
-          "explanation": "Values below one contract and above one expand when randomisation is off.",
-          "mapping": "Try an envelope that briefly changes horizontal scale against a fixed vertical value."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "levelY",
           "label": "Level Y",
-          "behaviour": "Sets the vertical scale factor, or its upper factor when Random Height is enabled.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Contrast the two axis levels for a stretching gesture."
+          "mapping": null
         },
         {
           "key": "randomWidth",
           "label": "Random Width",
-          "behaviour": "Chooses tick-dependent random horizontal scaling (on) or fixed Level X (off).",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "randomHeight",
           "label": "Random Height",
-          "behaviour": "Chooses tick-dependent random vertical scaling (on) or fixed Level Y (off).",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "randomCenter",
           "label": "Random Center",
-          "behaviour": "Chooses a hashed new scaling centre each tick (on) or the manual Center X/Y (off).",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "centerX",
           "label": "Center X",
-          "behaviour": "Sets the horizontal pivot of resizing when Random Center is off.",
-          "explanation": "Ignored when Random Center is enabled.",
-          "mapping": "Sweep slowly with Random Center off to move the pivot."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "centerY",
           "label": "Center Y",
-          "behaviour": "Sets the vertical pivot of resizing when Random Center is off.",
-          "explanation": "Ignored when Random Center is enabled.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -2146,7 +2146,7 @@
         }
       ],
       "development": {
-        "limitations": "This is a coordinate remap, not a change to the actual render target resolution. Transparent parts reveal the underlying composite under normal host blending. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "This is a coordinate remap, not a change to the actual render target resolution. "
       },
       "capabilities": {
         "requires": {
@@ -2202,19 +2202,19 @@
           "label": "Rings",
           "behaviour": "Sets the spatial frequency of the radial fold across the frame diagonal.",
           "explanation": "The noninteger range changes spacing continuously rather than counting a fixed number of visible circles.",
-          "mapping": "Sweep Rings slowly to reorganise the folds."
+          "mapping": null
         },
         {
           "key": "offset",
           "label": "Phase",
-          "behaviour": "Offsets the radial wave phase by a fraction of a cycle.",
-          "explanation": "With Speed at zero this is a direct phase control.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": "A slow cyclic ramp can drive the fold manually."
         },
         {
           "key": "speed",
           "label": "Speed",
-          "behaviour": "Scales the animated phase of the rings; zero leaves Phase as the manual offset.",
+          "behaviour": null,
           "explanation": null,
           "mapping": "Use a fixed speed and slower Rings movement for evolving patterns."
         },
@@ -2229,27 +2229,27 @@
           "key": "xSmear",
           "label": "X Smear",
           "behaviour": "Reduces the horizontal component of radial remapping as it increases.",
-          "explanation": "At the high end the X coordinate is almost unchanged; the vertical fold can remain.",
+          "explanation": null,
           "mapping": "Move against Y Smear to alternate axis emphasis."
         },
         {
           "key": "ySmear",
           "label": "Y Smear",
           "behaviour": "Reduces the vertical component of radial remapping as it increases.",
-          "explanation": "At the high end the Y coordinate is almost unchanged.",
+          "explanation": null,
           "mapping": "Use contrasting X/Y envelopes for different stretch directions."
         },
         {
           "key": "centerX",
           "label": "Center X",
-          "behaviour": "Moves the radial origin horizontally.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow X sweep displaces the ring centre."
+          "mapping": null
         },
         {
           "key": "centerY",
           "label": "Center Y",
-          "behaviour": "Moves the radial origin vertically.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         }
@@ -2265,7 +2265,7 @@
         }
       ],
       "development": {
-        "limitations": "No history or independent wave-source input. The shader may generate transparent output, which does not erase the lower composite by itself. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -2319,23 +2319,23 @@
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Scales the radial displacement; zero removes the wave offset.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a short envelope to accent a ripple without changing its clock."
+          "mapping": null
         },
         {
           "key": "frequency",
           "label": "Frequency",
-          "behaviour": "Sets the spatial frequency of the radial wave.",
-          "explanation": "Higher values pack more oscillations into the same radius.",
-          "mapping": "Use a slow sweep while keeping Amount moderate."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
-          "behaviour": "Scales the time driving the travelling phase.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Keep the clock steady and shape Amount for separate ripple accents."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -2349,7 +2349,7 @@
         }
       ],
       "development": {
-        "limitations": "Centre is fixed; this is a procedural wave, not a simulated liquid surface or a source-triggered impact. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "This is a procedural wave, not a simulated liquid surface or a source-triggered impact. "
       },
       "capabilities": {
         "requires": {
@@ -2403,16 +2403,16 @@
         {
           "key": "count",
           "label": "Count",
-          "behaviour": "Sets the vertical sine-pattern frequency; higher values make bands finer.",
+          "behaviour": null,
           "explanation": "The code uses Count × π, so Count is not an exact full-cycle count.",
-          "mapping": "Move slowly between coarse bands and finer texture."
+          "mapping": null
         },
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Sets the strength of the darkening; zero leaves RGB unchanged.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a slow envelope to let rolling lines emerge from a clean image."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -2426,7 +2426,7 @@
         }
       ],
       "development": {
-        "limitations": "Count is a frequency coefficient multiplying π, not a literal number of fully visible black lines. No adjustable scan speed or actual CRT simulation. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Count is a frequency coefficient multiplying π, not a literal number of fully visible black lines. No adjustable scan speed or actual CRT simulation."
       },
       "capabilities": {
         "requires": {
@@ -2481,7 +2481,7 @@
           "key": "direction",
           "label": "Direction",
           "behaviour": "Selects Vertical (0) upward roll or Horizontal (1) lateral roll.",
-          "explanation": "The exporter remaps the numeric choice to the upstream shader's direction branch.",
+          "explanation": null,
           "mapping": null
         },
         {
@@ -2489,7 +2489,7 @@
           "label": "Intensity",
           "behaviour": "Controls the interpolation toward the wrapped coordinate; zero leaves the original, one fully rolls.",
           "explanation": null,
-          "mapping": "Use brief intensity envelopes while the roll clock stays stable."
+          "mapping": null
         },
         {
           "key": "speed",
@@ -2510,7 +2510,7 @@
         }
       ],
       "development": {
-        "limitations": "No random jump detector or separate trigger. At speed zero the phase is zero; changing speed may jump position. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No random jump detector or separate trigger. "
       },
       "capabilities": {
         "requires": {
@@ -2564,7 +2564,7 @@
         {
           "key": "speed",
           "label": "Rate",
-          "behaviour": "Sets the repetition rate through the scaled host-time phase.",
+          "behaviour": null,
           "explanation": "At fixed speed the phase resets each cycle; changing speed can jump it.",
           "mapping": null
         },
@@ -2573,26 +2573,26 @@
           "label": "Magnitude",
           "behaviour": "Controls the half-width of the affected band around the current front.",
           "explanation": "Zero leaves only the zero-distance boundary condition, with no meaningful offset.",
-          "mapping": "Use an envelope on Magnitude to broaden the next visible wave."
+          "mapping": null
         },
         {
           "key": "distortion",
           "label": "Distortion",
           "behaviour": "Shapes the radial displacement multiplier inside the band.",
           "explanation": "It is not a simple linear gain; strong values can change the offset profile and sign.",
-          "mapping": "Try a slow Distortion sweep while Magnitude remains moderate."
+          "mapping": null
         },
         {
           "key": "centerX",
           "label": "Center X",
-          "behaviour": "Moves the wave origin horizontally.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Move the origin slowly between cycles."
+          "mapping": null
         },
         {
           "key": "centerY",
           "label": "Center Y",
-          "behaviour": "Moves the wave origin vertically.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         }
@@ -2608,7 +2608,7 @@
         }
       ],
       "development": {
-        "limitations": "No event-trigger input or history; the wave repeats with scaled host time. The ring speed is not a constant physical propagation velocity. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No event-trigger input or history; the wave repeats with scaled host time. The ring speed is not a constant physical propagation velocity."
       },
       "capabilities": {
         "requires": {
@@ -2654,7 +2654,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Cut the picture into parallel strips, each with its own offset.",
+        "short": "Cuts the frame into strips and slides every other one.",
         "about": "Imagine a row of sliding slats that can be tilted as a group. Every strip receives a deterministic displacement along its axis, so changing Count rearranges the cut and Offset decides how far the slats drift. The effect is static until its input or controls change.",
         "implementation": "A single nearest-sampled pass projects pixel coordinates onto an aspect-aware strip axis, hashes the integer slice index, and applies a signed displacement along the orthogonal direction. There is no alternating-strip rule or internal animation clock."
       },
@@ -2662,23 +2662,23 @@
         {
           "key": "count",
           "label": "Count",
-          "behaviour": "Sets the number of indexed strips spanning the projected frame.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use stepped Count changes between musical phrases."
+          "mapping": null
         },
         {
           "key": "offset",
           "label": "Offset",
-          "behaviour": "Scales the hashed displacement of each strip along its length; zero leaves the source coordinates.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use short Offset accents over a stable Count."
+          "mapping": null
         },
         {
           "key": "angle",
           "label": "Angle",
-          "behaviour": "Rotates both the strip orientation and displacement direction in degrees.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow Angle movement makes the whole slatted pattern turn."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -2692,7 +2692,7 @@
         }
       ],
       "development": {
-        "limitations": "This is an image-space slice remap, not a change to the source file or separate mask geometry. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -2748,21 +2748,21 @@
           "label": "Amount",
           "behaviour": "Scales the colour-derived displacement vector; zero collapses the path.",
           "explanation": null,
-          "mapping": "Use a bounded attack envelope on Amount for colour-dependent distortion."
+          "mapping": null
         },
         {
           "key": "angle",
           "label": "Angle",
           "behaviour": "Rotates the red/green-derived displacement vector in degrees.",
           "explanation": null,
-          "mapping": "Sweep Angle slowly to change how different colours pull the image."
+          "mapping": null
         },
         {
           "key": "trail",
           "label": "Trail",
           "behaviour": "Mixes the displaced pixel with the average along its spatial path.",
           "explanation": "Zero uses one displaced sample; higher values reveal a softer streak, not older frames.",
-          "mapping": "Try Trail in contrast to Amount for crisp pulls or broader smears."
+          "mapping": "Try out Trail in contrast to Amount for crisp pulls or broader smears."
         }
       ],
       "lineage": [
@@ -2776,7 +2776,7 @@
         }
       ],
       "development": {
-        "limitations": "Trail is a spatial average of the current frame, not temporal memory. A neutral red/green pair produces little displacement. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -2830,23 +2830,23 @@
         {
           "key": "level",
           "label": "Glitch Size",
-          "behaviour": "Scales the extent of the generated rectangles; zero disables the stylisation loop.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a restrained size envelope to reveal selected areas."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Glitch Rate",
-          "behaviour": "Sets the rate at which the rectangle layout and style selection are rehashed.",
-          "explanation": "Time scaling is not audio synchronisation.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "count",
           "label": "Count",
-          "behaviour": "Sets the number of generated rectangles, from one to ten.",
+          "behaviour": null,
           "explanation": "Rectangles can overlap, so count is not equal to disjoint visible regions.",
-          "mapping": "Use stepped Count changes at phrase boundaries."
+          "mapping": null
         },
         {
           "key": "mode",
@@ -2867,7 +2867,7 @@
         }
       ],
       "development": {
-        "limitations": "Not a spatial displacement glitch. Rapid inversion or colour changes may flash; use caution for photosensitive viewers. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -2921,23 +2921,23 @@
         {
           "key": "angle",
           "label": "Angle",
-          "behaviour": "Sets the base twist in degrees, strongest at the core.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a slow envelope to wind and unwind the core."
+          "mapping": null
         },
         {
           "key": "radius",
           "label": "Radius",
-          "behaviour": "Sets the radius over which the twist falls away to zero.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Move Radius against Angle for tight knots or broad turns."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Scales the host-time rocking of the twist around Angle.",
           "explanation": "It does not accumulate unbounded rotation.",
-          "mapping": "Choose a stable rocking speed and modulate the base Angle separately."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -2951,7 +2951,7 @@
         }
       ],
       "development": {
-        "limitations": "Fixed centre. Angle zero is not a complete bypass when Speed is nonzero; Speed zero stops the rocking term. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "Fixed centre. Angle zero is not a complete bypass when Speed is nonzero; Speed zero stops the rocking term. "
       },
       "capabilities": {
         "requires": {
@@ -3005,7 +3005,7 @@
         {
           "key": "intensity",
           "label": "Intensity",
-          "behaviour": "Controls the mix between the original RGB and the selected false-colour ramp.",
+          "behaviour": null,
           "explanation": null,
           "mapping": "Fade into the palette slowly, or use an envelope to introduce false colour on an accent."
         },
@@ -3013,7 +3013,7 @@
           "key": "palette",
           "label": "Palette",
           "behaviour": "Selects Thermal (0), Infrared (1) or Night Vision (2).",
-          "explanation": "These are fixed shader ramps, not editable temperature scales.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -3028,7 +3028,7 @@
         }
       ],
       "development": {
-        "limitations": "False-colour remapping only: no thermal/infrared sensor, temperature measurement or night-vision gain. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -3075,23 +3075,23 @@
       ],
       "copy": {
         "short": "Repeats the frame as a grid of copies that can drift along the rows.",
-        "about": "A whole picture becomes a repeating fabric. Copies can overlap, sit near edge-to-edge or leave small gaps; neighbouring copies mirror to keep the folds readable. Rotate the grid and let it drift along its rows to build a moving pattern from a single source.",
+        "about": "A whole picture becomes a repeating pattern. Copies can overlap, sit near edge-to-edge or leave small gaps; neighbouring copies mirror to keep the folds readable. Rotate the grid and let it drift along its rows to build a moving pattern from a single source.",
         "implementation": "One aspect-aware nearest-sampled pass rotates coordinates into grid space, computes a nearest repeated cell using Size and Offset, mirrors odd cells and tests whether the local coordinate lies inside the copy. It mixes the resulting RGBA with the original."
       },
       "parameters": [
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Mixes original RGBA with the repeated image; zero leaves the original.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Fade the pattern into a steady composition with an envelope."
+          "mapping": null
         },
         {
           "key": "size",
           "label": "Size",
           "behaviour": "Controls the inverse width and height of each copy; larger values produce smaller repeated images.",
           "explanation": null,
-          "mapping": "Sweep slowly to move from large copies to a finer pattern."
+          "mapping": null
         },
         {
           "key": "offset",
@@ -3103,16 +3103,16 @@
         {
           "key": "angle",
           "label": "Angle",
-          "behaviour": "Rotates the grid in degrees.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "A slow turn changes the direction of the rows without changing the source."
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
-          "behaviour": "Scales the time-driven translation along the grid rows; zero leaves the grid static.",
+          "behaviour": "Scales the time-driven translation along the grid rows.",
           "explanation": null,
-          "mapping": "Keep a steady speed and modulate Offset for a breathing pattern."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -3126,7 +3126,7 @@
         }
       ],
       "development": {
-        "limitations": "At high Offset the shader can produce transparent gaps; normal host blending may reveal the original lower image through them. Size is a scale, not a literal count of tiles. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -3181,23 +3181,23 @@
         {
           "key": "zoom",
           "label": "Zoom",
-          "behaviour": "Sets the delta-scaled enlargement of the retained image about the centre.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a gentle envelope to expand the traces during sustained notes."
+          "mapping": null
         },
         {
           "key": "spin",
           "label": "Spin",
-          "behaviour": "Sets signed angular movement of history in degrees per second, applied with frame delta.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Sweep Spin through zero for alternating rotational directions."
+          "mapping": null
         },
         {
           "key": "decay",
           "label": "Decay",
-          "behaviour": "Sets how quickly older traces fade; larger values shorten their life.",
+          "behaviour": null,
           "explanation": "The shader floors the decay input at 0.02.",
-          "mapping": "Use low Decay for long tunnels, then raise it to let previous shapes disappear."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -3211,7 +3211,7 @@
         }
       ],
       "development": {
-        "limitations": "History is per instance and only advances on committed frames. Decay has a nonzero floor; even zero eventually fades. Reset History does not reset the host clock. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "History is per instance and only advances on committed frames. Decay has a nonzero floor; even zero eventually fades. Reset History does not reset the host clock."
       },
       "capabilities": {
         "requires": {
@@ -3272,16 +3272,16 @@
         {
           "key": "speed",
           "label": "Speed",
-          "behaviour": "Scales the host time driving noise and rolling tracking bands.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Set a stable speed for a consistent tape-like movement."
+          "mapping": null
         },
         {
           "key": "tracking",
           "label": "Tracking",
           "behaviour": "Sets strength of the moving tracking bars, their horizontal distortion and noise mix.",
           "explanation": "It remains active independently of Static.",
-          "mapping": "Use a slower Tracking envelope than the static accents."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -3295,7 +3295,7 @@
         }
       ],
       "development": {
-        "limitations": "This is a procedural analogue-video aesthetic, not VHS capture, codec simulation or temporal feedback. Static and Tracking can act independently. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": null
       },
       "capabilities": {
         "requires": {
@@ -3349,23 +3349,23 @@
         {
           "key": "amount",
           "label": "Amount",
-          "behaviour": "Scales the two-axis noise displacement; zero removes it.",
+          "behaviour": null,
           "explanation": null,
-          "mapping": "Use a slow envelope for a breathing image or brief smaller accents."
+          "mapping": null
         },
         {
           "key": "frequency",
           "label": "Frequency",
-          "behaviour": "Sets the spatial frequency of the displacement field.",
-          "explanation": "Higher values give more local changes rather than simply faster motion.",
-          "mapping": "Contrast Frequency with Amount for broad drift or finer turbulence."
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "speed",
           "label": "Speed",
           "behaviour": "Controls the temporal rate of the noise field; the export multiplies host time by Speed squared.",
           "explanation": "It is not linear and changes can jump the sampled time phase.",
-          "mapping": "Choose small changes around the intended speed instead of a wide linear sweep."
+          "mapping": null
         }
       ],
       "lineage": [
@@ -3379,7 +3379,7 @@
         }
       ],
       "development": {
-        "limitations": "No history or physical fluid model. Speed is nonlinear in the exported adapter, so doubling Speed quadruples the time scale. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+        "limitations": "No history or physical fluid model. Speed is nonlinear in the exported adapter, so doubling Speed quadruples the time scale. "
       },
       "capabilities": {
         "requires": {

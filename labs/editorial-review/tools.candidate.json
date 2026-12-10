@@ -29,7 +29,7 @@
       ],
       "copy": {
         "short": "Blobs wandering around, with live, bendable links forming between them.",
-        "about": "Generates a population of soft moving blobs/nodes that wander through the frame. Meanwhile proximity links are generated and bent into motion-driven melted forms. Let the population breathe against a steady connection threshold, or push Melt while the paths stay small: the network can turn from a quiet constellation into a sticky web without changing its basic ingredients.",
+        "about": "Generates a population of soft moving blobs/nodes that wander through the frame. Meanwhile proximity links are generated and bent into motion-driven melted forms.",
         "implementation": "Canvas2D; deterministic blob population, wandering/spread, proximity links with reusable force profiles, motion/turn-driven Melt deformation, fill/core rendering; no pointer trail, source capture, ray-marching or refraction."
       },
       "parameters": [
@@ -38,7 +38,7 @@
           "label": "Amount",
           "behaviour": "Sets the actual number of blobs in the field.",
           "explanation": null,
-          "mapping": "Use stepped accents to change the population; keep Size lower when the field becomes dense."
+          "mapping": null
         },
         {
           "key": "size",
@@ -73,7 +73,7 @@
           "label": "Linking",
           "behaviour": "Controls how readily nearby blobs create live connections.",
           "explanation": "Controls how many connections the blobs create.",
-          "mapping": "Try a slow envelope on Linking while Spread opens the field in the opposite direction."
+          "mapping": null
         },
         {
           "key": "link_width",
@@ -94,27 +94,27 @@
           "label": "Melt",
           "behaviour": "Deforms the blobs according to their motion and turning.",
           "explanation": null,
-          "mapping": "A short rising envelope can emphasise turns without changing the wandering clock."
+          "mapping": null
         },
         {
           "key": "fill_opacity",
           "label": "Fill Opacity",
           "behaviour": "Controls the opacity of the blob fill.",
           "explanation": null,
-          "mapping": "Fade the bodies against a stable Link Width to reveal the network alone."
+          "mapping": null
         },
         {
           "key": "blob_color",
           "label": "Blob Color",
-          "behaviour": "Colours the soft blob fills.",
-          "explanation": "Fill Opacity and the host's colour-opacity setting affect how much of this fill survives.",
+          "behaviour": "Sets the blob fill color.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "link_color",
           "label": "Link Color",
-          "behaviour": "Colours the connecting strokes and the small cores.",
-          "explanation": "A contrasting colour makes the connectivity visible even when the fills overlap.",
+          "behaviour": "Sets the connection / link color.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -160,7 +160,7 @@
       ],
       "copy": {
         "short": "Cassini-like shapes, two cores and a whole lot of membrane-like layers.",
-        "about": "Builds filled orbital slices from Cassini-oval / lemniscate-like fields. It creates something between nested loops, stretched orbits and more unstable warped orbital structures. Try holding the two focal points apart while slowly varying Slice Width: the spaces between the membranes become just as important as the membranes themselves.",
+        "about": "Builds filled orbital slices from Cassini-oval / lemniscate-like fields. It creates something between nested loops, stretched orbits and more unstable warped orbital structures.",
         "implementation": "Canvas2D; two-focus product-distance Cassini field, six modes, clipped filled slices, continuous integrated Drift and independent primary/accent colours and transparent output."
       },
       "parameters": [
@@ -183,7 +183,7 @@
           "label": "Core Separation",
           "behaviour": "Controls the distance between the two focal cores.",
           "explanation": null,
-          "mapping": "A slow LFO can move the two foci between compact and stretched orbital structures."
+          "mapping": null
         },
         {
           "key": "slices",
@@ -211,14 +211,14 @@
           "label": "Drift",
           "behaviour": "Controls the speed of the field's continuous autonomous motion without reposition jumps.",
           "explanation": "how much you want the system to be autonomously alive",
-          "mapping": "Use a gentle envelope on Drift for changes in flow speed; the integrated phase avoids an instantaneous position jump."
+          "mapping": null
         },
         {
           "key": "slice_width",
           "label": "Slice Width",
           "behaviour": "Controls the width of the generated slice bands.",
           "explanation": null,
-          "mapping": "Move this against Slices to alternate crowded membranes with open gaps."
+          "mapping": null
         },
         {
           "key": "accent",
@@ -237,7 +237,7 @@
         {
           "key": "slice_color",
           "label": "Slice Color",
-          "behaviour": "Colours the ordinary filled orbital slices.",
+          "behaviour": "Sets the base slice color.",
           "explanation": null,
           "mapping": null
         },
@@ -288,7 +288,7 @@
       ],
       "copy": {
         "short": "Points, two-color lines and basic forms. Then a multi-force warp makes the lines move fluidly and unpredictably.",
-        "about": "Creates string-art style line fields across several geometric boundary families, with an independently controlled accent group and optional multi-force line warping derived from the Linking Nodes deformation logic. Keep a clean geometric boundary for a moment, then let Warp pull the chord network into something less obedient. The accent group is a useful second rhythm without adding a second tool.",
+        "about": "Creates string-art style line fields across several geometric boundary families, with an independently controlled accent group and optional multi-force line warping derived from the Linking Nodes deformation logic.",
         "implementation": "Canvas2D; nine endpoint/boundary families, explicit chord drawing, independent accent group, an internal multi-force Bézier Warp system and aspect-aware long-axis fitting for Loom/Fissure layouts."
       },
       "parameters": [
@@ -311,7 +311,7 @@
           "label": "Multiplier",
           "behaviour": "Changes how the points are connected, reshaping the stitch-line network.",
           "explanation": "Control the lines network and how the lines are arranged",
-          "mapping": "Try slow sweeps to reorganise the chord connections rather than simply rotating the whole shape."
+          "mapping": null
         },
         {
           "key": "scale",
@@ -346,7 +346,7 @@
           "label": "Accent Width",
           "behaviour": "Controls the thickness of the highlighted lines.",
           "explanation": null,
-          "mapping": "Use short peaks to emphasise only the selected accent group."
+          "mapping": null
         },
         {
           "key": "accent_variations",
@@ -367,20 +367,20 @@
           "label": "Warp",
           "behaviour": "Bends straight stitch connections into fluid, asymmetric curves through the internal multi-force deformation system.",
           "explanation": "Turns straight connections into fluid, asymmetric curves driven by independent forces.",
-          "mapping": "Bring in curved motion with a short envelope against a stable base geometry."
+          "mapping": null
         },
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the base stitch lines.",
-          "explanation": "Line Width and the base group's opacity determine their visual weight.",
+          "behaviour": "Sets the base line color.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Colours the independently selected accent stitches and rim strokes.",
-          "explanation": "Accent, Accent Width and Accent Variations change their distribution and emphasis.",
+          "behaviour": "Sets the highlighted line color.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -434,7 +434,7 @@
           "label": "Drift BPM",
           "behaviour": "Sets the base temporal clock for the cellular field.",
           "explanation": "internal drift clock, match it with yours",
-          "mapping": null
+          "mapping": "usually I don't map it, but go wild"
         },
         {
           "key": "cell_count",
@@ -448,7 +448,7 @@
           "label": "Core Size",
           "behaviour": "Controls the size of each cellular core relative to the available cell area.",
           "explanation": "Depending on Cell Count, the cellular core grows until it occupies all available space, then shrinks according to the cellular morph.",
-          "mapping": "Try a slow envelope on Core Size against Inner Gap to alternate compact nuclei and larger interior regions."
+          "mapping": null
         },
         {
           "key": "inner_gap",
@@ -462,7 +462,7 @@
           "label": "Membrane",
           "behaviour": "Controls the thickness of the cellular membranes.",
           "explanation": "How thick the membrane is. Attention though: they will cover up the entire space!",
-          "mapping": "Pulse thickness on accents while leaving Cell Count stable."
+          "mapping": null
         },
         {
           "key": "warp",
@@ -490,21 +490,21 @@
           "label": "Warp Complexity",
           "behaviour": "Controls the number and intensity of secondary folds in the deformation.",
           "explanation": "Bring the distortion to a whole new level",
-          "mapping": "Raise complexity gradually while Warp is already active to expose the secondary deformation."
+          "mapping": null
         },
         {
           "key": "core_color",
           "label": "Core",
-          "behaviour": "Colours the filled cell cores.",
-          "explanation": "Core Size and Inner Gap determine the extent of the coloured regions.",
-          "mapping": "This key is in audio[]; a colour-capable host could shift between contrasting core palettes on slow envelopes."
+          "behaviour": "Sets the cellular core color.",
+          "explanation": null,
+          "mapping": null
         },
         {
           "key": "edge",
           "label": "Membrane",
-          "behaviour": "Colours the surrounding membranes.",
-          "explanation": "This is a colour, not the numerical Membrane thickness control.",
-          "mapping": "Where the host supports colour modulation, a contrasting membrane palette can follow a different slow envelope from Core."
+          "behaviour": "Sets the membrane color.",
+          "explanation": null,
+          "mapping": null
         }
       ],
       "lineage": [
@@ -521,7 +521,7 @@
         }
       ],
       "development": {
-        "limitations": "Current file generates its own field; it does not sample the layer below it. Known standalone rendering discontinuities on Intel (CF-001) remain open; the suspected shader cause has not been established.",
+        "limitations": "Current file generates its own field; it does not sample the layer below it.",
         "nextIdeas": []
       },
       "hero": {
@@ -546,7 +546,7 @@
       ],
       "copy": {
         "short": "Chladni figures with variable morphing and warped motion.",
-        "about": "Generates Chladni-like nodal figures on the GPU, morphing between modal states and rendering through an adaptive supersampled WebGL pass. Keep the modal pair fixed for a recognisable figure, then move Morph in small arcs. For layering, reduce the internal BG Opacity rather than treating dark colour as transparency.",
+        "about": "Generates Chladni-like nodal figures on the GPU, morphing between modal states and rendering through an adaptive supersampled WebGL pass.",
         "implementation": "WebGL; canonical Chladni minus-family equation with analytic gradient, explicit Mode X/Y pairs, morphing and warp/rotation; rendered to an adaptive supersampled framebuffer before blitting to output."
       },
       "parameters": [
@@ -569,7 +569,7 @@
           "label": "Morph",
           "behaviour": "Blends the current modal pair toward the neighbouring modal state.",
           "explanation": null,
-          "mapping": "Sweep Morph slowly between neighbouring modal states; use discrete X/Y changes for separate accents."
+          "mapping": null
         },
         {
           "key": "line_width",
@@ -604,27 +604,27 @@
           "label": "BG Opacity",
           "behaviour": "Controls the opacity of the BG layer.",
           "explanation": null,
-          "mapping": "Fade the generated background away while keeping the nodal geometry visible in a multilayer composition."
+          "mapping": null
         },
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Sets the first colour in the nodal-band colour mixture.",
+          "behaviour": "Sets the primary nodal-line color.",
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Sets the second colour in the animated nodal-band mixture.",
-          "explanation": "The shader varies the mix with its internal pulse; it is not an independent extra stroke.",
+          "behaviour": "Sets the accent color used in the nodal composition.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "bg_color",
           "label": "BG Color",
-          "behaviour": "Colours the generator's own background.",
-          "explanation": "BG Opacity and the host colour opacity multiply to determine its alpha.",
+          "behaviour": "Sets the BG color.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -669,7 +669,7 @@
       ],
       "copy": {
         "short": "Basic forms, cut into slices. Whether it becomes the main composition object or just a layering mask is up to you, go wild.",
-        "about": "Generates a simple source shape, keeps a stable base copy visible, then fragments and displaces a second copy when Trigger fires. It is a shape-decomposition tool built for punchy, event-like cuts. With Trigger low, the stable source anchors the image; increasing Trigger lets the fragmented copy break away. Use the two colours to make the separation legible.",
+        "about": "Generates a simple source shape, keeps a stable base copy visible, then fragments and displaces a second copy when Trigger fires. It is a shape-decomposition tool built for punchy, event-like cuts.",
         "implementation": "Canvas2D; internally generated circles/rectangles/stripes, stable base plus fragmented copy, six cut modes using rectangle/wedge clipping, displacement, rotation and echoes."
       },
       "parameters": [
@@ -713,7 +713,7 @@
           "label": "Cut Density",
           "behaviour": "Controls how many cuts / fragments are generated.",
           "explanation": "How many cuts",
-          "mapping": "Use stepped changes between cuts; hold Trigger low while choosing a new density."
+          "mapping": null
         },
         {
           "key": "cut_size",
@@ -734,13 +734,13 @@
           "label": "Rotation",
           "behaviour": "Controls the rotational component of the cut / displaced pieces.",
           "explanation": null,
-          "mapping": "Shape the turning component with a short envelope alongside Trigger."
+          "mapping": null
         },
         {
           "key": "main_color",
           "label": "Main Color",
-          "behaviour": "Colours the fragmented, displaced copy of the source shape.",
-          "explanation": "Its appearance depends on Trigger and the selected Cut Mode.",
+          "behaviour": "Sets the main source color.",
+          "explanation": null,
           "mapping": null
         },
         {
@@ -788,7 +788,7 @@
       ],
       "copy": {
         "short": "Random, irregular and warped fragments for multilayer masking.",
-        "about": "Builds a grid of irregular polygonal fragments and controls which cells are visible, how much of each cell is filled, how opaque the result is and the two-color fragment/BG palette. The space left between polygons is part of the drawing. Try small fragment fills with high asymmetry for a fragmented screen, or a more complete fill for broad irregular plates.",
+        "about": "Builds a grid of irregular polygonal fragments and controls which cells are visible, how much of each cell is filled, how opaque the result is and the two-color fragment/BG palette.",
         "implementation": "Canvas2D; ordered weighted grid cuts, strongly asymmetric but non-self-intersecting cells, coverage ranking, fragment shrink/fill, independent Fill/BG colors and 2 px seam-overlap compensation."
       },
       "parameters": [
@@ -818,7 +818,7 @@
           "label": "Cut Asymmetry",
           "behaviour": "Controls the size imbalance between neighbouring fragments.",
           "explanation": "adjusts the regularity of the margins",
-          "mapping": "Contrast a slow asymmetry movement with abrupt Seed changes to separate deformation from a new layout."
+          "mapping": null
         },
         {
           "key": "coverage_distribution",
@@ -832,7 +832,7 @@
           "label": "Fragment Fill",
           "behaviour": "Controls how much of each active fragment is filled from its centre toward its edges.",
           "explanation": "How much of each fragment is filled, from the center toward the edges.",
-          "mapping": "Open and close the polygon interiors with a slow envelope while Coverage Distribution stays fixed."
+          "mapping": null
         },
         {
           "key": "fill_opacity",
@@ -844,15 +844,15 @@
         {
           "key": "fill_color",
           "label": "Fill Color",
-          "behaviour": "Colours the active polygon fragments.",
-          "explanation": "Fragment Fill changes their geometry; Fill Opacity and host colour opacity change their visibility.",
+          "behaviour": "Sets the mask fill color.",
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "bg_color",
           "label": "BG Color",
-          "behaviour": "Colours the generator's internal background.",
-          "explanation": "The host colour-opacity control can expose lower layers without changing the fragment layout.",
+          "behaviour": "Sets the background color behind the fragment field.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -897,7 +897,7 @@
       ],
       "copy": {
         "short": "A flow of particles in basic shapes, ready to be unleashed.",
-        "about": "Generates a dense moving particle front with directional progression, independently scalable particles, scatter, turbulence, trailing dust and grain. The front can act as a moving visual accent over another layer, but it does not dissolve that layer's pixels. Keep particle size and density separate when looking for either dust or a solid front.",
+        "about": "Generates a dense moving particle front with directional progression, independently scalable particles, scatter, turbulence, trailing dust and grain.",
         "implementation": "Canvas2D; generated particle lattice driven by a Progress front, ten metric/direction patterns, independent particle sizing, scatter, turbulence, trail, grain and two-colour mixing; no upstream-content sampling."
       },
       "parameters": [
@@ -906,7 +906,7 @@
           "label": "Progress",
           "behaviour": "Moves the active particle front through the frame.",
           "explanation": "It's the main event, treat it as such",
-          "mapping": "Use a ramp envelope for a deliberate sweep through the composition."
+          "mapping": null
         },
         {
           "key": "direction",
@@ -941,7 +941,7 @@
           "label": "Scatter",
           "behaviour": "Pushes particles away from their original positions along the selected directional logic.",
           "explanation": "Scatters particles along the selected Direction.",
-          "mapping": "Pulse Scatter at the front's peak, then let the particles settle with a slower envelope."
+          "mapping": null
         },
         {
           "key": "turbulence",
@@ -962,7 +962,7 @@
           "label": "Trail",
           "behaviour": "Extends particle freedom and residue behind the moving front.",
           "explanation": "Gives more freedom to particles on the trailing side of the selected Direction.",
-          "mapping": "Increase Trail behind the moving front while keeping Edge Width narrow."
+          "mapping": null
         },
         {
           "key": "grain",
@@ -974,14 +974,14 @@
         {
           "key": "particle_color",
           "label": "Particle Color",
-          "behaviour": "Sets the main colour used in the particle mixture.",
+          "behaviour": "Sets the primary particle color.",
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Sets the contrasting colour mixed into the particle field.",
+          "behaviour": "Sets the accent particle color.",
           "explanation": "The code determines the mixture across the moving field rather than exposing a separate accent layer.",
           "mapping": null
         }
@@ -1064,14 +1064,14 @@
           "label": "Roughness",
           "behaviour": "Controls field detail, from smoother / simpler contours to more jagged / complex ones.",
           "explanation": "lower values give simpler and smoother lines // higher values give more jagged and complex lines",
-          "mapping": "Slowly increase detail while keeping Levels fixed to distinguish field complexity from contour count."
+          "mapping": null
         },
         {
           "key": "height_shift",
           "label": "Height Shift",
           "behaviour": "Offsets the contour thresholds, changing how the terrain morphology is sliced.",
           "explanation": "kinda like terrain morphology",
-          "mapping": "A slow LFO can expose new contour bands without changing the field family."
+          "mapping": null
         },
         {
           "key": "drift",
@@ -1092,7 +1092,7 @@
           "label": "Accent",
           "behaviour": "Controls how much of the contour hierarchy is highlighted, from none at 0 to all at 10.",
           "explanation": "change which layer is highlighted",
-          "mapping": "Use stepped accents to move the highlighted share of the contour hierarchy."
+          "mapping": null
         },
         {
           "key": "rotation",
@@ -1104,7 +1104,7 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the ordinary contour lines.",
+          "behaviour": "Sets the base contour-line color.",
           "explanation": null,
           "mapping": null
         },
@@ -1155,7 +1155,7 @@
       ],
       "copy": {
         "short": "High-school fluid dynamics, but fun.",
-        "about": "Uses the Topographic procedural field as a filled-mask engine: ranked contour bands are progressively activated, with independent BG opacity and color. Unlike the line-only Topographic, this one fills selected bands. Try sparse Mask Fill with a transparent internal background to reveal only islands of the procedural terrain.",
+        "about": "Uses the Topographic procedural field as a filled-mask engine: ranked contour bands are progressively activated, with independent BG opacity and color.",
         "implementation": "Canvas2D internal derivative of Topographic: retains substantial scalar-field family logic while rendering ranked clipped filled bands with adaptive sampling, BG controls and overlap compensation."
       },
       "parameters": [
@@ -1199,7 +1199,7 @@
           "label": "Band Shift",
           "behaviour": "Offsets the disposition of the filled contour bands.",
           "explanation": "Change the concentric layers disposition",
-          "mapping": "Sweep the thresholds against a stable Mask Fill to move the filled islands instead of simply revealing more bands."
+          "mapping": null
         },
         {
           "key": "drift",
@@ -1213,7 +1213,7 @@
           "label": "Mask Fill",
           "behaviour": "Controls how many ranked bands are filled.",
           "explanation": "how many layers are filled",
-          "mapping": "Use a rising envelope to progressively activate the ranked bands."
+          "mapping": null
         },
         {
           "key": "bg_opacity",
@@ -1225,15 +1225,15 @@
         {
           "key": "fill_color",
           "label": "Fill Color",
-          "behaviour": "Colours the activated filled contour bands.",
+          "behaviour": "Sets the filled-mask color.",
           "explanation": null,
           "mapping": null
         },
         {
           "key": "bg_color",
           "label": "BG Color",
-          "behaviour": "Colours the generator's own background.",
-          "explanation": "BG Opacity and the host colour-opacity control multiply; neither is the global compositor background.",
+          "behaviour": "Sets the BG color.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -1287,7 +1287,7 @@
       ],
       "copy": {
         "short": "Basic shapes, photography concepts and middle-school geometry: can something go wrong?",
-        "about": "Generates a basic geometric source and applies trigger-driven Flash-style cuts, slotting, wedge splits, echoes and radial copy movements. Use a small split with a sharp Trigger for a quick graphic punctuation, or stretch the source first and let a broader Impact pull it apart. The source is always the shape generated inside this tool.",
+        "about": "Generates a basic geometric source and applies trigger-driven Flash-style cuts, slotting, wedge splits, echoes and radial copy movements.",
         "implementation": "Canvas2D; offscreen generated geometric shapes and six direct-Trigger scene families using rectangular/wedge clipping, slotting, echoes and radial copies; independent X/Y stretch; no text engine or p5 dependency."
       },
       "parameters": [
@@ -1352,19 +1352,19 @@
           "label": "Split",
           "behaviour": "Controls how strongly the source is divided into separated regions.",
           "explanation": "Sets the boundaries for Impact and Trigger.",
-          "mapping": "Use a short envelope to open the regions while the base shape remains recognisable."
+          "mapping": null
         },
         {
           "key": "shutter",
           "label": "Shutter",
           "behaviour": "Further segments / opens the split effect around the focal structure.",
           "explanation": "Further splits the focus, enhancing the Split effect.",
-          "mapping": "Pulse the shutter together with Split to accentuate the segment openings."
+          "mapping": null
         },
         {
           "key": "shape_color",
           "label": "Shape Color",
-          "behaviour": "Colours the generated source shape used by every transition scene.",
+          "behaviour": "Sets the main source-shape color.",
           "explanation": null,
           "mapping": null
         },
@@ -1415,7 +1415,7 @@
       ],
       "copy": {
         "short": "\"Flowers are blooming everywhere\"",
-        "about": "Generates a layered radial system of dashed trajectories that behaves like a synthetic flowerish shape. The three layers can read as a single flower or as separate fans of thread. Leave Beads low for a quieter line drawing, then let the dashes and gaps make the rhythm.",
+        "about": "Generates a layered radial system of dashed trajectories that behaves like a synthetic flowerish shape.",
         "implementation": "Canvas2D; deterministic three-layer radial field; curved multi-sample ray paths; segmented dash/gap stroke system; per-ray irregularity; moving accent beads fixed at 125% of line width; extended off-axis center positioning; full-range layer spread up to a 360° relationship; transparent output."
       },
       "parameters": [
@@ -1487,14 +1487,14 @@
           "label": "Beads",
           "behaviour": "Controls how many accent markers appear along the rays.",
           "explanation": "Roller coaster on a flower",
-          "mapping": "Use a gentle envelope to bring the moving markers into and out of the flower."
+          "mapping": null
         },
         {
           "key": "layer_spread",
           "label": "Layer Spread",
           "behaviour": "Controls the angular separation between the three fixed radial strata.",
           "explanation": null,
-          "mapping": "Try slow changes in the angular separation of the three strata against a stable Bend."
+          "mapping": null
         },
         {
           "key": "motion_bpm",
@@ -1506,15 +1506,15 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the dashed radial trajectories.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Colours the moving accent beads along the rays.",
-          "explanation": "Their size follows the line width, so colour contrast can do more than increasing density.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -1557,7 +1557,7 @@
       ],
       "copy": {
         "short": "A [syn] approach to Joy Division",
-        "about": "Generates a repeated interlocking line field built from synchronized rows. Row count, spacing, tooth geometry and stagger define the base system, while bipolar Warp and Ripple engines can reinforce, counter or aggressively cross-couple through three vector modes. The three row colours make the interlock legible when the geometry gets dense. Try a positive Warp against a negative Ripple rather than increasing both in the same direction.",
+        "about": "Generates a repeated interlocking line field built from synchronized rows. Row count, spacing, tooth geometry and stagger define the base system, while bipolar Warp and Ripple engines can reinforce, counter or aggressively cross-couple through three vector modes.",
         "implementation": "Canvas2D; interlock-only line motor; permanently rounded joins/caps; independent row count and row spacing; horizontally overscanned lines for effectively infinite continuation; bipolar Warp and Ripple engines; three discrete vector relationships (Flow, Counter, Clash); deterministic row variation; transparent output."
       },
       "parameters": [
@@ -1573,7 +1573,7 @@
           "label": "Spacing",
           "behaviour": "Sets the physical distance between neighboring rows.",
           "explanation": null,
-          "mapping": "Use an envelope on row spacing against a stable number of rows to open and compress the field."
+          "mapping": null
         },
         {
           "key": "weight",
@@ -1601,7 +1601,7 @@
           "label": "Stagger",
           "behaviour": "Offsets neighboring rows in phase.",
           "explanation": "A different kind of flow",
-          "mapping": "Sweep the relative phase between rows slowly while Tooth Length stays fixed."
+          "mapping": null
         },
         {
           "key": "warp",
@@ -1641,22 +1641,22 @@
         {
           "key": "primary_color",
           "label": "Primary Color",
-          "behaviour": "Colours the first row in each repeating group of three.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "secondary_color",
           "label": "Secondary Color",
-          "behaviour": "Colours the second row in each repeating group of three.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Third Color",
-          "behaviour": "Colours the third row in each repeating group of three.",
-          "explanation": "The name is Third Color in the manifest; it is a repeating row colour, not a separately selected accent subset.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -1701,7 +1701,7 @@
       ],
       "copy": {
         "short": "Angel hair is a type of pasta. I loved it as a child.",
-        "about": "Generates a colony of line filaments traced through a multi-scale vector field. Four structural modes reorganize the whole system, while Bundle groups strands into shared cohorts and Curl, Twist and DNA Maker push them from smooth streams toward dense fibrous or rope-like forms. Keep the filaments almost straight while bringing them into bundles, then add Curl or DNA Maker to turn a collection of separate strands into a woven mass.",
+        "about": "Generates a colony of line filaments traced through a multi-scale vector field. Four structural modes reorganize the whole system, while Bundle groups strands into shared cohorts and Curl, Twist and DNA Maker push them from smooth streams toward dense fibrous or rope-like forms.",
         "implementation": "Canvas2D; deterministic grouped streamlines; four structural modes; multi-scale trigonometric vector field; cohort-based Bundle system with shared trajectory identity; accumulated bipolar Curl; harmonic bipolar Twist; normal-offset bipolar DNA Maker around the underlying trajectory; per-bundle accent strands; transparent output."
       },
       "parameters": [
@@ -1738,7 +1738,7 @@
           "label": "Bundle",
           "behaviour": "Groups individual strands into shared cohorts with increasingly similar origins and trajectories.",
           "explanation": "Low values keep filaments more independent; high values collapse them into a few strong rope-like families.",
-          "mapping": "Move slowly from separated strands to shared cohorts while Spread holds the overall envelope."
+          "mapping": null
         },
         {
           "key": "field",
@@ -1752,7 +1752,7 @@
           "label": "Curl",
           "behaviour": "Applies strong bipolar accumulated curvature along each trajectory.",
           "explanation": "Positive and negative values bend filaments in opposite directions, with a non-linear response",
-          "mapping": "Use a bipolar LFO around zero for opposite curvature gestures."
+          "mapping": null
         },
         {
           "key": "twist",
@@ -1766,7 +1766,7 @@
           "label": "DNA Maker",
           "behaviour": "Braids filaments around the shared trajectory of their bundle.",
           "explanation": "Turn everything into DNA instantly!",
-          "mapping": "Sweep DNA Maker in opposition to Twist to distinguish normal-offset braiding from torsion."
+          "mapping": null
         },
         {
           "key": "width",
@@ -1792,15 +1792,15 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the ordinary filament strokes.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Colours selected accent strands within the bundles.",
-          "explanation": "Contrast the two colours to make the grouped trajectories easier to read.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -1845,7 +1845,7 @@
       ],
       "copy": {
         "short": "Try to scan something while someone messes with the time machine next to it.",
-        "about": "Generates an internal line source and reconstructs it progressively along vertical, horizontal or diagonal scan axes. Each acquired strip has its own age, allowing precise hold times, temporal offset, drift and smear to turn the reconstructed frame into a layered time-based image. At Motion BPM 0 you can move the scan manually; a slow offset and longer Hold leave overlapping pieces of different source moments. The scan head reconstructs its own drawing, not a captured image from another layer.",
+        "about": "Generates an internal line source and reconstructs it progressively along vertical, horizontal or diagonal scan axes. Each acquired strip has its own age, allowing precise hold times, temporal offset, drift and smear to turn the reconstructed frame into a layered time-based image.",
         "implementation": "Canvas2D; offscreen procedural source buffer; offscreen accumulation buffer; generic clipped scan bands on four unique axes; temporal slit-scan sampling; per-strip age tracking with hard expiry; smear trail; rising-edge reset; transparent output."
       },
       "parameters": [
@@ -1854,7 +1854,7 @@
           "label": "Scan Position",
           "behaviour": "Offsets the scan head through its current direction.",
           "explanation": "At Motion BPM 0 it becomes a direct manual scan-position control; with motion running it offsets the automatic scan phase.",
-          "mapping": "With Motion BPM at zero, use a ramp envelope to sweep the manual scan position."
+          "mapping": null
         },
         {
           "key": "direction",
@@ -1875,7 +1875,7 @@
           "label": "Temporal Offset",
           "behaviour": "Offsets source time across scan position.",
           "explanation": "Creates slit-scan temporal displacement: different areas of the reconstructed frame can come from different moments of the generated source.",
-          "mapping": "Increase temporal offset slowly against a fixed scan width to make different moments coexist."
+          "mapping": null
         },
         {
           "key": "drift",
@@ -1889,7 +1889,7 @@
           "label": "Hold Time (0.01s)",
           "behaviour": "Sets the lifetime of each acquired strip in hundredths of a second.",
           "explanation": "100 = 1s - Persistence is age-based per scan strip and expires to a hard clear.",
-          "mapping": "Use longer holds for lingering layers and shorter holds for more isolated scan traces."
+          "mapping": null
         },
         {
           "key": "smear",
@@ -1936,15 +1936,15 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the ordinary strokes in the internally generated scan source.",
-          "explanation": "The accumulator retains the acquired strips until their age expires.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Colours the accent strokes in the scan source.",
-          "explanation": "The host colour-opacity route can separate these strokes from the primary source before composition.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -1987,7 +1987,7 @@
       ],
       "copy": {
         "short": "Looking at the stars above us is always amazing",
-        "about": "Generates three related geometric systems around a shared language of harmonic Ratio, Phase, Eccentricity and Drift. True path intersections can be detected and marked independently, turning crossings into a second graphic layer. Leave the intersection markers visible while changing the harmonic ratio. The crossings can turn into their own little constellation, without being a separate particle system.",
+        "about": "Generates three related geometric systems around a shared language of harmonic Ratio, Phase, Eccentricity and Drift. True path intersections can be detected and marked independently, turning crossings into a second graphic layer.",
         "implementation": "Canvas2D; three shared-parameter geometric systems; discrete harmonic-ratio table; orbital harmonic displacement; closed Lissajous cycles at full Arc Length; ratio-driven constellation links; exact segment intersection tests with centered circular markers; transparent output; independent marker radius and line/marker stroke width."
       },
       "parameters": [
@@ -2016,8 +2016,8 @@
           "key": "ratio",
           "label": "Ratio",
           "behaviour": "Selects one of nine harmonic ratios (1:1, 1:2, 2:3, 3:4, 3:5, 4:5, 5:6, 5:8, 8:13) and applies that relationship to the geometry of every System.",
-          "explanation": "Controls the harmonic relationship used ",
-          "mapping": "Use quantised changes between harmonic ratios rather than expecting a continuous interpolated ratio."
+          "explanation": "Controls the harmonic relationship used.",
+          "mapping": null
         },
         {
           "key": "phase",
@@ -2031,7 +2031,7 @@
           "label": "Eccentricity",
           "behaviour": "Pushes circular relationships toward elliptical / stretched forms.",
           "explanation": "Controls the asymmetry between the geometry's main axes.",
-          "mapping": "Sweep the stretching slowly against a fixed Phase."
+          "mapping": null
         },
         {
           "key": "arc_length",
@@ -2051,8 +2051,8 @@
           "key": "intersection",
           "label": "Intersection",
           "behaviour": "Controls how many true segment crossings are marked.",
-          "explanation": "Reveals calculated intersections between independent trajectories ",
-          "mapping": "Pulse the marked fraction of crossings while keeping the paths stable."
+          "explanation": "Reveals calculated intersections between independent trajectories.",
+          "mapping": null
         },
         {
           "key": "intersection_size",
@@ -2078,15 +2078,15 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the orbital paths, Lissajous trajectories or constellation links.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "intersection_color",
           "label": "Intersection Color",
-          "behaviour": "Colours the circular markers at detected segment intersections.",
-          "explanation": "Intersection controls the selected share of crossings; Intersection Size changes marker radius.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -2129,7 +2129,7 @@
       ],
       "copy": {
         "short": "I've loved them for as long as I can remember; there's something sloth-like and peaceful about them.",
-        "about": "Generates a bounded population of morphing zero-gravity blobs. Viscosity and Wandering shape their motion; Merge moves same-color families from separation toward shared liquid masses; Turbulence warps the field; up to three controllable color groups interact and create mixed-color zones only where different blobs genuinely overlap. The sweet spot is often between the controls: slower motion with more Merge can make the masses feel heavy, while stronger Wandering pulls the same population apart again. Different colour families only mix locally where their visible masses overlap.",
+        "about": "Generates a bounded population of morphing zero-gravity blobs. Viscosity and Wandering shape their motion; Merge moves same-color families from separation toward shared liquid masses; Turbulence warps the field; up to three controllable color groups interact and create mixed-color zones only where different blobs genuinely overlap.",
         "implementation": "Canvas2D; deterministic bounded blob pool; continuously morphing implicit masses; zero-gravity 2D wandering; soft containment; same-color merge / exclusion physics; transient cross-color pass-through; local mixed-color contact rendering; progressive multi-scale turbulence; smooth high-Merge family seal underlay; optional transparent background."
       },
       "parameters": [
@@ -2152,14 +2152,14 @@
           "label": "Viscosity",
           "behaviour": "Controls mobility and damping of the blob simulation.",
           "explanation": null,
-          "mapping": "Try gradual changes against Wandering rather than rapid motion-clock changes."
+          "mapping": null
         },
         {
           "key": "merge",
           "label": "Merge",
           "behaviour": "Moves same-color interaction from exclusion toward overlap, shared-field influence and visible fusion.",
           "explanation": null,
-          "mapping": "Use a slow rise in Merge and then release it to alternate separation and shared liquid masses."
+          "mapping": null
         },
         {
           "key": "wandering",
@@ -2173,7 +2173,7 @@
           "label": "Turbulence",
           "behaviour": "Warps the blob field through several animated spatial frequencies.",
           "explanation": "The first half increases broad deformation; above the midpoint additional higher-frequency warp enters progressively rather than switching modes.",
-          "mapping": "Use a slow envelope that crosses the midpoint to reveal finer warp frequencies."
+          "mapping": null
         },
         {
           "key": "color_groups",
@@ -2199,29 +2199,29 @@
         {
           "key": "color_a",
           "label": "Color A",
-          "behaviour": "Colours the first blob family.",
-          "explanation": "Active with all Color Groups settings.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "color_b",
           "label": "Color B",
-          "behaviour": "Colours the second blob family.",
-          "explanation": "Requires at least two Color Groups to appear as its own family.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "color_c",
           "label": "Color C",
-          "behaviour": "Colours the third blob family.",
-          "explanation": "Requires three Color Groups; local contact colours are computed from the families that overlap.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         },
         {
           "key": "bg_color",
           "label": "BG Color",
-          "behaviour": "Colours the lamp's internal background.",
-          "explanation": "The host colour-opacity value controls its visibility independently of blob colours.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -2264,7 +2264,7 @@
       ],
       "copy": {
         "short": "Imagine seeing an electrostatic energy field in a couple of colors, maybe across a couple of materials too.",
-        "about": "Generates a field of animated trajectories driven by four structural modes. Lines respond to vector flow, local wave warp and attract/repel poles; increasing Pole Count disperses those deformation centres across the canvas and weakens their individual pull, while Spread lets paths peel away from the shared field. Use a small number of stronger poles for prominent bends, or disperse the same field into more centres. Accent can pick out a subset of paths while the rest keep the structural field visible.",
+        "about": "Generates a field of animated trajectories driven by four structural modes. Lines respond to vector flow, local wave warp and attract/repel poles; increasing Pole Count disperses those deformation centres across the canvas and weakens their individual pull, while Spread lets paths peel away from the shared field.",
         "implementation": "Canvas2D; deterministic emitter families; four vector-field topologies; localized attract/repel pole field with count-dependent spatial dispersion and force attenuation; per-line dual-frequency local warp; progressive per-line spread; deterministic accent subset; transparent output."
       },
       "parameters": [
@@ -2322,14 +2322,14 @@
           "label": "Path Length",
           "behaviour": "Controls how many integration steps are used to extend each trajectory.",
           "explanation": null,
-          "mapping": "Increase path length gradually to reveal more of each trajectory; avoid sudden high density and path-length peaks on constrained machines."
+          "mapping": null
         },
         {
           "key": "spread",
           "label": "Spread",
           "behaviour": "Separates emitters and progressively disperses individual paths, while relaxing the system's containment at high values.",
           "explanation": null,
-          "mapping": "Try a slow opening envelope while Pole Force bends the paths around their centres."
+          "mapping": null
         },
         {
           "key": "line_width",
@@ -2355,15 +2355,15 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours the base field paths.",
+          "behaviour": "Sets the primary line color.",
           "explanation": null,
           "mapping": null
         },
         {
           "key": "accent_color",
           "label": "Accent Color",
-          "behaviour": "Colours the deterministic accent subset redrawn above the base paths.",
-          "explanation": "The accent strokes are wider than the base strokes; Accent selects their share.",
+          "behaviour": "Sets the secondary accent color.",
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -2406,7 +2406,7 @@
       ],
       "copy": {
         "short": "The first time I tried it, it just looked like Homer Simpson's two lonely hairs.",
-        "about": "Builds a repeated family from one source curve then transforms each copy through spacing, displacement, phase offset, scale, rotation, warp and travelling propagation. Keep one simple curve family and let the repetitions fan out through Rotation Step. A little Propagation goes a long way when the family starts to move.",
+        "about": "Builds a repeated family from one source curve then transforms each copy through spacing, displacement, phase offset, scale, rotation, warp and travelling propagation.",
         "implementation": "Canvas2D; four base-curve systems; progressive repetition engine; normal-based displacement; secondary warp layer; scale and rotation steps; propagation-based cascading deformation with speed decoupled from playback BPM; transparent output."
       },
       "parameters": [
@@ -2450,14 +2450,14 @@
           "label": "Scale Step",
           "behaviour": "Applies a progressive scale difference across the repetition family.",
           "explanation": null,
-          "mapping": "Pair progressive scale and rotation changes to alternate nested and spread-out families."
+          "mapping": null
         },
         {
           "key": "rotation_step",
           "label": "Rotation Step",
           "behaviour": "Applies a progressive rotation difference across the repetition family.",
           "explanation": null,
-          "mapping": "Slowly fan the copies apart or back towards one another."
+          "mapping": null
         },
         {
           "key": "curve_tension",
@@ -2478,7 +2478,7 @@
           "label": "Propagation",
           "behaviour": "Controls how deformation phase cascades across the repetition family. Internal gain is intentionally extreme (x5)",
           "explanation": "Changes the delay / travel logic of the transformation from one copy to another without changing Motion BPM.",
-          "mapping": "Keep a small modulation range around your chosen setting: the code applies an internal fivefold gain."
+          "mapping": null
         },
         {
           "key": "line_width",
@@ -2497,8 +2497,8 @@
         {
           "key": "line_color",
           "label": "Line Color",
-          "behaviour": "Colours every repeated curve.",
-          "explanation": "The drawing has no separate accent palette; the layered line geometry supplies the variation.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],
@@ -2541,7 +2541,7 @@
       ],
       "copy": {
         "short": "They do seem like sticky plants, but they were actually a branching coral system.",
-        "about": "Generates a family of coral-like line structures that branch, fork and build ribbed fan patterns across the canvas. The system can grow inward from each edge or appear at random in-canvas origins, shifting between tidy formations and more irregular, asymmetrical growth. Grow the branching lines first, then reveal a denser set of ribs. Changing Seed is a new colony; changing Growth is a way of showing more or less of the existing one.",
+        "about": "Generates a family of coral-like line structures that branch, fork and build ribbed fan patterns across the canvas. The system can grow inward from each edge or appear at random in-canvas origins, shifting between tidy formations and more irregular, asymmetrical growth.",
         "implementation": "Canvas2D; deterministic procedural branching system; inward edge-growth and in-canvas random modes; rib generation tied to main branches; spread used as spatial dispersion rather than bouquet opening; asymmetry influences both growth path and origin placement; transparent output."
       },
       "parameters": [
@@ -2599,7 +2599,7 @@
           "label": "Growth",
           "behaviour": "Controls how much of the coral is drawn.",
           "explanation": "Acts like a reveal/progression parameter for the colony.",
-          "mapping": "Use a rising envelope to reveal the existing structure progressively."
+          "mapping": null
         },
         {
           "key": "rib_density",
@@ -2613,14 +2613,14 @@
           "label": "Rib Length",
           "behaviour": "Controls how far the ribs extend from the main branches.",
           "explanation": null,
-          "mapping": "Try slow changes while Growth is held high to open and close the ribbed fans."
+          "mapping": null
         },
         {
           "key": "seed",
           "label": "Seed",
           "behaviour": "Changes the deterministic arrangement of the coral colony.",
           "explanation": "A new seed changes origin positions, directional variance and branching distribution",
-          "mapping": "Use stepped changes for distinct colonies rather than trying to interpolate the seed continuously."
+          "mapping": null
         },
         {
           "key": "asymmetry",
@@ -2632,15 +2632,15 @@
         {
           "key": "branch_color",
           "label": "Branch Color",
-          "behaviour": "Colours the main branching coral structures.",
+          "behaviour": null,
           "explanation": null,
           "mapping": null
         },
         {
           "key": "rib_color",
           "label": "Rib Color",
-          "behaviour": "Colours the lateral ribs growing from the branches.",
-          "explanation": "Rib Density and Rib Length determine how much of this colour appears.",
+          "behaviour": null,
+          "explanation": null,
           "mapping": null
         }
       ],

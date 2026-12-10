@@ -1,5 +1,5 @@
 # INDEX — Editorial Completion / Full Catalogue
-**10 December 2026 · CANDIDATE · STOP — OWNER REVIEW**
+**10 December 2026 · OWNER WORKBOOK RECONCILED · CANDIDATE · STOP BEFORE INTEGRATION**
 
 Baseline: INDEX HTML 0.23.0, INDEX Benchmark 0.4.0 FINAL; commit `84a4f98e7d17ece7f05633d69984bac21523f828`. This directory is a review-only addition. The released site, the two operational catalogues, all standalone HTMLs and the benchmark evidence remain unchanged.
 
@@ -10,7 +10,8 @@ Baseline: INDEX HTML 0.23.0, INDEX Benchmark 0.4.0 FINAL; commit `84a4f98e7d17ec
 - coverage-tools.csv — 58 tool-level rows
 - coverage-controls.csv — 393 individual controls with manifest key, type, range/default, eligibility and editorial notes
 - source-receipt.json — 58 HTML Git blob IDs and historical SHA-256 pins, extracted manifests, upstream source receipts for 38 FX
-- generator-corrections.json — exact original text / correction ledger for generator issues
+- generator-corrections.json — historical first-candidate correction ledger (superseded where owner declined)
+- owner-review.json — workbook SHA-256, decision precedence, exact candidate blobs, residual issues and current counts
 - ISSUES.md — discrepancies and scope limitations
 - INTEGRATION-PROPOSAL.md — phase B design only
 - index.html and preview-catalogues.js — isolated preview using the released tool page's runtime, styles and original HTMLs
@@ -22,17 +23,17 @@ python3 -m http.server 8779 --bind 127.0.0.1
 ```
 Open http://127.0.0.1:8779/labs/editorial-review/ in a browser. Use GENERATORS / FX and CHANGE TOOL. The banner identifies the candidate. The original catalogue pages remain the released version. The review loader rejects non-loopback origins. Stop the server with Ctrl+C. No installation or build is required for review.
 
-## Coverage
+## Owner-reviewed coverage
 
-| Group | Tools | Controls | Behaviours | Explanations | Modulation tips |
+| Group | Tools | Controls reviewed | Behaviours | Explanations | Mapping text |
 |---|---:|---:|---:|---:|---:|
-| Generators before | 20 | 207 | 207 | 100 | 33 |
-| Generators candidate | 20 | 250 | 250 | 130 | 88 |
-| FX before | 38 | 143 | 18 | 0 | 0 |
-| FX candidate | 38 | 143 | 143 | 79 | 111 |
-| Total candidate | 58 | 393 | 393 | 209 | 199 |
+| Generators | 20 | 250 | 232 | 105 | 34 |
+| FX | 38 | 143 | 85 | 51 | 18 |
+| Total | 58 | 393 | 317 | 156 | 52 |
 
-All 174 short/about/implementation fields are nonempty. The 20 existing generator short texts are unchanged; original personal text is retained except documented technical corrections. Existing explanations may be kept even if similar to behaviour; the actual INDEX renderer suppresses equivalent thoughts. 43 previously missing generator colour rows and 125 missing FX behaviours were added. There are 330 numeric, 45 colour, 10 toggle and 8 choice controls, as declared by the manifest (stepped numeric values remain numeric). There are 308 audio-eligible keys. 184 optional explanations and 194 optional mappings are intentionally blank: 85 mappings are ineligible and 109 eligible controls lack a useful distinct tip. Suggestions are hypothetical creative routing, not an assertion that Bridge provides a control path. RGB Strobe intentionally has no modulation tips for its flashing parameters.
+Every control is still inventoried and bound to the exact manifest. Empty editorial notes are intentional: 64 controls have no behaviour, explanation or mapping. All short/about fields remain populated; Duotone's implementation is deliberately empty. 51 mapping texts are on audio[] keys; one retained personal legacy comment on Cellular Field drift_bpm is an explicit unresolved review exception, not evidence of a supported modulation route. Do not invent text or change manifest eligibility to satisfy a completeness count.
+
+Generator decisions: 18 ACCEPT, 142 KEEP ORIGINAL. FX DELTA: 22 ACCEPT, 3 KEEP ORIGINAL; direct edits and deletions in the reviewed master/controls sheets take precedence over the earlier accepted candidate text. All editorials are preserved verbatim from the reconciled workbook. No technical inventory changes applied. The review-only stylesheet hides parameter rows with all notes empty without changing actual controls. See owner-review.json for exact workbook and candidate identities. The historical source receipt's original totals remain evidence of the first candidate; owner-review.json records the current totals.
 
 ## Method and evidence boundary
 

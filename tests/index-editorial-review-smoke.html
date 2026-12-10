@@ -14,9 +14,9 @@ try{
    assert(d.querySelector('#editorial-review-banner'),id+' banner');
    assert(d.querySelector('#tool-name').textContent===t.name,id+' name');
    assert(d.querySelector('#short-copy').textContent===t.copy.short,id+' short');
-   assert(d.querySelector('#implementation').textContent===t.copy.implementation,id+' implementation');
+   assert(d.querySelector('#implementation').textContent===(t.copy.implementation??''),id+' implementation');assert(d.querySelector('#implementation').hidden===!t.copy.implementation,id+' implementation visibility');
    const rows=[...d.querySelectorAll('#parameters .parameter-item')];assert(rows.length===t.parameters.length,id+' parameter count');
-   rows.forEach((row,i)=>{const p=t.parameters[i];assert(row.querySelector('.parameter-name').textContent===p.label,id+' label');assert(row.querySelector('.parameter-description')?.textContent.startsWith(p.behaviour.trim()),id+' behaviour '+p.key);assert((row.querySelector('.modulation-copy')?.textContent??null)===(p.mapping??null),id+' mapping '+p.key);});
+   rows.forEach((row,i)=>{const p=t.parameters[i];assert(row.querySelector('.parameter-name').textContent===p.label,id+' label');if(p.behaviour)assert(row.querySelector('.parameter-description')?.textContent.startsWith(p.behaviour.trim()),id+' behaviour '+p.key);if(!p.behaviour&&!p.explanation&&!p.mapping)assert(frame.contentWindow.getComputedStyle(row).display==='none',id+' empty note visible '+p.key);assert((row.querySelector('.modulation-copy')?.textContent??null)===(p.mapping??null),id+' mapping '+p.key);});
    log.push('PASS '+id+' editorial rendering');
  }
  const old=await fetch('../data/tools.json').then(r=>r.json()),t=old.tools[0];
