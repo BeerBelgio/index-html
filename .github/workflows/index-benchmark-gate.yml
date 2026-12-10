@@ -4,6 +4,7 @@ on:
     branches:
       - feat/index-benchmark-0.4.0-20261130
       - chore/release-0.23.0-20261201
+      - chore/release-0.24.0-20261210-r1
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +30,9 @@ jobs:
           test ! -e .github/workflows/signal-des-growth.yml
           test ! -e labs/benchmark/variant.json
           git diff --exit-code
+      - name: Confirm accepted editorial overlay (release 0.25.0)
+        if: github.ref_name == 'chore/release-0.24.0-20261210-r1'
+        run: node tests/editorial-integration.test.cjs
       - name: Stage trusted identity probe on separate origin
         run: |
           python3 tools/benchmark/stage-experiment.py --source "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/index-ab" --tool openmosh-grain --identity-probe
@@ -46,8 +50,19 @@ jobs:
           node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/benchmark-integration.html "$RUNNER_TEMP/index-benchmark-result.html" "$browser"
           node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab-result.html" "$browser"
           git diff --exit-code
+      - name: Dual FX product regression on candidate
+        if: github.ref_name == 'chore/release-0.24.0-20261210-r1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/index-dual-release-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/playground-dual-fx.html "$RUNNER_TEMP/index-dual-release-result.html" "$browser"
       - name: Published HTTPS read-only initialization (pre-promotion)
-        if: github.ref_name == 'chore/release-0.23.0-20261201'
+        if: github.ref_name == 'chore/release-0.23.0-20261201' || github.ref_name == 'chore/release-0.24.0-20261210-r1'
         shell: bash
         run: |
           set -euo pipefail
@@ -67,4 +82,6 @@ jobs:
             ${{ runner.temp }}/index-main-http.log
             ${{ runner.temp }}/index-ab-http.log
             ${{ runner.temp }}/index-public-*.html
+            ${{ runner.temp }}/index-dual-release-*.html
+            ${{ runner.temp }}/index-dual-release-http.log
           retention-days: 7

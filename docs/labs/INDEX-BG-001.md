@@ -3,7 +3,7 @@
 **Date:** 2026-12-02  
 **State:** OWNER APPROVED DIRECTION / B0 EXPLORATION  
 **Baseline:** INDEX HTML 0.23.0 FINAL, tag and main `84a4f98e7d17ece7f05633d69984bac21523f828`  
-**Candidate platform target:** 0.24.0 (subject to normal promotion).  
+**Candidate platform target:** 0.25.0 (subject to normal promotion).  
 **Benchmark:** 0.4.0 FINAL, historical reference dataset unchanged.
 
 ## 1. Scope and authority
@@ -73,6 +73,10 @@ Implementation: BACKGROUND toggle above five creative slots, OFF and black on re
 
 Historical staging validates exact inverse substitutions in playground.html and playground.js against the unchanged pins (the former also reverses prior navigation and build metadata). Additive JS/CSS modules, no modified pinned renderer, no repinning or rewritten dataset. Keep editorial overlay and creative HTMLs unchanged.
 
-B3 hosted qualification: B0 pixel oracle, B1 software smoke, actual product UI/pixel tests (including fallback and context restoration), existing import, FX/history and orientation regressions, and the 102-check Benchmark gate with trusted A/B staging. The owner will test the published Playground in one pass after manual merge; check BG-only/default, colour recall, five layers, transparent generator/blend, L1 FX and history, pause/play, clear/reset, fallback and rough FPS/CPU behaviour. This is functional live acceptance, not a paired native GPU performance qualification. No automatic release; platform build 0.23.0 with Unreleased changelog until cumulative 0.24.0 approval.
+B3 hosted qualification: B0 pixel oracle, B1 software smoke, actual product UI/pixel tests (including fallback and context restoration), existing import, FX/history and orientation regressions, and the 102-check Benchmark gate with trusted A/B staging. The owner will test the published Playground in one pass after manual merge; check BG-only/default, colour recall, five layers, transparent generator/blend, L1 FX and history, pause/play, clear/reset, fallback and rough FPS/CPU behaviour. This is functional live acceptance, not a paired native GPU performance qualification. No automatic release; platform build 0.23.0 with Unreleased changelog until cumulative release approval (original 0.24.0 candidate, superseded by 0.25.0).
 
 Rollback: revert B2/B3 production commit(s) via a reviewed PR; retain phase A/B editorial merge and the prior tag. No destructive reset or dataset regeneration.
+
+## 9. LIVE acceptance and release consolidation — 2026-12-10
+
+**B2/B3 CLOSED / OWNER ACCEPTED — Intel functional scope.** PR #21 merged at `cb22ad32f9013825901767d5aabe55b443d57834`, exact candidate tree `f0129e7eb7bb9b6781bc522732ea15d6a8e50cea`; [Pages deployment](https://github.com/BeerBelgio/index-html/actions/runs/48595989366) SUCCESS. Owner reports all nine requested LIVE functional checks passed on Intel. This is a maintainer attestation, not a new instrumented trace. M5 expected compatible by owner, not tested for BG; no M5 BG PASS is claimed. Native paired B1 is deferred, cost unmeasured. Historical reference classifications remain scoped to the pinned runtime and existing evidence. Earlier spontaneous software WebGL context losses during FX import remain unexplained; the final hosted gate qualified independent L1 history and explicit loss/restore, and the owner reports no failures in the Intel LIVE checklist. See [0.25.0 release record](../releases/0.25.0.md) for promotion boundary. No automatic release or tag.

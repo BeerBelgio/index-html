@@ -2,12 +2,13 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
-## [Unreleased]
+## [0.25.0] — 2026-12-10 (Editorial Completion, Background Base & Dual FX)
 
-- Added an optional solid Background base beneath all five Playground layers, with an independent toggle and colour selector. Real composite input for FX and blends; OFF by default, session-only state. Historical renderer and Benchmark pins unchanged. Native performance overhead not yet measured.
-
-- Completed owner-reviewed English editorial documentation for all 58 tools (20 generators / 38 FX, 393 controls reviewed); retained deliberate blanks and personal generator copy.
-- Separated presentation-only copy and parameter notes from the frozen technical catalogues, with revision-bound validation and fallback. Homepage and tool pages use the approved content; creative HTMLs, Playground, acquisition runtime and Benchmark 0.4.0 evidence remain unchanged.
+- Completed owner-reviewed English documentation for 58 tools (20 generators / 38 FX, 393 controls); preserved intentional blanks and personal generator copy. Public text now uses a separate revision-bound editorial layer with validation and fallback.
+- Added an optional opaque solid Background beneath all five Playground layers, with an independent toggle and native colour selector. Real composite input for FX and blends, including FX in L1. OFF by default; session-only state and paused repaint without history advancement.
+- Added two serial WebGL2 FX instances per FX layer, with independent parameters, Wet and history, non-destructive imports and a full-width A/B rack. Five layer cards remain. PRs #23/#24; owner accepted LIVE functionality and FIX01 recheck.
+- Preserved every creative HTML, both technical catalogues, generator contract v1.0, the pinned compositor and all Benchmark 0.4.0 FINAL evidence (2,308 records). Download All remains generator-only; its platform metadata follows the site build.
+- Qualification: PR #22 editorial integration 28/28 and Benchmark 102/102; PR #21 B0 25/25, product BG 28/28, Playground regressions 126/126 and Benchmark 102/102. Maintainer reports all LIVE BG functional checks passed on Intel. M5 BG manual check not run, paired native cost pilot deferred; no new native performance claim. CF-001 remains open. See [release notes and evidence](docs/releases/0.25.0.md).
 
 ## [0.23.0] — 2026-12-01 (OpenMosh FX & INDEX Benchmark)
 

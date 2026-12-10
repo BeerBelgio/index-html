@@ -1,10 +1,10 @@
 /* Verify release metadata and generator-only ZIP entries without a browser or GPU. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
-const version='0.23.0',bench='0.4.0 FINAL',hash=b=>createHash('sha256').update(b).digest('hex');
+const version='0.25.0',bench='0.4.0 FINAL',hash=b=>createHash('sha256').update(b).digest('hex');
 let n=0;const ck=(ok,name)=>{assert(ok,name);console.log('PASS '+name);n++;};
 (async()=>{
- for(const page of ['index.html','about.html','tool.html','playground.html'])assert.equal((read(page).toString().match(/name="index-html-build" content="0\.23\.0"/g)||[]).length,1,page);
+ for(const page of ['index.html','about.html','tool.html','playground.html'])assert.equal((read(page).toString().match(/name="index-html-build" content="0\.25\.0"/g)||[]).length,1,page);
  ck(true,'all four platform build labels aligned');
  for(const page of ['index','benchmark','serial','experiment'])assert(read('labs/benchmark/'+page+'.html').toString().includes(bench),page);
  ck(true,'all four benchmark release labels aligned');
@@ -22,6 +22,6 @@ let n=0;const ck=(ok,name)=>{assert(ok,name);console.log('PASS '+name);n++;};
  ck(bundle.entries.length===24&&!calls.some(p=>p.startsWith('openmosh-fx/')),'generator-only ZIP contents');
  ck(new TextDecoder().decode(bundle.entries.find(e=>e.name.endsWith('/README.txt')).bytes).includes('Current bundle: '+version),'bundle README version');
  ck(hash(read('performance/dataset.json'))==='f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1','reference dataset bytes unchanged');
- ck(read('README.md').toString().includes('labs/benchmark/wordmark.svg')&&read('CHANGELOG.md').toString().includes('## [0.23.0]'),'wordmark and changelog');
+ ck(read('README.md').toString().includes('labs/benchmark/wordmark.svg')&&read('CHANGELOG.md').toString().includes('## [0.25.0]'),'wordmark and changelog');
  console.log('TOTAL '+n+' PASS (release metadata, bundle and pins)');
 })().catch(e=>{console.error(e);process.exitCode=1;});
