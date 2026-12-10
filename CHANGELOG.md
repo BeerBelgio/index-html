@@ -2,6 +2,11 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
+## [Unreleased]
+
+- Completed owner-reviewed English editorial documentation for all 58 tools (20 generators / 38 FX, 393 controls reviewed); retained deliberate blanks and personal generator copy.
+- Separated presentation-only copy and parameter notes from the frozen technical catalogues, with revision-bound validation and fallback. Homepage and tool pages use the approved content; creative HTMLs, Playground, acquisition runtime and Benchmark 0.4.0 evidence remain unchanged.
+
 ## [0.23.0] — 2026-12-01 (OpenMosh FX & INDEX Benchmark)
 
 - Added 38 MIT-licensed OpenMosh FX adapted by zivavu, independent FX catalogue, integrated previews and Playground layer selection. Preserved all upstream exports and the 20 original generators.

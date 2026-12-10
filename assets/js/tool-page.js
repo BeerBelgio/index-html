@@ -33,6 +33,7 @@
 
   const runtime = {
     data: null,
+    editorial: {view: t => t},
     tool: null,
     manifest: null,
     frameWindow: null,
@@ -239,10 +240,10 @@
 
   function renderParameters(items) {
     els.parameters.innerHTML = '';
-    if (!items.length) {
-      els.parameters.innerHTML = '<p class="muted">Parameter notes are still being prepared.</p>';
-      return;
-    }
+    items = items.filter(item => [item.behaviour, item.explanation, item.mapping].some(value => typeof value === 'string' && value.trim()));
+    const card = els.parameters.closest('.content-card');
+    if (card) card.hidden = !items.length;
+    if (!items.length) return;
 
     for (const item of items) {
       const article = document.createElement('div');
@@ -721,7 +722,8 @@
   function loadTool(tool) {
     const token=++runtime.loadToken;
     const isFX=tool.toolType==='effect';
-    updateSearchMetadata(tool);
+    const editorialTool = runtime.editorial.view(tool);
+    updateSearchMetadata(editorialTool);
     runtime.tool = tool;
     runtime.manifest = null;
     runtime.frameWindow = null;
@@ -740,7 +742,7 @@
       els.category.value=tool.toolType;
       els.category.parentElement.dataset.label=els.category.selectedOptions[0].textContent;
       populatePicker(runtime.data.tools.filter(t=>t.toolType===tool.toolType),tool.slug);
-      renderEditorial(tool);
+      renderEditorial(editorialTool);
       window.IndexToolPerformance?.show(tool);
     } else {
       document.title = `INDEX HTML - ${tool.name}`;
@@ -844,6 +846,8 @@
       if (!runtime.standaloneMode) bindEmailFallback();
 
       runtime.data = await window.IndexCatalogues.load();
+      // The isolated owner-review page deliberately supplies its own candidate catalogue.
+      if (window.IndexEditorial) runtime.editorial = await window.IndexEditorial.load(runtime.data.tools);
 
       const tools = Array.isArray(runtime.data.tools) ? runtime.data.tools : [];
       if (!tools.length) throw new Error('No tools are defined in data/tools.json.');

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>INDEX editorial review smoke</title><pre id="results" data-result="PENDING">Running</pre><iframe title="Review tool" width="1024" height="800"></iframe><script>
+(async()=>{
+const out=document.querySelector('#results'),frame=document.querySelector('iframe');
+const wait=async(test)=>{const end=Date.now()+7000;while(Date.now()<end){if(test())return;await new Promise(r=>setTimeout(r,50));}throw Error('Timed out: '+frame.src);};
+const assert=(x,m)=>{if(!x)throw Error(m)};
+try{
+ const [g,f]=await Promise.all(['tools','fx'].map(k=>fetch('../labs/editorial-review/'+k+'.candidate.json').then(r=>r.json())));
+ const tools=[...g.tools,...f.tools],log=[];
+ for(const id of ['IDX-004','IDX-001','openmosh-duotone','openmosh-grain','openmosh-feedback']){
+   const t=tools.find(x=>x.toolId===id);assert(t,id);
+   frame.src='../labs/editorial-review/?tool='+encodeURIComponent(t.slug);
+   await wait(()=>frame.contentDocument?.querySelector('#description')?.textContent===t.copy.about);
+   const d=frame.contentDocument;
+   assert(d.querySelector('#editorial-review-banner'),id+' banner');
+   assert(d.querySelector('#tool-name').textContent===t.name,id+' name');
+   assert(d.querySelector('#short-copy').textContent===t.copy.short,id+' short');
+   assert(d.querySelector('#implementation').textContent===(t.copy.implementation??''),id+' implementation');assert(d.querySelector('#implementation').hidden===!t.copy.implementation,id+' implementation visibility');
+   const notes=t.parameters.filter(p=>[p.behaviour,p.explanation,p.mapping].some(v=>typeof v==='string'&&v.trim()));
+   const rows=[...d.querySelectorAll('#parameters .parameter-item')];assert(rows.length===notes.length,id+' parameter count');
+   rows.forEach((row,i)=>{const p=notes[i];assert(row.querySelector('.parameter-name').textContent===p.label,id+' label');if(p.behaviour)assert(row.querySelector('.parameter-description')?.textContent.startsWith(p.behaviour.trim()),id+' behaviour '+p.key);assert((row.querySelector('.modulation-copy')?.textContent??null)===(p.mapping??null),id+' mapping '+p.key);});
+   log.push('PASS '+id+' editorial rendering');
+ }
+ const t=tools[0];
+ frame.src='../tool.html?tool='+encodeURIComponent(t.slug);
+ await wait(()=>frame.contentDocument?.querySelector('#description')?.textContent===t.copy.about);
+ assert(!frame.contentDocument.querySelector('#editorial-review-banner'),'production preview leaked');
+ log.push('PASS operational candidate renders owner data without review banner');
+ out.textContent=log.join('\n');out.dataset.result='PASS';
+}catch(e){out.textContent=String(e.stack||e);out.dataset.result='FAIL';}
+})();
+</script>

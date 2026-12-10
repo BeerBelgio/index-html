@@ -1,0 +1,92 @@
+{
+  "schema": "index-editorial-owner-review/1",
+  "date": "2026-12-10",
+  "workbook": {
+    "name": "index-html_content-inventory_v11_EDITORIAL-REVIEW (1).xlsx",
+    "sha256": "7d9d24ab9337c5dd2e4d0a0b162bfa34087ecc736fbd6932d72fda47ebe16cd9"
+  },
+  "previousHead": "e9d5348e60f1b0e09785f30dcbaea5d1736b39b8",
+  "decisions": {
+    "generators": {
+      "accept": 18,
+      "keepOriginal": 142
+    },
+    "fx": {
+      "accept": 22,
+      "keepOriginal": 3
+    },
+    "precedence": "Generator main cells plus explicit GEN DELTA decisions. FX direct edits, including empty cells, supersede prior accepted text; three KEEP ORIGINAL short-copy choices restore released text. Technical inventory values are not copied into runtime."
+  },
+  "candidateBlobs": {
+    "tools.candidate.json": "f70520f954da19a2a56165fa3a7ad394adda755f",
+    "fx.candidate.json": "6c5ee762501a9da5d8f70cf9226af2808c4e161b"
+  },
+  "totals": {
+    "controls": 393,
+    "numeric": 330,
+    "color": 45,
+    "toggle": 10,
+    "choice": 8,
+    "eligible": 308,
+    "mappings": 52,
+    "explanations": 156,
+    "behaviours": 317,
+    "blankNotes": 64,
+    "legacyMappingExceptions": 1
+  },
+  "exceptions": [
+    {
+      "toolId": "IDX-004",
+      "key": "drift_bpm",
+      "text": "usually I don't map it, but go wild",
+      "reason": "Owner KEEP ORIGINAL; personal historical wording, not an available audio[] route; resolve before integration."
+    }
+  ],
+  "inventoryFindings": [
+    {
+      "toolId": "IDX-004",
+      "key": "core_color",
+      "field": "Audio Sync?",
+      "workbook": "No (KEEP ORIGINAL)",
+      "manifest": "Yes",
+      "disposition": "No mapping tip; do not alter audio[]; distinction between manifest eligibility and owner inventory choice."
+    },
+    {
+      "toolId": "IDX-004",
+      "key": "edge",
+      "field": "Audio Sync?",
+      "workbook": "ACCEPT Yes in GEN DELTA",
+      "manifest": "Yes",
+      "disposition": "Record accepted inventory correction only; no manifest change."
+    },
+    {
+      "toolId": "IDX-005",
+      "key": "accent_color",
+      "field": "Step",
+      "workbook": "#E8DDC8",
+      "manifest": null,
+      "disposition": "Inventory typo; no technical change."
+    },
+    {
+      "toolId": "openmosh-duotone",
+      "field": "copy.implementation",
+      "workbook": null,
+      "disposition": "Intentional owner blank."
+    },
+    {
+      "toolId": "openmosh-soft-glitch",
+      "field": "copy.short",
+      "workbook": "triplet made stretches, then fits of torn bands and colour shifts.",
+      "disposition": "Preserved verbatim; unusual wording, owner may review."
+    },
+    {
+      "toolIds": [
+        "openmosh-rgb-burst",
+        "openmosh-relief",
+        "openmosh-slices"
+      ],
+      "field": "copy.short",
+      "disposition": "Owner KEEP ORIGINAL. Figurative descriptions retained; literal shader behavior clarified in implementation/other documentation. No silent rewrite."
+    }
+  ]
+}
