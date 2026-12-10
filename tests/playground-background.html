@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>INDEX BG product integration</title><style>body{font:13px monospace}iframe{width:1000px;height:780px;border:0}pre{white-space:pre-wrap}</style></head><body><pre id="results" data-result="PENDING">Running</pre><iframe title="Playground"></iframe>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>INDEX BG product integration</title><style>body{font:13px monospace}iframe{width:640px;height:680px;border:0}pre{white-space:pre-wrap}</style></head><body><pre id="results" data-result="PENDING">Running</pre><iframe title="Playground"></iframe>
 <script>
 (async()=>{
  const out=document.querySelector('#results'),frame=document.querySelector('iframe');
@@ -53,7 +53,8 @@
   vis(5);ck(near(pixel(),[208,32,64,255]),'hidden layer leaves BG');vis(5);
   $('pg-reset').click();ck(on()&&$('pg-bg-color').value==='#d02040','tool RESET does not reset BG');
   clear(5);ck($('pg-play').disabled&&$('pg-role').textContent==='0 / 5 LAYERS'&&near(pixel(),[208,32,64,255]),'last CLEAR stops creative playback and leaves GPU BG');
-  pick(1);load(feedback,'bg-feedback.html');
+  // Independent L1 history scenario: do not carry the preceding software GPU context across tests.
+  await open();toggle();color('#d02040');pick(1);load(feedback,'bg-feedback.html');
   await wait(()=>fx&&card(1).textContent.includes('Original Feedback History')&&fx.stats().seeded,'L1 history FX seeded by BG');
   pause();const before=fx.stats().frame;
   color('#14508c');
@@ -65,7 +66,7 @@
   const oldWidth=$('pg-gpu-lab').width;frame.style.width='420px';
   await wait(()=>$('pg-gpu-lab').width!==oldWidth,'responsive resize');
   ck(near(pixel(),[20,80,140,255])&&cards().length===5&&$('pg-bg-controls').getBoundingClientRect().width>0,'responsive resize retains BG and five cards');
-  frame.style.width='1000px';await sleep(150);
+  frame.style.width='640px';await sleep(150);
   clear(1);
   const gpu=$('pg-gpu-lab'),ext=gpu.getContext('webgl2').getExtension('WEBGL_lose_context');
   ck(!!ext,'context-loss extension available');
