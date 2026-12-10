@@ -1,0 +1,119 @@
+name: INDEX Dual FX integration and regression
+on:
+  push:
+    branches:
+      - feat/index-dual-fx-001-20261210
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/js/playground-dual-fx.js'
+      - 'assets/css/playground-dual-fx.css'
+      - 'tests/playground-dual-fx.html'
+permissions:
+  contents: read
+jobs:
+  bg-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check frozen renderer and dataset
+        run: |
+          echo 'b76950573e1261f9f4e49d169eb47a2a30b6c737b7e14cc2f095155509786258  assets/js/playground-webgl2-lab.js' | sha256sum -c -
+          echo 'f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1  performance/dataset.json' | sha256sum -c -
+      - name: Isolated real Chromium BG oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/bg-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/index-bg-exploration.html "$RUNNER_TEMP/bg-result.html" "$browser"
+      - name: B1 paired pilot smoke (software only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8780 --bind 127.0.0.1 >"$RUNNER_TEMP/bg-pilot-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8780/tests/index-bg-pilot-smoke.html "$RUNNER_TEMP/bg-pilot-result.html" "$browser"
+      - name: Product BG and Playground regression (software Chromium)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check assets/js/playground-background.js
+          node --check assets/js/playground.js
+          node --check assets/js/playground-dual-fx.js
+          node tests/preflight-compatibility.mjs
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/bg-product-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          for fixture in playground-dual-fx playground-background playground-gate-a-smoke playground-import-nondestructive playground-webgl2-local-fx-smoke webgl2-gate-b webgl2-imagebitmap-orientation; do
+            node tests/run-browser-smoke.mjs "http://127.0.0.1:8779/tests/$fixture.html" "$RUNNER_TEMP/bg-$fixture.html" "$browser"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-dual-fx-evidence
+          path: |
+            ${{ runner.temp }}/bg-result.html
+            ${{ runner.temp }}/bg-http.log
+            ${{ runner.temp }}/bg-pilot-http.log
+            ${{ runner.temp }}/bg-pilot-result.html
+            ${{ runner.temp }}/bg-product-http.log
+            ${{ runner.temp }}/bg-playground-*.html
+            ${{ runner.temp }}/bg-webgl2-*.html
+          retention-days: 7
+  benchmark-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline regression and immutable reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in labs/benchmark/*.js; do node --check "$f"; done
+          for f in tools/benchmark/*.test.cjs; do node "$f"; done
+          echo 'f405f79715586f901cc4904ffbffae080c69a00859a8ae5b8f9ab07082c4dfb1  performance/dataset.json' | sha256sum -c -
+          test ! -e .github/workflows/signal-des-growth.yml
+          test ! -e labs/benchmark/variant.json
+          git diff --exit-code
+      - name: Stage trusted identity probe on separate origin
+        run: |
+          python3 tools/benchmark/stage-experiment.py --source "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/index-ab" --tool openmosh-grain --identity-probe
+      - name: Real browser integration and isolated A/B initialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/index-main-http.log" 2>&1 &
+          main=$!
+          python3 -m http.server 8781 --bind 127.0.0.1 --directory "$RUNNER_TEMP/index-ab" >"$RUNNER_TEMP/index-ab-http.log" 2>&1 &
+          ab=$!
+          trap 'kill "$main" "$ab" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8779/tests/benchmark-integration.html "$RUNNER_TEMP/index-benchmark-result.html" "$browser"
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab-result.html" "$browser"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-dual-fx-benchmark-gate
+          path: |
+            ${{ runner.temp }}/index-benchmark-result.html
+            ${{ runner.temp }}/index-ab-result.html
+          if-no-files-found: warn
+          retention-days: 7

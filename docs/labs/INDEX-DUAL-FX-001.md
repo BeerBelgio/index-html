@@ -1,0 +1,10 @@
+# INDEX-DUAL-FX-001 — Product candidate
+Owner accepted dynamic allocation direction 2026-12-10. This candidate implements **native INDEX** serial FX A/B, not Bridge parameter-bank allocation. Five layer cards remain. A uses existing layer opacity/blend (Dry/Wet); B has independent Wet and normal blend. Layer ON/OFF applies to both. Select FX A or + FX B within a WebGL2 FX layer, then load catalogue FX or local HTML via existing staging. B rejects generators and legacy FX. Both use the same unmodified compositor with unique IDs, separate state and history. Replacing A with another WebGL2 effect retains B; replacing A with a generator or legacy FX clears B only after successful activation. Remove B separately; clear layer removes both. Failed imports retain existing instances. No creative parameter limit in native INDEX. No new persistence. No performance-based admission; existing GPU resource checks still apply.
+
+Historical baseline: cb22ad32f9013825901767d5aabe55b443d57834. Existing playground.js, compositor, catalogues, creative files and Benchmark evidence preserved. Live entrypoint is playground-dual-fx.js; staging reverses only exact shell substitutions before checking original pinned digest. Roll back by reverting this PR. No release promotion, Bridge write or DES write.
+
+## Qualification
+Hosted product browser tests and existing BG/import/renderer regression; trusted A/B and immutable dataset gate. CI must pass before owner merges. Then single live owner checklist: add A/B, change both parameters and Wet, duplicate history FX and reset selected history, replace/remove B and A, invalid import retains state, BG ON/OFF L1, all five layers, pause/repaint and reload. Native performance not qualified; no ten-FX capacity or Bridge parity claim.
+
+## Study
+38 FX manifests, 673/703 distinct unordered pairs fit a hypothetical 12 numeric slots; 708/741 including duplicate pairs. Duotone uses one numeric and two colors. Bridge dynamic bank and second Wet require separate host-specific verification. Historical serial 11 ordered chains functionally PASS on Intel and M5, not a blanket performance guarantee.
