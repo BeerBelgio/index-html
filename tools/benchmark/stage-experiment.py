@@ -61,8 +61,8 @@ def stage(source,dest,tool_id,variant):
    if name=='playground.html' and sha(actual)!=digest and 'labs/benchmark/site-nav.css' in pin['files']:
     # Only the exact navigation-only delta may differ from the historical Playground shell.
     # Restore only the exact live dual-FX entrypoint and stylesheet delta.
-    dual_script=b'<script src="assets/js/playground-dual-fx.js?v=dual001"></script>'
-    dual_css=b'<link rel="stylesheet" href="assets/css/playground-dual-fx.css?v=dual001">\n'
+    dual_script=b'<script src="assets/js/playground-dual-fx.js?v=dual002"></script>'
+    dual_css=b'<link rel="stylesheet" href="assets/css/playground-dual-fx.css?v=dual002">\n'
     if dual_script in actual or dual_css in actual:
      check(actual.count(dual_script)==1 and actual.count(dual_css)==1,'Unexpected dual-FX shell delta')
      actual=actual.replace(dual_script,b'<script src="assets/js/playground.js?v=bg001"></script>',1).replace(dual_css,b'',1)
