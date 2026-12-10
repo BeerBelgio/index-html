@@ -4,7 +4,7 @@
  const out=document.querySelector('#results'),frame=document.querySelector('iframe');
  let count=0;const ck=(ok,msg)=>{if(!ok)throw Error(msg);count++;out.textContent+='\nPASS '+msg;};
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
- const wait=async(fn,msg)=>{const end=performance.now()+9000;while(performance.now()<end){if(fn())return;await sleep(50);}throw Error('Timeout '+msg);};
+ const wait=async(fn,msg)=>{const end=performance.now()+9000;while(performance.now()<end){if(fn())return;await sleep(50);}throw Error('Timeout '+msg+'; '+JSON.stringify({status:d?.getElementById('pg-status')?.textContent,log:d?.getElementById('pg-log')?.textContent?.slice(-2500),rack:d?.getElementById('pg-layers')?.textContent,fx:fx?.stats(),stack:last?.stack?.map(x=>[x.role,x.id,x.visible,!!x.manifest]),gpu:d?.getElementById('pg-gpu-lab')?.style.display,playing:d?.getElementById('pg-play')?.textContent}));};
  let d,w,lab=null,last=null,fx=null;
  const $=id=>d.getElementById(id),cards=()=>[...d.querySelectorAll('.pg-layer-card')];
  const card=i=>cards()[i-1],pick=i=>card(i).querySelector('.pg-layer-pick').click(),clear=i=>card(i).querySelector('.pg-layer-clear').click(),vis=i=>card(i).querySelector('.pg-layer-visibility').click();
