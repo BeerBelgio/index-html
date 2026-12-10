@@ -1,7 +1,7 @@
 # INDEX HTML — Development roadmap
 
 **Status:** Active working reference · **Last reviewed:** 2026-12-10  
-**Current platform build:** `0.23.0`  
+**Current platform build:** `0.25.0`  
 **Scope:** INDEX HTML website, Playground and standalone tool ecosystem; **not** the separately versioned INDEX-HTML Bridge.
 
 This roadmap records approved directions and open technical questions. It is **not** a release promise, schedule, frozen feature specification or change to the [INDEX Tool Contract](INDEX-TOOL-CONTRACT.md). Priorities may change after experimentation and maintainer review.
@@ -16,9 +16,14 @@ This roadmap records approved directions and open technical questions. It is **n
 - Playground imports now preflight compatibility, preserve active layers on rejection and expose concise diagnostics; ImageBitmap orientation corrected. 38 OpenMosh effects are integrated under MIT, with separate catalogue and preserved upstream provenance.
 - INDEX Benchmark 0.4.0 provides local-only acquisitions and a graphical reference dataset (2,308 accepted records across Intel and M5). Historical acquisition kernels and dataset remain pinned; no community collection infrastructure.
 
+- **Editorial Completion:** owner-approved v12 text is integrated for 58 tools; independent presentation overlay, frozen technical catalogues unchanged (PR #22).
+- **INDEX-BG-001:** optional solid BG below L1–L5, outside the five-slot budget, OFF by default. Hosted gates passed and owner accepted all LIVE functional checks on Intel (PR #21). M5 BG check not run; paired native cost pilot deferred. See [implementation and acceptance](labs/INDEX-BG-001.md). Bridge remains independently governed.
+
+- **INDEX-DUAL-FX-001 / FIX01:** native serial A/B FX per FX layer, separate Wet and history, full-width rack; PRs #23/#24 merged and LIVE owner accepted. Dynamic Bridge allocation approved as a direction, not implemented or qualified in Bridge. See [study and acceptance](labs/INDEX-DUAL-FX-001.md).
+
 ## Next work — candidates, scope not yet frozen
 
-- **INDEX-BG-001 — Background base (owner-approved B2/B3 candidate):** optional opaque solid colour below L1–L5, outside the five-slot budget; OFF by default. Use an internal constant source with the unchanged pinned compositor. Native B1 performance comparison deferred by owner; hosted qualification and live functional acceptance before release. Preserve INDEX Benchmark 0.4.0, historical acquisition evidence and rollback. See [exploratory mandate](labs/INDEX-BG-001.md). Target platform 0.24.0 is a proposal, not a released version. Bridge integration is independently governed.
+- **Code Optimization:** first trusted local A/B experiments Lava Lamp and Cassini Flow; FX priorities Relief, Blur and Fiber Displace. Compare exact revisions and artistic behavior on Intel/M5 before promotion; preserve historical evidence. See [comparative reference](../performance/COMPARISON.md).
 
 - **INDEX-native FX:** continue targeted tests and optimization of the integrated OpenMosh exports before considering broader compatibility or an FX contract freeze. Use trusted local A/B to investigate individual revisions; preserve reference evidence. This does not certify Bridge or OpenMosh parity.
 - **Tool development:** continue generator/FX experiments under the existing [development and FREEZE guidelines](INDEX-TOOL-CONTRACT.md), preserving quality and host-independent creative controls.
@@ -27,7 +32,7 @@ This roadmap records approved directions and open technical questions. It is **n
 ## Subsequent research — requires separate decisions
 
 - **Two-input compositor (A/B):** design and validate source input handling, state, execution and host behaviour before proposing a stable API; distinct from ordinary multi-layer blending.
-- **Audio-driven native tools:** research direct audio/waveform/FFT input and its transport/ownership; distinct from the existing `audio[]` control-modulation eligibility.
+- **Audio-driven native tools (after optimization):** research direct audio/waveform/FFT input and its transport/ownership; distinct from the existing `audio[]` control-modulation eligibility.
 - **Catalogue evolution:** maintain tool metadata, creative lineage, documentation and packaging as new roles become sufficiently tested.
 
 ## Maintenance and quality
