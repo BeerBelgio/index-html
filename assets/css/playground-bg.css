@@ -1,0 +1,12 @@
+/* An optional compositor base, separate from the five-slot grid. */
+.pg-bg-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:0 0 9px;background:var(--panel);color:var(--ink)}
+.pg-bg-label{font:800 13px/1.2 var(--display-font);letter-spacing:.03em}
+.pg-bg-toggle{font:800 12px/1 var(--display-font);min-width:50px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;background:transparent;color:var(--ink)}
+.pg-bg-toggle[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--cream,#f6f2e7)}
+.pg-bg-toggle:focus-visible,.pg-bg-controls input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.pg-bg-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pg-bg-controls[hidden]{display:none!important}
+.pg-bg-controls input[type="color"]{width:44px;height:30px;padding:2px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
+.pg-bg-controls output{font:700 12px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.pg-bg-hint{margin-left:auto;font-size:11px;opacity:.72}
+@media(max-width:650px){.pg-bg-row{gap:9px}.pg-bg-hint{margin-left:0;flex-basis:100%}}

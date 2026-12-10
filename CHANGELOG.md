@@ -4,6 +4,8 @@ Changes to the INDEX HTML site, Playground, public contract and tool collection.
 
 ## [Unreleased]
 
+- Added an optional solid Background base beneath all five Playground layers, with an independent toggle and colour selector. Real composite input for FX and blends; OFF by default, session-only state. Historical renderer and Benchmark pins unchanged. Native performance overhead not yet measured.
+
 - Completed owner-reviewed English editorial documentation for all 58 tools (20 generators / 38 FX, 393 controls reviewed); retained deliberate blanks and personal generator copy.
 - Separated presentation-only copy and parameter notes from the frozen technical catalogues, with revision-bound validation and fallback. Homepage and tool pages use the approved content; creative HTMLs, Playground, acquisition runtime and Benchmark 0.4.0 evidence remain unchanged.
 

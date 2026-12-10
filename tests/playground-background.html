@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>INDEX BG product integration</title><style>body{font:13px monospace}iframe{width:640px;height:680px;border:0}pre{white-space:pre-wrap}</style></head><body><pre id="results" data-result="PENDING">Running</pre><iframe title="Playground"></iframe>
+<script>
+(async()=>{
+ const out=document.querySelector('#results'),frame=document.querySelector('iframe');
+ let count=0;const ck=(ok,msg)=>{if(!ok)throw Error(msg);count++;out.textContent+='\nPASS '+msg;};
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async(fn,msg)=>{const end=performance.now()+9000;while(performance.now()<end){if(fn())return;await sleep(50);}throw Error('Timeout '+msg+'; '+JSON.stringify({status:d?.getElementById('pg-status')?.textContent,log:d?.getElementById('pg-log')?.textContent?.slice(-2500),rack:d?.getElementById('pg-layers')?.textContent,fx:fx?.stats(),stack:last?.stack?.map(x=>[x.role,x.id,x.visible,!!x.manifest]),gpu:d?.getElementById('pg-gpu-lab')?.style.display,playing:d?.getElementById('pg-play')?.textContent}));};
+ let d,w,lab=null,last=null,fx=null;
+ const $=id=>d.getElementById(id),cards=()=>[...d.querySelectorAll('.pg-layer-card')];
+ const card=i=>cards()[i-1],pick=i=>card(i).querySelector('.pg-layer-pick').click(),clear=i=>card(i).querySelector('.pg-layer-clear').click(),vis=i=>card(i).querySelector('.pg-layer-visibility').click();
+ const toggle=()=>$('pg-bg-toggle').click();
+ const on=()=>$('pg-bg-toggle').getAttribute('aria-pressed')==='true';
+ const color=v=>{const el=$('pg-bg-color');el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+ const pause=()=>{if(!$('pg-play').disabled&&$('pg-play').textContent==='PAUSE')$('pg-play').click();};
+ const select=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}));};
+ const opacity=(i,v)=>{const el=card(i).querySelector('.pg-opacity-slider');el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+ const pixel=()=>{const gpu=$('pg-gpu-lab'),source=gpu&&gpu.style.display!=='none'?gpu:$('pg-composite');const c=d.createElement('canvas');c.width=c.height=1;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,Math.floor(source.width/2),Math.floor(source.height/2),1,1,0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];};
+ const near=(a,b,tol=2)=>a.every((v,i)=>Math.abs(v-b[i])<=tol);
+ async function open(query=''){
+  await new Promise((ok,bad)=>{frame.onload=ok;frame.onerror=bad;frame.src='../playground.html'+query;});
+  d=frame.contentDocument;w=frame.contentWindow;lab=last=fx=null;
+  await wait(()=>cards().length===5,'five cards');
+  const create=w.IndexWebGL2Lab.create;
+  w.IndexWebGL2Lab.create=args=>{lab=create(args);const render=lab.render;lab.render=(stack,...args)=>{last={stack:stack.slice(),meta:args[2]};return render(stack,...args);};const make=lab.createFX;lab.createFX=(...args)=>{fx=make(...args);return fx;};return lab;};
+ }
+ function load(source,name){const t=new w.DataTransfer();t.items.add(new w.File([source],name,{type:'text/html'}));$('pg-file').files=t.files;$('pg-file').dispatchEvent(new w.Event('change',{bubbles:true}));}
+ const generator=`<!doctype html><html><body><canvas id="sketch-canvas"></canvas><script>
+ window.INDEX_TOOL={schemaVersion:1,role:'generator',name:'BG Solid Fixture',capabilities:{requires:{renderer:'canvas2d',visualInput:'none',audioInput:'none'}},params:[],colors:[{key:'color',label:'Color',default:'#804020'}]};
+ window.indexResize=(w,h)=>{const c=document.querySelector('canvas');c.width=w;c.height=h;};
+ window.indexDraw=(s,ctx)=>{const c=document.querySelector('canvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle=s.color;x.globalAlpha=ctx?.colorOpacity?.color??1;x.fillRect(0,0,c.width,c.height);x.globalAlpha=1;};
+ <\/script></body></html>`;
+ const feedback=await (await fetch('fixtures/original-feedback-history.html')).text();
+ try{
+  await open();
+  ck(!on()&&$('pg-bg-controls').hidden&&$('pg-empty').hidden===false&&$('pg-role').textContent==='0 / 5 LAYERS','default OFF, unchanged five-slot rack');
+  ck(near(pixel(),[0,0,0,0]),'initial transparent compositor');
+  toggle();color('#14508c');
+  ck(on()&&!$('pg-bg-controls').hidden&&$('pg-empty').hidden&&near(pixel(),[20,80,140,255]),'BG alone renders real RGBA');
+  ck($('pg-play').disabled&&!$('pg-gpu-lab')&&$('pg-role').textContent==='0 / 5 LAYERS','BG alone does not start clock or GPU');
+  toggle();ck(!on()&&$('pg-bg-controls').hidden&&!$('pg-empty').hidden&&near(pixel(),[0,0,0,0]),'OFF clears actual pixels and restores placeholder');
+  toggle();ck($('pg-bg-color').value==='#14508c'&&near(pixel(),[20,80,140,255]),'ON restores remembered color');
+  pick(5);load(generator,'bg-solid.html');
+  await wait(()=>card(5).textContent.includes('BG Solid Fixture')&&!!last,'L5 generator');pause();
+  ck(last.stack.length===6&&last.stack[0].bitmap.width===1&&last.stack[0].bitmap.height===1&&last.stack[5].id===5&&cards().length===5,'real GPU uses internal 1×1 source, L5 available');
+  const source=last.stack[0].bitmap;
+  opacity(5,50);ck(near(pixel(),[74,72,86,255],3),'GPU normal blend over opaque BG');
+  const textures=lab.getStats().textureBytesEstimate;
+  toggle();ck(last.stack.length===5&&near(pixel(),[128,64,32,128],3),'GPU OFF restores five-entry stack and alpha');
+  toggle();ck(lab.getStats().textureBytesEstimate===textures&&last.stack[0].bitmap===source,'same source reused and no estimated GPU texture increase');
+  color('#d02040');ck(last.stack[0].bitmap===source&&near(pixel(),[168,48,48,255],3),'paused GPU color updates immediately without replacing source');
+  select(card(5).querySelector('.pg-blend-select'),'multiply');
+  ck(near(pixel(),[156,20,36,255],3),'GPU multiply sees BG');
+  vis(5);ck(near(pixel(),[208,32,64,255]),'hidden layer leaves BG');vis(5);
+  $('pg-reset').click();ck(on()&&$('pg-bg-color').value==='#d02040','tool RESET does not reset BG');
+  clear(5);ck($('pg-play').disabled&&$('pg-role').textContent==='0 / 5 LAYERS'&&near(pixel(),[208,32,64,255]),'last CLEAR stops creative playback and leaves GPU BG');
+  // Independent L1 history scenario: do not carry the preceding software GPU context across tests.
+  await open();toggle();color('#d02040');pick(1);load(feedback,'bg-feedback.html');
+  await wait(()=>fx&&card(1).textContent.includes('Original Feedback History')&&fx.stats().seeded,'L1 history FX seeded by BG');
+  pause();const before=fx.stats().frame;
+  color('#14508c');
+  ck(fx.stats().frame===before,'paused BG change does not advance history');
+  opacity(1,0);ck(near(pixel(),[20,80,140,255]),'L1 Wet=0 returns BG');
+  toggle();ck(fx.stats().suspended&&fx.stats().frame===before&&near(pixel(),[0,0,0,0]),'BG OFF suspends L1 FX without deleting history');
+  toggle();ck(fx.stats().seeded&&fx.stats().frame===before&&near(pixel(),[20,80,140,255]),'BG ON preserves history while paused');
+  $('pg-reset-fx-history').click();ck(on()&&near(pixel(),[20,80,140,255]),'RESET HISTORY leaves BG');
+  const oldWidth=$('pg-gpu-lab').width;frame.style.width='420px';
+  await wait(()=>$('pg-gpu-lab').width!==oldWidth,'responsive resize');
+  ck(near(pixel(),[20,80,140,255])&&cards().length===5&&$('pg-bg-controls').getBoundingClientRect().width>0,'responsive resize retains BG and five cards');
+  frame.style.width='640px';await sleep(150);
+  clear(1);
+  const gpu=$('pg-gpu-lab'),ext=gpu.getContext('webgl2').getExtension('WEBGL_lose_context');
+  ck(!!ext,'context-loss extension available');
+  ext.loseContext();await wait(()=>gpu.style.display==='none','context loss fallback');
+  ck(near(pixel(),[20,80,140,255]),'context loss retains Canvas2D BG');
+  await sleep(100);ext.restoreContext();await wait(()=>gpu.style.display!=='none','paused restoration');
+  ck(near(pixel(),[20,80,140,255]),'paused context restoration repaints BG');
+  await open('?renderer=canvas2d');toggle();color('#14508c');pick(1);load(generator,'fallback-solid.html');
+  await wait(()=>card(1).textContent.includes('BG Solid Fixture'),'Canvas2D generator');pause();opacity(1,50);
+  ck(!$('pg-gpu-lab')&&near(pixel(),[74,72,86,255],3),'forced Canvas2D blends BG with tool');
+  clear(1);ck(near(pixel(),[20,80,140,255]),'Canvas2D CLEAR retains BG');toggle();
+  ck(near(pixel(),[0,0,0,0])&&!$('pg-empty').hidden,'Canvas2D OFF restores transparency');
+  await open();ck(!on()&&$('pg-bg-color').value==='#000000','reload restores OFF and default black');
+  out.textContent+='\nTOTAL '+count+' PASS (product BG, software Chromium)';out.dataset.result='PASS';
+ }catch(e){out.textContent+='\nFAIL '+String(e.stack||e);out.dataset.result='FAIL';}
+})().catch(e=>{const out=document.querySelector('#results');out.textContent+=String(e.stack||e);out.dataset.result='FAIL';});
+</script></body></html>
