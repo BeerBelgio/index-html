@@ -11,6 +11,7 @@ const ctx=ui.composite.getContext('2d',{alpha:true});
 const forceClassic=new URLSearchParams(window.location.search).get('renderer')==='canvas2d';
 let gpuLab=null, gpuFrameId=0, importCounter=1000;
 const stagedImports=new Map();
+const background=window.IndexPlaygroundBackground.create({toggle:$('pg-bg-toggle'),picker:$('pg-bg-color'),controls:$('pg-bg-controls'),output:$('pg-bg-value'),onChange:()=>{dirty=true;placeholder();if(!running||!visibleReady())paint();}});
 const compatGuidance=$('pg-compat-guidance');
 const importErrorDialog=$('pg-import-error-dialog'),importErrorQueue=[];
 let currentImportError=null;
@@ -60,7 +61,7 @@ function ensureGPU(){
   gpuLab=window.IndexWebGL2Lab.create({
    surface:ui.surface,legacyCanvas:ui.composite,emptyElement:ui.empty,
    onDiagnostic:(id,message)=>{
-    if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);}
+    if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);if(background.enabled&&!running)paint();}
     else fail('FX '+id+': '+message);
    }
   });
@@ -109,7 +110,7 @@ function updatePerf(now){if(!running)return;if(!perfStart){perfStart=now;return;
  frameCosts=[];paintCount=0;perfStart=now;perfWindows++;
 }
 ui.fpsTarget.addEventListener('change',resetPerf);
-function placeholder(){const any=visibleReady();const busy=layers.some(l=>l.loading)||stagedImports.size>0;ui.empty.hidden=any;ui.placeholderArt.src=busy?loadingArt:idleArt;ui.placeholderArt.alt=busy?'Loading tool':'Drop a tool to start';ui.empty.setAttribute('aria-busy',String(busy));ui.role.textContent=layers.filter(l=>l.manifest).length+' / 5 LAYERS';}
+function placeholder(){const any=background.enabled||visibleReady();const busy=layers.some(l=>l.loading)||stagedImports.size>0;ui.empty.hidden=any;ui.placeholderArt.src=busy?loadingArt:idleArt;ui.placeholderArt.alt=busy?'Loading tool':'Drop a tool to start';ui.empty.setAttribute('aria-busy',String(busy));ui.role.textContent=layers.filter(l=>l.manifest).length+' / 5 LAYERS';}
 function normalize(raw){if(!raw||!Array.isArray(raw.params)||!Array.isArray(raw.colors))throw Error('Manifest needs params[] and colors[].');const seen=new Set();for(const x of [...raw.params,...raw.colors]){if(!x.key||seen.has(x.key))throw Error('Duplicate/missing control key: '+x.key);seen.add(x.key);}for(const p of raw.params)if(![p.min,p.max,p.step,p.default].every(n=>Number.isFinite(Number(n)))||Number(p.step)<=0||Number(p.min)>Number(p.max))throw Error('Invalid numeric parameter: '+p.key);for(const c of raw.colors)if(!/^#[0-9a-f]{6}$/i.test(c.default))throw Error('Invalid HEX color: '+c.key);return {...raw,role:raw.index?.role||raw.role||'generator',effect:raw.index?.effect||raw.effect||null};}
 function safeHtml(html,layerId,token){
  const boot=`<script>(function(){const lid=${layerId},token=${token};const originalGetContext=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,options){if(/^(webgl2?|experimental-webgl)$/i.test(type))options={...(options||{}),preserveDrawingBuffer:true};return originalGetContext.call(this,type,options)};const send=(type,data,bitmap)=>{const msg={indexPlaygroundLayer:lid,token,type,data};if(bitmap){msg.bitmap=bitmap;parent.postMessage(msg,'*',[bitmap]);}else parent.postMessage(msg,'*');};addEventListener('error',e=>send('error',e.message));addEventListener('unhandledrejection',e=>send('error',String(e.reason)));let pending=false;addEventListener('message',async e=>{const m=e.data;if(e.source!==parent||!m||m.layerCommand!==lid||m.token!==token)return;try{if(m.action==='resize'){const fn=window.indexResize||window.sketchResize;if(fn)fn(m.width,m.height)}if(m.action==='draw'&&!pending){pending=true;const start=performance.now();try{const fn=window.indexDraw||window.sketchDraw;if(fn)await fn(m.state,m.context);const drawMs=performance.now()-start;const canvas=document.querySelector('#sketch-canvas')||document.querySelector('canvas');if(!canvas)throw Error('Generator canvas not found');const bitmap=await createImageBitmap(canvas);send('frame',{drawMs},bitmap);}finally{pending=false}}}catch(err){pending=false;send('error',String(err.stack||err))}});})();<\/script>`;
@@ -349,6 +350,7 @@ function requestDraw(l){if(!l.manifest||l.pending||!l.visible||l.opacity<=0||l.r
  l.pending=true;l.state.time=clock;send(l,'draw',{state:{...l.state},context:{colorOpacity:{...l.alpha}}});}
 function blendOp(name){return {normal:'source-over',add:'lighter',multiply:'multiply',screen:'screen'}[name]||'source-over';}
 function paint(){if(!canvasW||!canvasH)return;const started=performance.now();ctx.clearRect(0,0,canvasW,canvasH);
+ background.fill(ctx,canvasW,canvasH);
  for(const l of layers){if(!l.visible||!l.manifest||l.loading||l.opacity<=0)continue;
   if(l.role==='generator'){if(!l.bitmap)continue;ctx.save();ctx.globalAlpha=l.opacity;ctx.globalCompositeOperation=blendOp(l.blend);ctx.drawImage(l.bitmap,0,0,canvasW,canvasH);ctx.restore();}
   else if(l.role==='effect'&&l.fx){try{const result=l.fx.draw(ui.composite,l.state,l.alpha);if(!result)continue;
@@ -357,7 +359,7 @@ function paint(){if(!canvasW||!canvasH)return;const started=performance.now();ct
   }catch(e){fail('FX processing: '+e.message,l);l.visible=false;renderLayerRack();}}
  }
  if(gpuLab){
-   try{gpuLab.render(layers,canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});}
+   try{gpuLab.render(background.stack(layers),canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});}
    catch(e){
     gpuLab.dispose();gpuLab=null;
     fail('WebGL2 lab disabled; legacy Canvas2D retained (GPU-only FX bypassed): '+e.message);

@@ -11,6 +11,34 @@ def read(root,name):
  parts=PurePosixPath(name).parts;check(parts and not name.startswith('/') and '..' not in parts,'Unsafe path')
  for k in parts:p=p/k;check(not p.is_symlink(),'Symlink not supported')
  check(p.is_file(),'Missing '+name);return p.read_bytes()
+def reverse_bg_html(data):
+ new="<script src=\"assets/js/playground-background.js?v=bg001\"></script>\n<script src=\"assets/js/playground.js?v=bg001\"></script>".encode('utf-8');old="<script src=\"assets/js/playground.js?v=fx-int03\"></script>".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
+ data=data.replace(new,old,1)
+ new=" <div class=\"pg-bg-row\"><span class=\"pg-bg-label\">BACKGROUND</span><button type=\"button\" class=\"pg-bg-toggle\" id=\"pg-bg-toggle\" aria-label=\"Background\" aria-pressed=\"false\" aria-expanded=\"false\" aria-controls=\"pg-bg-controls\">OFF</button><div class=\"pg-bg-controls\" id=\"pg-bg-controls\" hidden><label for=\"pg-bg-color\" class=\"pg-micro\">COLOR</label><input id=\"pg-bg-color\" type=\"color\" value=\"#000000\"><output id=\"pg-bg-value\" for=\"pg-bg-color\">#000000</output></div><span class=\"pg-bg-hint\">BASE / OUTSIDE THE 5 LAYERS</span></div>\n <div class=\"pg-layer-grid\" id=\"pg-layers\" aria-label=\"Five independent visual layers\"></div>".encode('utf-8');old=" <div class=\"pg-layer-grid\" id=\"pg-layers\" aria-label=\"Five independent visual layers\"></div>".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
+ data=data.replace(new,old,1)
+ new="<link rel=\"stylesheet\" href=\"assets/css/playground.css?v=fx-int03\">\n<link rel=\"stylesheet\" href=\"assets/css/playground-bg.css?v=bg001\">".encode('utf-8');old="<link rel=\"stylesheet\" href=\"assets/css/playground.css?v=fx-int03\">".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
+ data=data.replace(new,old,1)
+ return data
+def reverse_bg_host(data):
+ new="gpuLab.render(background.stack(layers),canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});".encode('utf-8');old="gpuLab.render(layers,canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
+ data=data.replace(new,old,1)
+ new="ctx.clearRect(0,0,canvasW,canvasH);\n background.fill(ctx,canvasW,canvasH);\n for(const l of layers)".encode('utf-8');old="ctx.clearRect(0,0,canvasW,canvasH);\n for(const l of layers)".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
+ data=data.replace(new,old,1)
+ new="function placeholder(){const any=background.enabled||visibleReady();".encode('utf-8');old="function placeholder(){const any=visibleReady();".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
+ data=data.replace(new,old,1)
+ new="if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);if(background.enabled&&!running)paint();}".encode('utf-8');old="if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);}".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
+ data=data.replace(new,old,1)
+ new="const stagedImports=new Map();\nconst background=window.IndexPlaygroundBackground.create({toggle:$('pg-bg-toggle'),picker:$('pg-bg-color'),controls:$('pg-bg-controls'),output:$('pg-bg-value'),onChange:()=>{dirty=true;placeholder();if(!running||!visibleReady())paint();}});".encode('utf-8');old="const stagedImports=new Map();".encode('utf-8')
+ check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
+ data=data.replace(new,old,1)
+ return data
 def stage(source,dest,tool_id,variant):
  check(not dest.exists() and not dest.is_symlink() and source!=dest and source not in dest.parents,'Fresh destination outside source required')
  def git(*args):return subprocess.check_output(['git','-C',str(source),*args])
@@ -32,6 +60,7 @@ def stage(source,dest,tool_id,variant):
    actual=read(source,name)
    if name=='playground.html' and sha(actual)!=digest and 'labs/benchmark/site-nav.css' in pin['files']:
     # Only the exact navigation-only delta may differ from the historical Playground shell.
+    if b'id="pg-bg-toggle"' in actual:actual=reverse_bg_html(actual)
     link=b'<a href="playground.html" aria-current="page">PLAYGROUND</a><a href="labs/benchmark/">BENCHMARK</a>'
     css=b'<link rel="stylesheet" href="labs/benchmark/site-nav.css">\n'
     check(actual.count(link)==1 and actual.count(css)==1,'Unexpected Playground navigation delta')
@@ -42,6 +71,8 @@ def stage(source,dest,tool_id,variant):
     check(len(current_meta)==1,'Unexpected Playground build metadata')
     restored=restored.replace(current_meta[0],old_meta,1)
     check(sha(restored)==digest,'Pin mismatch '+name)
+   elif name=='assets/js/playground.js' and sha(actual)!=digest:
+    check(sha(reverse_bg_host(actual))==digest,'Pin mismatch '+name)
    elif name=='assets/js/home-page.js' and sha(actual)!=digest:
     # Reverse only the three exact presentation adapter edits. The acquisition pin is unchanged.
     edits=(

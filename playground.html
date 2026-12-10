@@ -23,6 +23,7 @@
 <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/home-page.css?v=0193">
 <link rel="stylesheet" href="assets/css/playground.css?v=fx-int03">
+<link rel="stylesheet" href="assets/css/playground-bg.css?v=bg001">
 
 <style>
 /* Small-screen advisory only: the full Playground remains usable after dismissal. */
@@ -85,6 +86,7 @@
 <section class="pg-intro"><h1 class="pg-intro-art"><img src="assets/branding/playground.svg?v=0192" alt="PLAYGROUND"></h1><p>Drop an HTML tool here or load one from INDEX. // Test parameters, colors and how tools interact across five layers. // Local files stay in your browser: they are never uploaded.</p></section>
 <section class="pg-layer-rack" aria-labelledby="pg-layer-heading">
  <div class="pg-layer-heading"><h2 id="pg-layer-heading">LAYERS</h2></div>
+ <div class="pg-bg-row"><span class="pg-bg-label">BACKGROUND</span><button type="button" class="pg-bg-toggle" id="pg-bg-toggle" aria-label="Background" aria-pressed="false" aria-expanded="false" aria-controls="pg-bg-controls">OFF</button><div class="pg-bg-controls" id="pg-bg-controls" hidden><label for="pg-bg-color" class="pg-micro">COLOR</label><input id="pg-bg-color" type="color" value="#000000"><output id="pg-bg-value" for="pg-bg-color">#000000</output></div><span class="pg-bg-hint">BASE / OUTSIDE THE 5 LAYERS</span></div>
  <div class="pg-layer-grid" id="pg-layers" aria-label="Five independent visual layers"></div>
 </section>
 <section id="pg-drop" class="pg-drop" aria-label="Load a tool">
@@ -225,5 +227,6 @@
 <script src="assets/js/index-catalogues.js?v=fx-int01"></script>
 <script src="assets/js/index-numeric-controls.js?v=fx-int01"></script>
 <script src="assets/js/playground-import-preflight.js?v=fx-int01"></script>
-<script src="assets/js/playground.js?v=fx-int03"></script>
+<script src="assets/js/playground-background.js?v=bg001"></script>
+<script src="assets/js/playground.js?v=bg001"></script>
 </body></html>

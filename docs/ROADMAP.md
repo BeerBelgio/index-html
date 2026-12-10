@@ -1,6 +1,6 @@
 # INDEX HTML — Development roadmap
 
-**Status:** Active working reference · **Last reviewed:** 2026-12-02  
+**Status:** Active working reference · **Last reviewed:** 2026-12-10  
 **Current platform build:** `0.23.0`  
 **Scope:** INDEX HTML website, Playground and standalone tool ecosystem; **not** the separately versioned INDEX-HTML Bridge.
 
@@ -18,7 +18,7 @@ This roadmap records approved directions and open technical questions. It is **n
 
 ## Next work — candidates, scope not yet frozen
 
-- **INDEX-BG-001 — Background base (owner-approved direction, exploratory):** optional opaque solid colour below L1–L5, outside the five-slot budget; OFF by default. Explore an internal constant source using the unchanged pinned compositor before deciding whether a separate live framebuffer-clear revision is necessary. Preserve INDEX Benchmark 0.4.0, historical acquisition evidence and rollback. See [exploratory mandate](labs/INDEX-BG-001.md). Target platform 0.24.0 is a proposal, not a released version. Bridge integration is independently governed.
+- **INDEX-BG-001 — Background base (owner-approved B2/B3 candidate):** optional opaque solid colour below L1–L5, outside the five-slot budget; OFF by default. Use an internal constant source with the unchanged pinned compositor. Native B1 performance comparison deferred by owner; hosted qualification and live functional acceptance before release. Preserve INDEX Benchmark 0.4.0, historical acquisition evidence and rollback. See [exploratory mandate](labs/INDEX-BG-001.md). Target platform 0.24.0 is a proposal, not a released version. Bridge integration is independently governed.
 
 - **INDEX-native FX:** continue targeted tests and optimization of the integrated OpenMosh exports before considering broader compatibility or an FX contract freeze. Use trusted local A/B to investigate individual revisions; preserve reference evidence. This does not certify Bridge or OpenMosh parity.
 - **Tool development:** continue generator/FX experiments under the existing [development and FREEZE guidelines](INDEX-TOOL-CONTRACT.md), preserving quality and host-independent creative controls.
