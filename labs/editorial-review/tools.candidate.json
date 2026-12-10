@@ -434,7 +434,7 @@
           "label": "Drift BPM",
           "behaviour": "Sets the base temporal clock for the cellular field.",
           "explanation": "internal drift clock, match it with yours",
-          "mapping": "usually I don't map it, but go wild"
+          "mapping": null
         },
         {
           "key": "cell_count",

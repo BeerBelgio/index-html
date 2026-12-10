@@ -1,0 +1,100 @@
+{
+  "schema": "index-editorial-owner-final/1",
+  "date": "2026-12-10",
+  "status": "OWNER EDITORIAL APPROVED / INTEGRATION PENDING",
+  "workbook": {
+    "name": "index-html_content-inventory_v12_OWNER-APPROVED.xlsx",
+    "sha256": "5d9207ffbeffe8631ba51ec9479344e95d1f64518e014fa45d129d8edc94d3b6"
+  },
+  "previousHead": "1fa9a876b8c5fd4dd5d262eb8119f256bb3baf5c",
+  "previousReview": "owner-review.json (historical)",
+  "approved": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08",
+    "09"
+  ],
+  "keptOriginal": [
+    "06"
+  ],
+  "decisionNote": "Repeated 07 interpreted as 08, consistent with the owner's selected checklist. RGB Burst retained exactly as reconciled in previous head.",
+  "candidateBlobs": {
+    "tools.candidate.json": "d8897e6d7dc57da067b82c9aa6a59d0b751f5937",
+    "fx.candidate.json": "e7a151d0cbf7f69bf6f087a128c3aece32032e76"
+  },
+  "totals": {
+    "controls": 393,
+    "numeric": 330,
+    "color": 45,
+    "toggle": 10,
+    "choice": 8,
+    "eligible": 308,
+    "mappings": 51,
+    "explanations": 156,
+    "behaviours": 317,
+    "blankNotes": 64,
+    "legacyMappingExceptions": 0
+  },
+  "exceptions": [],
+  "inventoryCorrections": [
+    {
+      "toolId": "IDX-004",
+      "key": "core_color",
+      "field": "Audio Sync?",
+      "value": "Yes"
+    },
+    {
+      "toolId": "IDX-004",
+      "key": "edge",
+      "field": "Audio Sync?",
+      "value": "Yes"
+    },
+    {
+      "toolId": "IDX-005",
+      "key": "accent_color",
+      "field": "Step",
+      "value": null
+    }
+  ],
+  "editorialCorrections": [
+    {
+      "toolId": "IDX-004",
+      "key": "drift_bpm",
+      "field": "mapping",
+      "value": null
+    },
+    {
+      "toolId": "openmosh-soft-glitch",
+      "field": "copy.short",
+      "value": "Triplet-like stretches, then fits of torn bands and colour shifts."
+    },
+    {
+      "toolId": "openmosh-relief",
+      "field": "copy.short",
+      "value": "Turns brightness into relief, like embossed metal."
+    },
+    {
+      "toolId": "openmosh-slices",
+      "field": "copy.short",
+      "value": "Cuts the frame into strips and slides them out of place."
+    },
+    {
+      "toolId": "openmosh-rgb-strobe",
+      "field": "copy.short",
+      "value": "Each colour channel flips to its negative on its own clock."
+    }
+  ],
+  "retained": [
+    {
+      "toolId": "openmosh-rgb-burst",
+      "field": "copy.short",
+      "value": "Noise bursts throw each colour channel a different way.",
+      "reason": "Owner explicitly retains the evocative description; technical implementation clarifies the fixed green channel."
+    }
+  ],
+  "scope": "Final editorial content approval only. No operational integration, runtime, manifest or Benchmark changes."
+}

@@ -860,7 +860,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "triplet made stretches, then fits of torn bands and colour shifts.",
+        "short": "Triplet-like stretches, then fits of torn bands and colour shifts.",
         "about": "This glitch refuses to keep perfect time. Several horizontal bands roll different events on different clocks: repeated strips, shifting rows, colour twists and occasional full-frame interruptions. Quiet intervals make the bursts more noticeable.",
         "implementation": "A stateless shader uses six independently hashed band clocks and a low-frequency activity envelope. It chooses alternate sample coordinates, repeated rows, spatial ghost blends, hue rotation and rare inversion events from the current input. No frame history is stored."
       },
@@ -1814,7 +1814,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Each colour channel flips to its negative on its own beat.",
+        "short": "Each colour channel flips to its negative on its own clock.",
         "about": "Turn individual RGB channels into alternating negative-image pulses. Stagger separates their phases; Duty changes how long each enabled channel stays inverted. ",
         "implementation": "One stateless nearest-sampled pass computes three fractional time phases separated by Stagger, compares each with Duty and mixes the original channel with its inverse. Channel toggles gate inversion; input alpha is unchanged."
       },
@@ -1989,7 +1989,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Reads brightness as height and lights it like embossed metal.",
+        "short": "Turns brightness into relief, like embossed metal.",
         "about": "Give a flat image a displaced, relief-like depth using its own brightness. High and low tones are sampled as if they were heights along an angled ray, so turning Angle can reveal quite different apparent folds. It is an image-space illusion rather than actual geometry or a lighting model.",
         "implementation": "A single fragment pass treats weighted luma as surface height and marches a descending ray through 64 fixed steps along the chosen direction. It interpolates the first height intersection, then samples the original colour at that location. There is no separate normal-map lighting or cast-shadow calculation."
       },
@@ -2654,7 +2654,7 @@
         "openmosh"
       ],
       "copy": {
-        "short": "Cuts the frame into strips and slides every other one.",
+        "short": "Cuts the frame into strips and slides them out of place.",
         "about": "Imagine a row of sliding slats that can be tilted as a group. Every strip receives a deterministic displacement along its axis, so changing Count rearranges the cut and Offset decides how far the slats drift. The effect is static until its input or controls change.",
         "implementation": "A single nearest-sampled pass projects pixel coordinates onto an aspect-aware strip axis, hashes the integer slice index, and applies a signed displacement along the orthogonal direction. There is no alternating-strip rule or internal animation clock."
       },

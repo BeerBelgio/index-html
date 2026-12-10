@@ -1,7 +1,7 @@
 # Editorial audit — findings and non-changes
 10 December 2026 · First-candidate technical audit (historical)
 
-**Current dispositions:** the owner-reviewed workbook supersedes the proposed wording below. See [owner-review.json](owner-review.json) for the exact accepted/rejected decisions and residual issues. No historical technical observation is erased; retained figurative short texts and the drift_bpm comment are not new technical assertions.
+**Final dispositions:** see [owner-final.json](owner-final.json). All identified inventory mismatches are corrected in the approved v12 workbook; Drift BPM mapping cleared; Glitch, Relief, Slices and RGB Strobe short descriptions revised; RGB Burst figurative short copy retained explicitly. Duotone's empty implementation and blank parameter notes remain intentional. No historical technical observation is erased. The first owner-review.json remains historical.
 
 All issues below concern documentation, interpretation or potential follow-up. No shader, algorithm, manifest or identity correction is made. Original personal wording involved in generator technical corrections is retained in generator-corrections.json.
 
