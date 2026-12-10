@@ -1,5 +1,5 @@
 # Phase B — Integration preparation (proposal only)
-**STOP — owner approval required before implementation**
+**Historical design — owner authorized Phase B.** See [INTEGRATION.md](INTEGRATION.md) for the actual implementation and qualification.
 
 ## Problem
 The two released catalogues are byte-pinned by Benchmark global provenance. The runtime verifies file hashes; experimental staging validates historical maps. Editorial changes alone would invalidate those checks. Additionally assets/js/index-catalogues.js is a historical pinned dependency; replacing it globally would involve the acquisition and Playground consumers. Do not repair a mismatch by repinning, excluding files broadly, updating baseline, or regenerating the dataset.

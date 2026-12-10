@@ -34,7 +34,9 @@ assert.equal(sha(read('performance/dataset.json')),'f405f79715586f901cc4904ffbff
 assert.equal(gitblob(read('performance/summary.json')),'8d9ec1bc7a65a54dbe237e4857deb817cb73d5fd');
 if(fs.existsSync(path.join(root,'.git'))){
   const diff=cp.execFileSync('git',['diff','--name-status',rec.baseline,'HEAD'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);
-  for(const line of diff){const [s,p]=line.split('\t');assert.equal(s,'A',line);assert.ok(p.startsWith('labs/editorial-review/')||p==='tests/index-editorial-review-smoke.html'||p==='.github/workflows/index-editorial-review.yml',line);}
-  console.log('PASS original tracked tree unchanged; additions only:',diff.length);
+  const allowedModified=new Set(['index.html','tool.html','assets/js/home-page.js','assets/js/tool-page.js','tools/benchmark/stage-experiment.py','README.md','CHANGELOG.md']);
+  const allowedAdded=new Set(['data/editorial.json','data/editorial-bindings.json','assets/js/index-editorial.js','tests/index-editorial-integration.html','tests/editorial-integration.test.cjs']);
+  for(const line of diff){const [s,p]=line.split('\t');if(s==='M')assert.ok(allowedModified.has(p),line);else{assert.equal(s,'A',line);assert.ok(allowedAdded.has(p)||p.startsWith('labs/editorial-review/')||p==='tests/index-editorial-review-smoke.html'||p==='.github/workflows/index-editorial-review.yml',line);}}
+  console.log('PASS original tracked tree restricted to exact presentation/staging/documentation allowlist:',diff.length);
 }else console.log('Git tree comparison unavailable in ZIP checkout; individual pinned byte checks performed.');
 console.log('PASS exact owner text, reviewed control keys, protected metadata, manifests, strict modulation eligibility and benchmark pins',JSON.stringify(tally));

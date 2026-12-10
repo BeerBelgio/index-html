@@ -42,6 +42,18 @@ def stage(source,dest,tool_id,variant):
     check(len(current_meta)==1,'Unexpected Playground build metadata')
     restored=restored.replace(current_meta[0],old_meta,1)
     check(sha(restored)==digest,'Pin mismatch '+name)
+   elif name=='assets/js/home-page.js' and sha(actual)!=digest:
+    # Reverse only the three exact presentation adapter edits. The acquisition pin is unchanged.
+    edits=(
+     (b'  let heroPreview = null;\n  let editorial = {view: t => t};',b'  let heroPreview = null;'),
+     (b"\x24{escapeHtml(editorial.view(tool).copy?.short || '')}",b"\x24{escapeHtml(tool.copy?.short || '')}"),
+     (b'      const data = await window.IndexCatalogues.load();\n      editorial = await window.IndexEditorial.load(data.tools);',b'      const data = await window.IndexCatalogues.load();'),
+    )
+    restored=actual
+    for new,old in edits:
+     check(restored.count(new)==1,'Unexpected homepage editorial delta')
+     restored=restored.replace(new,old,1)
+    check(sha(restored)==digest,'Pin mismatch '+name)
    elif name=='assets/js/download-all.js' and sha(actual)!=digest:
     # Reverse exactly the site-build packaging adapter, not arbitrary executable changes.
     adapter="    // Site build metadata is independent of the byte-pinned reference catalogue.\n    const platformBuild = globalThis.document?.querySelector('meta[name=\"index-html-build\"]')?.content;\n    if (/^\\d+\\.\\d+\\.\\d+$/.test(platformBuild || '')) catalogue.project = {...catalogue.project, releaseBuild: platformBuild};\n"

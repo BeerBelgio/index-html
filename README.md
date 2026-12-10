@@ -15,6 +15,10 @@ INDEX is the canonical platform for its tools. Every tool is a self-contained HT
 
 INDEX Playground is a five-layer browser environment for loading catalog or local HTML tools, adjusting controls, and experimenting with blend modes and FX. On supported browsers, a shared WebGL2 compositor initializes when a compatible tool is loaded; existing generators keep their own isolated renderer. Local standalone HTML FX can use the provisional WebGL2 multipass/history path. The classic Canvas2D fallback remains available via `?renderer=canvas2d`. Layer selection uses a larger transparent target on each layer card without changing visibility, CLEAR or opacity controls. Local files stay in the browser; they are not uploaded to INDEX's servers. Only load HTML you trust.
 
+## Editorial catalogue
+
+The public homepage and tool pages use the owner-reviewed editorial layer in `data/editorial.json`, with stable tool IDs and exact creative revision bindings in `data/editorial-bindings.json`. The two frozen technical catalogues (`data/tools.json`, `data/fx.json`) remain the source for tool identity, downloads, Playground and Benchmark. Intentional blank notes are not displayed. See [editorial maintenance and validation](labs/editorial-review/INTEGRATION.md). Changes to wording do not create a new creative tool version.
+
 ## Tool contract
 
 The canonical manifest is `window.INDEX_TOOL`, with `indexDraw(state, hostContext)` and `indexResize(width, height)` for generator tools. Each manifest declares `role`, `toolId`, `capabilities`, controls and defaults. See [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md).

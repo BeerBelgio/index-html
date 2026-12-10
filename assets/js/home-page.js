@@ -17,6 +17,7 @@
   const HERO_RENDER_WIDTH = 831;
   const HERO_RENDER_HEIGHT = 211;
   let heroPreview = null;
+  let editorial = {view: t => t};
   let heroVisible = true;
 
   const catalogue = {
@@ -556,7 +557,7 @@
           <span class="tool-card-version">${escapeHtml(tool.version || '')}</span>
         </div>
         <h3>${escapeHtml(tool.name)}</h3>
-        <p>${escapeHtml(tool.copy?.short || '')}</p>
+        <p>${escapeHtml(editorial.view(tool).copy?.short || '')}</p>
         <span class="tool-card-open">OPEN TOOL <span class="arrow-icon" aria-hidden="true"></span></span>
       </div>`;
 
@@ -627,6 +628,7 @@
     }
     try {
       const data = await window.IndexCatalogues.load();
+      editorial = await window.IndexEditorial.load(data.tools);
       const tools = Array.isArray(data.tools) ? data.tools : [];
       if (!tools.length) throw new Error('No tools are defined.');
 
