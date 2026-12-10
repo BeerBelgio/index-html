@@ -4,6 +4,7 @@ on:
     branches:
       - feat/index-benchmark-0.4.0-20261130
       - chore/release-0.23.0-20261201
+      - chore/release-0.24.0-20261210-r1
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +30,9 @@ jobs:
           test ! -e .github/workflows/signal-des-growth.yml
           test ! -e labs/benchmark/variant.json
           git diff --exit-code
+      - name: Confirm accepted editorial overlay (release 0.24.0)
+        if: github.ref_name == 'chore/release-0.24.0-20261210-r1'
+        run: node tests/editorial-integration.test.cjs
       - name: Stage trusted identity probe on separate origin
         run: |
           python3 tools/benchmark/stage-experiment.py --source "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/index-ab" --tool openmosh-grain --identity-probe
@@ -47,7 +51,7 @@ jobs:
           node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab-result.html" "$browser"
           git diff --exit-code
       - name: Published HTTPS read-only initialization (pre-promotion)
-        if: github.ref_name == 'chore/release-0.23.0-20261201'
+        if: github.ref_name == 'chore/release-0.23.0-20261201' || github.ref_name == 'chore/release-0.24.0-20261210-r1'
         shell: bash
         run: |
           set -euo pipefail

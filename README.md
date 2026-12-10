@@ -6,7 +6,7 @@ An independently developed, source-available visual tool ecosystem by BeerBelgio
 - **Website:** https://beerbelgio.github.io/index-html/
 - **Playground:** https://beerbelgio.github.io/index-html/playground.html
 - **Repository:** https://github.com/BeerBelgio/index-html
-- **Current platform build:** `0.23.0` (OpenMosh FX library and INDEX Benchmark 0.4.0). The generator contract v1.0 remains unchanged.
+- **Current platform build:** `0.24.0` (Editorial Completion and Playground Background; INDEX Benchmark 0.4.0 FINAL unchanged). The generator contract v1.0 remains unchanged.
 - **Benchmark:** https://beerbelgio.github.io/index-html/labs/benchmark/
 
 ## What INDEX is
@@ -33,7 +33,7 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 - Run HTML directly in a browser, or import generator files into Sketch.
 - Load tools into [INDEX Playground](https://beerbelgio.github.io/index-html/playground.html) to test controls and combine up to five layers.
 - Developers integrating a host should use the [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md) for manifests and rendering. Host communication transports remain integration-specific; no cross-host wire protocol is frozen yet.
-- Tool paths, identifiers, categories, editorial copy and lineage are recorded in [`data/tools.json`](data/tools.json). Parameters and defaults must be read from the HTML manifest.
+- Tool paths, identifiers, categories and lineage are recorded in the frozen [`data/tools.json`](data/tools.json) and [`data/fx.json`](data/fx.json). Current public wording lives in [`data/editorial.json`](data/editorial.json). Parameters and defaults must be read from the HTML manifest.
 
 ## OpenMosh FX
 
@@ -75,6 +75,8 @@ The INDEX-native migration was based on successful user testing of 20 generators
 The WebGL2 compositor, local FX loader and history passed automated Chromium software-WebGL regression tests. The maintainer also confirmed five functional/visual checks on a native M5 on 2026-11-21 (desktop Tool header, layer selection, ON/OFF/CLEAR, opacity and generator/FX import). This targeted smoke test does not establish exhaustive native M5/Intel GPU parity, Safari/Firefox support or Bridge/OpenMosh FX compatibility. Known standalone issue [CF-001](docs/KNOWN_ISSUES.md) remains open. The twenty generator algorithms, manifests and creative defaults are unchanged in 0.22.0.
 
 For 0.22.1, the final feature baseline passed 188/188 automated Chromium regression checks (PR #14, final head). On 2026-11-25 the maintainer confirmed live orientation and import feedback/UI testing after the relevant merges. The generator algorithms, manifests and creative defaults remain unchanged. Broad native GPU/browser parity and Bridge/OpenMosh FX compatibility are not certified.
+
+For 0.24.0, the maintainer accepted the complete editorial inventory and reported all LIVE Background functional checks passed on Intel on 2026-12-10. M5 Background acceptance was not run and native BG overhead remains unmeasured; the prior M5 reference matrix is separate evidence. See [0.24.0 qualification and release notes](docs/releases/0.24.0.md). No tool or contract version change.
 
 For 0.23.0, PRs #16–19 preserve original OpenMosh ancestry and the 20 generator modules. The consolidated Benchmark passed 92/92 CI checks (72 Node contract/data/UI checks and 20 real Chromium checks); the accepted Intel/M5 acquisitions are separate evidence. No new native matrix or A/B performance claim. Broad browser/GPU parity and Bridge FX compatibility remain unverified; CF-001 remains open. See [integration gate](https://github.com/BeerBelgio/index-html/actions/runs/46639400224).
 

@@ -30,3 +30,7 @@ python3 -m http.server 8779 --bind 127.0.0.1
 Open http://127.0.0.1:8779/ and navigate to tool pages. The isolated review remains at /labs/editorial-review/. No additional installs. Verify visual presentation before owner merge. On merge, GitHub Pages publishes the candidate site; no automatic tag/release or creative version change. Platform build remains 0.23.0 pending separate release decision; changelog records Unreleased.
 
 Rollback: revert the phase B presentation/staging commit(s) on a new branch, retaining the phase A approved receipts and original frozen files; run the same gate before merge. No destructive reset, historical pin rewrite or dataset regeneration.
+
+## Closure — 2026-12-10
+
+Phase A/B OWNER ACCEPTED; PR #22 merged at `be55f4e6d94c6408a299ea68fde5a63a67075fb3`, tree `501accd201ef0012bdabc2dfa1996a93fbce78ef`, [Pages deployment](https://github.com/BeerBelgio/index-html/actions/runs/48591537488) SUCCESS. The implementation and approved receipts are preserved; the preceding candidate-specific instructions describe the historical review stage. Subsequent BG integration is independent. Included in [0.24.0 release consolidation](../../docs/releases/0.24.0.md).
