@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Dual FX product</title><pre id="results" data-result="PENDING">Running</pre><iframe style="width:800px;height:720px;border:0"></iframe><script>
+(async()=>{
+ const out=document.querySelector('#results'),frame=document.querySelector('iframe');
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));let n=0,d,w,last,instances=[];
+ const ck=(ok,msg)=>{if(!ok)throw Error(msg);out.textContent+='\nPASS '+msg;n++;};
+ const wait=async(f,msg)=>{const end=performance.now()+12000;while(performance.now()<end){if(f())return;await sleep(50);}throw Error('Timeout '+msg+' '+d.getElementById('pg-log').textContent);};
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='../playground.html';});d=frame.contentDocument;w=frame.contentWindow;
+ const $=id=>d.getElementById(id),card=()=>d.querySelector('.pg-layer-card');
+ const create=w.IndexWebGL2Lab.create;w.IndexWebGL2Lab.create=args=>{const lab=create(args),render=lab.render,make=lab.createFX;lab.render=(stack,...args)=>{last=stack;return render(stack,...args);};lab.createFX=(...args)=>{const fx=make(...args);instances.push(fx);return fx;};return lab;};
+ const load=(s,name)=>{const t=new w.DataTransfer();t.items.add(new w.File([s],name,{type:'text/html'}));$('pg-file').files=t.files;$('pg-file').dispatchEvent(new w.Event('change',{bubbles:true}));};
+ const pause=()=>{if($('pg-play').textContent==='PAUSE')$('pg-play').click();};
+ const edit=(el,v)=>{el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+ const pixel=()=>{const src=$('pg-gpu-lab'),c=d.createElement('canvas');c.width=c.height=1;let ctx=c.getContext('2d');ctx.drawImage(src,Math.floor(src.width/2),Math.floor(src.height/2),1,1,0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];};
+ const near=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<=3);
+ const fx=(name,body,def=1,history=false)=>'<!doctype html><script>window.INDEX_TOOL='+JSON.stringify({schemaVersion:1,role:'effect',name,version:'v1.0',capabilities:{requires:{renderer:'fragment-webgl2',visualInput:'lower-composite',audioInput:'none'}},params:[{key:'amount',label:'Amount',min:0,max:1,step:0.1,default:def}],colors:[],audio:[],effect:{apiVersion:2,type:'fragment-webgl2',moduleId:'dual-fixture',moduleVersion:'v1.0',history,provenance:{author:'BeerBelgio',source:'INDEX-DUAL-FX-001 synthetic test fixture',adaptation:'Original synthetic pixel oracle',license:'MIT',notice:'Synthetic test fixture'},passes:[{fragment:'#version 300 es\nprecision highp float;uniform sampler2D uInput;uniform float u_amount;in vec2 vUV;out vec4 outColor;void main(){vec4 c=texture(uInput,vUV);'+body+'}'}]}})+';<\/script>';
+ const a=fx('Fixture A','outColor=vec4(c.r*u_amount,c.g,c.b,c.a);',0.5,true),b=fx('Fixture B','outColor=vec4(c.r,c.g*u_amount,c.b,c.a);',0.5,true);
+ $('pg-bg-toggle').click();edit($('pg-bg-color'),'#804020');load(a,'a.html');
+ await wait(()=>instances.length===1&&card().textContent.includes('Fixture A')&&instances[0].stats().seeded,'A');pause();
+ ck(d.querySelectorAll('.pg-layer-card').length===5,'five visible layers');ck(near(pixel(),[64,64,32,255]),'A pixel');
+ card().querySelector('[data-focus-key="fx-b-1"]').click();ck($('pg-category').disabled,'B catalogue FX-only');load(b,'b.html');
+ await wait(()=>instances.length===2&&$('pg-title').textContent==='Fixture B'&&last?.length===7,'B');
+ ck(near(pixel(),[64,32,32,255]),'serial A then B pixels');ck(instances[0].instanceId!==instances[1].instanceId,'unique history identities');
+ edit(d.querySelector('#pg-params input[type=range]'),'1');ck(near(pixel(),[64,64,32,255]),'B parameter independent');
+ edit(d.querySelector('#pg-params input[type=range]'),'0.5');edit(card().querySelector('[data-focus-key="wet-b-1"]'),'0');ck(near(pixel(),[64,64,32,255]),'B wet zero');
+ edit(card().querySelector('[data-focus-key="wet-b-1"]'),'100');edit(card().querySelector('.pg-opacity-slider'),'0');ck(near(pixel(),[128,32,32,255]),'A wet zero leaves B active');
+ edit(card().querySelector('.pg-opacity-slider'),'100');
+ load('<html>bad</html>','bad.html');await wait(()=>$('pg-import-error-dialog').open,'B reject');$('pg-import-error-ok').click();ck($('pg-title').textContent==='Fixture B'&&near(pixel(),[64,32,32,255]),'B rejection non-destructive');
+ card().querySelector('[data-focus-key="fx-a-1"]').click();ck(d.querySelector('#pg-params input[type=range]').value==='0.5','A state preserved');
+ load(a,'a-replace.html');await wait(()=>instances.length===3&&last?.some(x=>x.fx===instances[2]),'A replace');
+ ck(last.some(x=>x.fx===instances[1])&&near(pixel(),[64,32,32,255]),'A replacement preserves B');
+ card().querySelector('.pg-layer-visibility').click();ck(near(pixel(),[128,64,32,255]),'layer OFF bypasses both');card().querySelector('.pg-layer-visibility').click();
+ card().querySelector('[aria-label="Remove L1 FX B"]').click();ck(last.length===6&&near(pixel(),[64,64,32,255]),'remove B preserves A');
+ card().querySelector('.pg-layer-clear').click();ck(last.length===6&&near(pixel(),[128,64,32,255]),'clear preserves BG');
+ out.textContent+='\nTOTAL '+n+' PASS';out.dataset.result='PASS';
+})().catch(e=>{const out=document.querySelector('#results');out.textContent+='\nFAIL '+String(e.stack||e);out.dataset.result='FAIL';});
+</script>

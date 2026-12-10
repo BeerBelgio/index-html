@@ -1,0 +1,6 @@
+/* Two serial WebGL2 instances within one existing layer card. */
+.pg-dual-fx{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;min-width:0}
+.pg-dual-fx button{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font:inherit;font-size:10px;padding:4px 6px}
+.pg-dual-fx button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-2px}
+.pg-dual-fx label{display:flex;align-items:center;gap:4px;width:calc(100% - 30px);font-size:10px}
+.pg-dual-fx input{flex:1;min-width:0}
