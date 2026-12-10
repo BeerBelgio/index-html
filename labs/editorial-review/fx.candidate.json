@@ -1,0 +1,3414 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "INDEX HTML / OpenMosh FX",
+    "sourceCommit": "9d4f76e5974728eee17dbcc2040de2e51ec1cb9f",
+    "sourcePullRequest": 16,
+    "status": "integration-candidate",
+    "license": "MIT",
+    "notice": "See original HTML headers and openmosh-fx/LICENSE.md. Generator library is independent."
+  },
+  "tools": [
+    {
+      "name": "Blur",
+      "slug": "openmosh-blur",
+      "toolId": "openmosh-blur",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Blur-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "multipass"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "A smooth Gaussian blur.",
+        "about": "Take the sharp edges out of the picture without moving its overall geometry. Fine lines soften into a wash, while broad colour areas survive.",
+        "implementation": "Three WebGL2 passes: 33 weighted, linearly filtered taps horizontally, 33 vertically, then a copy pass. Sampling reflects at the image boundary; both RGB and alpha are averaged. The radius is expressed in the export's resolution-normalised sampling space."
+      },
+      "parameters": [
+        {
+          "key": "radius",
+          "label": "Radius",
+          "behaviour": "Widens the blur in both axes; zero collapses it to the original sampling position.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/blur.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Heavy in the tests; three passes remain part of the export even at zero radius. Requires a WebGL2 host with provisional FX API v2 and lower-composite input. INDEX reference QA does not certify Bridge compatibility."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-blur",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 3,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/blur.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Bulge",
+      "slug": "openmosh-bulge",
+      "toolId": "openmosh-bulge",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Bulge-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Pushes the frame out from a point, or pinches it in.",
+        "about": "A little lens you can drag through the picture. Positive Amount magnifies the centre inside a bounded region; negative Amount pinches it.",
+        "implementation": "One stateless nearest-sampled fragment pass. A squared radial falloff changes the UV distance from the chosen centre; positive magnification is bounded and the radius is in normalised UV space."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Controls signed lens strength: positive bulges, negative pinches, zero leaves the input coordinates alone.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "behaviour": "Sets the extent of the affected area around the centre.",
+          "explanation": null,
+          "mapping": "Move Radius slowly against Amount for a small strong lens or a broad gentle one."
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "behaviour": "Moves the distortion centre horizontally from left to right.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "behaviour": "Moves the distortion centre vertically from top to bottom.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/bulge.ts"
+        }
+      ],
+      "development": {
+        "limitations": "The distortion is not aspect-corrected, so its physical footprint can be elliptical on a non-square frame. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-bulge",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/bulge.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Channel Split",
+      "slug": "openmosh-channel-split",
+      "toolId": "openmosh-channel-split",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Channel_Split-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Pulls the Color Channels apart, in a line, from the centre or as a prism.",
+        "about": "Separate red and blue from a stable green reference. Linear makes coloured fringes along a chosen axis; Radial pulls channels apart with distance from the centre; Prismatic adds a drifting, coloured refraction-like breakup. The three modes are different operations, not just presets for the same offset.",
+        "implementation": "One fragment pass with independent RGB texture reads. Linear uses direction and pixel-scaled offsets, Radial uses a centre-distance power law, and Prismatic offsets along a projected coordinate then rotates colour around the neutral RGB axis. The first two modes keep centre-sample alpha; Prismatic takes the widest alpha of its taps."
+      },
+      "parameters": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "behaviour": "Selects Linear (0), Radial (1) or Prismatic (2).",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Increases channel displacement and contributes to Prismatic hue rotation.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": "Sets the direction of Linear displacement or the projection axis of Prismatic.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "falloff",
+          "label": "Falloff",
+          "behaviour": "Changes the exponent of the distance-based Radial displacement.",
+          "explanation": "Higher values suppress separation nearer the centre",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the animated time used by Prismatic drift and hue rotation.",
+          "explanation": "The two other modes are static for unchanged input and controls; changing Speed can jump phase.",
+          "mapping": null
+        },
+        {
+          "key": "saturation",
+          "label": "Hue Shift",
+          "behaviour": "Controls how much of Prismatic's hue-rotated colour is mixed into the split RGB result.",
+          "explanation": "This is a hue-rotation mix, not ordinary saturation; it has no effect in Linear or Radial.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/channel-split.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-channel-split",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/channel-split.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Circle Warp",
+      "slug": "openmosh-circle-warp",
+      "toolId": "openmosh-circle-warp",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Circle_Warp-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Squeeze the frame into a circular window, then turn the window on its axis.",
+        "about": "A rectangular image is remapped through vertical chords of a circle. Radius and Width change its footprint; Rotation turns the mapping and Feather softens its edge.",
+        "implementation": "One linearly sampled pass: horizontal width scaling, aspect conversion, rotation, a circular distance test and vertical chord remapping. The shader emits transparent pixels outside the circular region and multiplies sampled alpha by the feather mask."
+      },
+      "parameters": [
+        {
+          "key": "radius",
+          "label": "Radius",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "behaviour": "Rotates the coordinate mapping by a fraction of a full turn (0–1).",
+          "explanation": null,
+          "mapping": "A cyclic ramp gives a continuous turn at a fixed radius."
+        },
+        {
+          "key": "feather",
+          "label": "Feather",
+          "behaviour": "Widens the transparent transition band inside the circle boundary.",
+          "explanation": "Zero is nearly hard-edged; higher values fade a larger fraction of the radius.",
+          "mapping": "Bring Feather up as Radius contracts for a softer disappearance."
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/circle-warp.ts"
+        }
+      ],
+      "development": {
+        "limitations": "The FX layer is composited over the lower image by the host; transparent shader output does not automatically erase that lower composite."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-circle-warp",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/circle-warp.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Data Bend",
+      "slug": "openmosh-data-bend",
+      "toolId": "openmosh-data-bend",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Data_Bend-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Runs of blocks shift and smear like broken bytes in a file.",
+        "about": "Simulate a damaged file without touching the file. Contiguous runs of macroblocks are reordered, repeated or recoloured, while later blocks can inherit a raster-order displacement. The picture jumps between deterministic corruption layouts instead of actually decoding broken bytes.",
+        "implementation": "One stateless shader builds a 40-column grid with an aspect-dependent row count. Quantised host time seeds 2–12 corruption zones, raster shifts, short-row smears and channel-offset samples. Some zones quantise and hue-rotate colour."
+      },
+      "parameters": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "behaviour": "Increases the length of corruption zones and the accumulated raster-order shift.",
+          "explanation": "The shader uses the raw declared number; zero does not disable all zone-based corruption.",
+          "mapping": null
+        },
+        {
+          "key": "corruption",
+          "label": "Corruption",
+          "behaviour": "Controls the number of hashed corruption zones, from 2 to 12.",
+          "explanation": "It changes the number of runs, not a percentage of damaged pixels.",
+          "mapping": null
+        },
+        {
+          "key": "channelShift",
+          "label": "Channel Shift",
+          "behaviour": "Separates the green and blue sample positions horizontally from red.",
+          "explanation": "Blue receives twice the green offset.",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the host time before corruption layouts are quantised.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/data-bend.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No actual file-byte or codec corruption. Intensity is passed as the declared 0–100 number; even zero can retain corruption zones."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-data-bend",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/data-bend.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Duotone",
+      "slug": "openmosh-duotone",
+      "toolId": "openmosh-duotone",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Duotone-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Maps shadows and highlights to two colours of your choice.",
+        "about": "Turn the incoming image into a two-colour print. The dark end of the image moves towards Shadow, the bright end towards Highlight; midtones become mixtures rather than hard thresholds. ",
+        "implementation": null
+      },
+      "parameters": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "behaviour": "Mixes the original RGB with the two-colour remapping; 0 is original, 1 fully remapped.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "shadowColor",
+          "label": "Shadow",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "highlightColor",
+          "label": "Highlight",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/duotone.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-duotone",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/duotone.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Feedback",
+      "slug": "openmosh-feedback",
+      "toolId": "openmosh-feedback",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Feedback-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Layers each frame over the last, scaled, turned and hue shifted.",
+        "about": "Let the picture remember what it looked like a moment ago. The retained image can expand, shrink, turn, curl and change hue as fresh imagery is folded in. A static input can develop trails too...",
+        "implementation": "One history-enabled fragment pass. The previous FX output is resampled around the centre, optionally noise-displaced and hue-rotated; exponential delta-scaled decay attenuates it before Max, Screen or Add merges the fresh RGB. Output alpha is the maximum of fresh and decayed previous alpha."
+      },
+      "parameters": [
+        {
+          "key": "decay",
+          "label": "Decay",
+          "behaviour": "Controls how quickly the retained image loses intensity and alpha.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "behaviour": "Controls the signed per-second scale change of the history sample.",
+          "explanation": "Positive values produce expanding traces; negative values contract them.",
+          "mapping": null
+        },
+        {
+          "key": "rotate",
+          "label": "Rotate",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "behaviour": "Adds noise-driven drifting displacement to the history.",
+          "explanation": "It bends the retained trace rather than moving the whole fresh image.",
+          "mapping": null
+        },
+        {
+          "key": "hue",
+          "label": "Hue Shift",
+          "behaviour": "Rotates the previous output's hue by a signed delta-scaled angle.",
+          "explanation": "The effect compounds on successive committed frames.",
+          "mapping": "Use a small bipolar envelope to let old traces drift to different colours."
+        },
+        {
+          "key": "blend",
+          "label": "Blend",
+          "behaviour": "Selects Max (0), Screen (1) or Add (2) for the internal fresh/history RGB combination.",
+          "explanation": "Add can saturate bright areas; Screen combines nonlinearly; Max keeps the brighter channel.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/feedback.ts"
+        }
+      ],
+      "development": {
+        "limitations": "History is per instance and host-managed. Reset History clears the retained output, not the current control values; pauses do not commit new frames. Internal Blend is separate from host layer blending."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-feedback",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": true,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/feedback.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Fiber Displace",
+      "slug": "openmosh-fiber-displace",
+      "toolId": "openmosh-fiber-displace",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Fiber_Displace-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Comb the picture into stretched fibres, with a choice between shredded threads and silky ones.",
+        "about": "Instead of a simple sideways displacement, this turns regions of the image into directional fibres. A narrow pull can become a combed streak; Sheen adds curved glints and subtle colour separation along the strands. ",
+        "implementation": "A single aspect-aware fragment pass builds noise-driven thread displacement and samples 14 linearly filtered positions per pixel along each pull. Comb changes tap weights; RGB-dependent weights, cylindrical specular shaping and hue rotation produce the sheen. Alpha follows the green-channel weights."
+      },
+      "parameters": [
+        {
+          "key": "strength",
+          "label": "Pull",
+          "behaviour": "Sets the displacement distance along each fibre.",
+          "explanation": "At zero the pull collapses, but Sheen can still colour and light the threads.",
+          "mapping": null
+        },
+        {
+          "key": "density",
+          "label": "Fiber Density",
+          "behaviour": null,
+          "explanation": "At high density the code softens thin thread edges.",
+          "mapping": null
+        },
+        {
+          "key": "comb",
+          "label": "Comb",
+          "behaviour": "Changes the sampling weights from a narrow pull near the end to a broader accumulated streak.",
+          "explanation": null,
+          "mapping": "Move Comb against Pull to alternate clean displacement and drawn-out threads."
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "chrome",
+          "label": "Sheen",
+          "behaviour": "Controls chromatic separation, hue variation and cylinder-like specular sheen.",
+          "explanation": "It changes several colour/shading terms together.",
+          "mapping": null
+        },
+        {
+          "key": "smoothness",
+          "label": "Silk",
+          "behaviour": "Interpolates between cell-like shredded fibres and smoother multi-scale noise.",
+          "explanation": "It changes the structure of the displacement field.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/fiber-displace.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Heavy in the tests reference. The fibre field is spatial, not a history buffer; no independent animation clock control."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-fiber-displace",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/fiber-displace.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Flow Contours",
+      "slug": "openmosh-flow-contours",
+      "toolId": "openmosh-flow-contours",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Flow_Contours-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Bands the picture by brightness and slides the bands against each other.",
+        "about": "Turn the source into bands of colour that shear and slide like a moving map. Each brightness band gets its own colour treatment, and nearby bands push against one another through retained imagery.",
+        "implementation": "One history-enabled pass calculates a local luma gradient from neighbouring samples, quantises brightness into bands, displaces the prior output along alternating gradient directions and blends toward the fresh quantised image with a delta-scaled exponential factor. Derivative-aware contour seams receive a tinted highlight."
+      },
+      "parameters": [
+        {
+          "key": "bands",
+          "label": "Bands",
+          "behaviour": "Sets the number of quantised brightness intervals.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "behaviour": "Controls displacement of the previous image and slows the blend back toward the fresh input.",
+          "explanation": "Zero removes the gradient-driven displacement but still allows convergence to the quantised image.",
+          "mapping": "Increase Flow on sustained envelopes to let the bands drift longer."
+        },
+        {
+          "key": "cycle",
+          "label": "Hue Cycle",
+          "behaviour": "Scales the hue rotation across band index and time.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "sheen",
+          "label": "Sheen",
+          "behaviour": "Controls the strength of the lit contour seams.",
+          "explanation": "Highlights are tinted and directionally weighted by the local gradient.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/flow-contours.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Not physical fluid simulation or optical flow. Motion and healing depend on committed-frame delta; a paused preview need not reflect parameter changes immediately in its retained history."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-flow-contours",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": true,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/flow-contours.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Glitch",
+      "slug": "openmosh-soft-glitch",
+      "toolId": "openmosh-soft-glitch",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Glitch-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Triplet-like stretches, then fits of torn bands and colour shifts.",
+        "about": "This glitch refuses to keep perfect time. Several horizontal bands roll different events on different clocks: repeated strips, shifting rows, colour twists and occasional full-frame interruptions. Quiet intervals make the bursts more noticeable.",
+        "implementation": "A stateless shader uses six independently hashed band clocks and a low-frequency activity envelope. It chooses alternate sample coordinates, repeated rows, spatial ghost blends, hue rotation and rare inversion events from the current input. No frame history is stored."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Scales activity and several spatial displacement strengths.",
+          "explanation": "Some row substitutions, colour events and ghosts may remain at zero; use host bypass for a definite dry image.",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the host time feeding the independent band and burst clocks.",
+          "explanation": "Not tempo synchronisation; moving Speed can change the phase abruptly.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/soft-glitch.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Amount 0 is not a guaranteed bypass: some event branches are not multiplied by Amount. Rapid colour changes or inversions can flash."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-soft-glitch",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/soft-glitch.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Grain",
+      "slug": "openmosh-grain",
+      "toolId": "openmosh-grain",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Grain-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Film grain, in mono or colour, mixed in three ways.",
+        "about": "Give smooth areas a restless surface, from monochrome grain to small coloured specks. The three internal blend choices make the same noise behave quite differently in dark and bright areas.",
+        "implementation": "One stateless pass uses an integer PCG hash indexed by pixel and a 24-step-per-second time counter. A weighted 5×5 neighbourhood softens the noise and compensates its variance, then an additive, soft-light or multiplicative operation changes RGB while retaining input alpha."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": "The blend formulas differ, so equal Amount values do not mean equal visible contrast.",
+          "mapping": null
+        },
+        {
+          "key": "rgb",
+          "label": "RGB",
+          "behaviour": "Selects coloured grain (1) or a shared monochrome noise value (0).",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "blendMode",
+          "label": "Blend Mode",
+          "behaviour": "Selects Additive (0), Softlight (1) or Multiply (2).",
+          "explanation": "Additive offsets brightness; Softlight varies contrast according to the source; Multiply scales the source by the noise.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/grain.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-grain",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/grain.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Jitter",
+      "slug": "openmosh-jitter",
+      "toolId": "openmosh-jitter",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Jitter-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Patches of the frame twitch out of place, each on its own clock.",
+        "about": "Tiny groups of pixels develop a nervous twitch. Rows and columns shift in different proportions, and an occasional larger glitch interrupts the smaller movements. The separate colour-channel offsets add a shimmer along sharp edges.",
+        "implementation": "One nearest-sampled pass builds spatial noise zones, independently quantised patch clocks and row/column hash offsets. Red and blue sample different multiples of the displacement from the main sample; no feedback texture is used."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Scales the row/column displacement and resulting RGB shimmer.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": null,
+          "explanation": "There is no integrated tempo clock in the export.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/jitter.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-jitter",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/jitter.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Kaleido",
+      "slug": "openmosh-kaleido",
+      "toolId": "openmosh-kaleido",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Kaleido-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Repeats a wedge of the frame around the centre.",
+        "about": "Fold a wedge of the picture into a repeated radial pattern. ",
+        "implementation": "One fragment pass converts UV coordinates about the centre into radius and angle, folds the angle into a mirrored sector of 2π/Sides, reflects out-of-range coordinates and mixes the sampled result with the original RGBA."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "sides",
+          "label": "Sides",
+          "behaviour": "Sets the number of angular sectors used by the fold.",
+          "explanation": "The control is integer-stepped; neighbouring values can reorganise the entire pattern.",
+          "mapping": null
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/kaleido.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-kaleido",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/kaleido.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Liquid Light",
+      "slug": "openmosh-liquid-light",
+      "toolId": "openmosh-liquid-light",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Liquid_Light-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Refracts the frame through slow, merging blobs of liquid.",
+        "about": "Imagine the incoming picture beneath a slowly shifting oily surface. A procedural cell field bends the colours at its rims while retained dye drifts sideways and gradually returns to the live image.",
+        "implementation": "One history-enabled pass evaluates a warped multi-scale noise field and finite-difference gradient. RGB is sampled at different refraction offsets, with rim-weighted hue rotation. Previous output is advected along the gradient tangent and mixed toward the new sample using a delta-scaled healing term."
+      },
+      "parameters": [
+        {
+          "key": "scale",
+          "label": "Cell Size",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "behaviour": "Changes the noise-field movement, history advection and rate of return to the live image.",
+          "explanation": "Higher Flow gives more movement and slower healing; zero is not a freeze.",
+          "mapping": null
+        },
+        {
+          "key": "refraction",
+          "label": "Refraction",
+          "behaviour": "Scales the gradient-based spatial displacement of the RGB samples.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "dispersion",
+          "label": "Dispersion",
+          "behaviour": "Separates the red and blue refraction distances and increases iridescent hue rotation on cell rims.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/liquid-light.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No optical or physical liquid simulation. Flow at zero still has a base field-time rate and healing; Dispersion can tint rims even with Refraction low. History needs committed frames."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-liquid-light",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": true,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/liquid-light.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Melt",
+      "slug": "openmosh-melt",
+      "toolId": "openmosh-melt",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Melt-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Drips run down the frame and pile up, the bright parts first.",
+        "about": "A wax-like image starts running downward, with brighter retained areas tending to travel faster. Uneven columns and a slowly arriving melt front make the drips asymmetric. The original source continually seeps back through, so the picture is not simply destroyed.",
+        "implementation": "One history-enabled fragment pass combines multi-scale column noise with a time-dependent front. It advects previous output downward using delta-scaled fall and sway, blends nearby history samples for viscosity, then heals toward the current input and keeps live pixels ahead of the front."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": "Higher Amount drips faster and heals more slowly; at zero the front mask leaves the live source.",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales both host time and frame delta in the export.",
+          "explanation": "Changes can move the time-dependent front abruptly; not a separate integrated clock.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/melt.ts"
+        }
+      ],
+      "development": {
+        "limitations": "The front depends on scaled host time, not time since the control was changed; Reset History reseeds pixels but does not reset the host clock. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-melt",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": true,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/melt.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Mirror",
+      "slug": "openmosh-mirror",
+      "toolId": "openmosh-mirror",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Mirror-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Fold one side of the picture over another, wherever you put the seam.",
+        "about": "Make a simple symmetry or an off-centre fold by choosing the source side and mirror line. At partial Amount, the reflected region and original can overlap as a ghosted seam instead of a clean mirror.",
+        "implementation": "A single nearest-sampled fragment pass reflects selected coordinates about Position, folds out-of-range samples back into the frame and mixes reflected RGBA with the original RGBA."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "side",
+          "label": "Side",
+          "behaviour": "Chooses the mirrored region: 0 replaces the right side, 1 the left, 2 the bottom, 3 the top.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "position",
+          "label": "Position",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/mirror.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Side is an integer 0–3 range, not a choice descriptor in this manifest."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-mirror",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/mirror.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Optical Flow",
+      "slug": "openmosh-optical-flow",
+      "toolId": "openmosh-optical-flow",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Optical_Flow-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Smears colour along the picture's own contours, like brush strokes.",
+        "about": "Colours stretch along the contours already present in the image, like dragging a small brush through wet paint. A slow procedural drift keeps even relatively flat regions moving. It uses the brightness structure of the current frame, not the motion of objects from one frame to another.",
+        "implementation": "One stateless shader estimates the spatial luma gradient with fourth-order central differences, rotates it into a tangent-like flow, adds animated sine drift and averages ten samples along a local step vector with exponential weights. Chroma is expanded after averaging."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Increases the spacing between the ten samples along the flow direction.",
+          "explanation": "Zero leaves the base step length, so it is not guaranteed dry.",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales time for the procedural drift component.",
+          "explanation": "It does not set the speed of tracked objects; no tracking is performed.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/optical-flow.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Despite the name, no temporal optical-flow estimation, vector field from video motion or history buffer is present. Amount zero still uses a finite sampling step. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-optical-flow",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/optical-flow.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Pixel Shifter",
+      "slug": "openmosh-pixel-shifter",
+      "toolId": "openmosh-pixel-shifter",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Pixel_Shifter-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Rows and columns slide by a wave running along the other axis.",
+        "about": "A two-axis folding machine. Horizontal displacement depends on the row, vertical displacement on the already shifted column. Use sinusoidal folding for bending patterns, or switch to linear shifts and let the two axes cut across one another.",
+        "implementation": "One stateless shader applies sequential horizontal and vertical UV shifts from signed frequency, phase and hashed random terms. Coordinates wrap at one or two units depending on Mirror, then fold back into the input and are nearest-sampled."
+      },
+      "parameters": [
+        {
+          "key": "hFrequency",
+          "label": "H Frequency",
+          "behaviour": "Sets signed horizontal shift frequency in Sinusoidal mode, or row-dependent horizontal slope in linear mode.",
+          "explanation": "In sinusoidal mode zero removes the signed wave term.",
+          "mapping": null
+        },
+        {
+          "key": "hPhase",
+          "label": "H Phase",
+          "behaviour": "Offsets the horizontal wave phase, or adds a horizontal shift in linear mode.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "hRandom",
+          "label": "H Random",
+          "behaviour": "Scales the independent time-varying hashed horizontal offset.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "vFrequency",
+          "label": "V Frequency",
+          "behaviour": "Sets signed vertical wave frequency, or column-dependent slope in linear mode.",
+          "explanation": "It uses the already shifted horizontal coordinate.",
+          "mapping": "Contrast vertical and horizontal frequency for cross-coupled folds."
+        },
+        {
+          "key": "vPhase",
+          "label": "V Phase",
+          "behaviour": "Offsets the vertical wave phase, or adds a vertical shift in linear mode.",
+          "explanation": null,
+          "mapping": "Use a slower phase ramp than on the horizontal axis."
+        },
+        {
+          "key": "vRandom",
+          "label": "V Random",
+          "behaviour": "Scales the independent time-varying hashed vertical offset.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "sinusoidal",
+          "label": "Sinusoidal",
+          "behaviour": "Switches between sinusoidal (1) and linear (0) coordinate shifts.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "mirror",
+          "label": "Mirror",
+          "behaviour": "Switches between mirrored repetition (1) and ordinary wrapping (0).",
+          "explanation": "The shader changes the wrapping period before folding coordinates back into the frame.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/pixel-shifter.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-pixel-shifter",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/pixel-shifter.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Pixel Sort",
+      "slug": "openmosh-pixel-sort",
+      "toolId": "openmosh-pixel-sort",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Pixel_Sort-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Brightness pulls the pixels into directional streaks.",
+        "about": "Use the image's brightness as a displacement map. The two brightness limits determine which tones span the available shift; reversing direction makes the same graphic pull the other way. It resembles pixel sorting without actually ordering a row of pixel values.",
+        "implementation": "One nearest-sampled shader computes luma, clamps it between the sorted Threshold/Ceiling values, normalises the interval and offsets the sample along one axis by Range. Reverse changes the sign."
+      },
+      "parameters": [
+        {
+          "key": "threshold",
+          "label": "Threshold",
+          "behaviour": "One endpoint of the luma interval mapped to displacement.",
+          "explanation": "The shader orders Threshold and Ceiling by minimum/maximum, so crossing them swaps their roles.",
+          "mapping": null
+        },
+        {
+          "key": "ceiling",
+          "label": "Ceiling",
+          "behaviour": "The other endpoint of the luma interval.",
+          "explanation": "At equal endpoints displacement collapses rather than forming an infinitely sharp sorting mask.",
+          "mapping": "Use a contrasting slow envelope against Threshold."
+        },
+        {
+          "key": "range",
+          "label": "Range",
+          "behaviour": "Sets maximum displacement in the export's normalised pixel scale; zero removes the shift.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "behaviour": "Selects horizontal (0) or vertical (1) displacement.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "reverse",
+          "label": "Reverse",
+          "behaviour": "Reverses the selected-axis displacement.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/pixel-sort.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No actual sorting or contiguous-run reconstruction. Tones above the upper limit receive maximum displacement, not exclusion; a collapsed interval gives zero displacement. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-pixel-sort",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/pixel-sort.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "RGB Burst",
+      "slug": "openmosh-rgb-burst",
+      "toolId": "openmosh-rgb-burst",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/RGB_Burst-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Noise bursts throw each colour channel a different way.",
+        "about": "A short chromatic punch around a slightly varying centre, with green left as the reference image. Each clock cycle produces a new direction and centre; the colour streaks fade until the next cycle starts.",
+        "implementation": "One linearly sampled pass hashes the cycle index, creates an exponential burst envelope and a radial/directional offset, then averages twelve red and twelve blue taps on opposite sides. Green and alpha come from the original sample."
+      },
+      "parameters": [
+        {
+          "key": "amplitude",
+          "label": "Amplitude",
+          "behaviour": "Scales the maximum distance of the red and blue streaks.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "decay",
+          "label": "Decay",
+          "behaviour": "Sets the fraction of a cycle over which the burst falls towards roughly five percent.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the host clock driving the burst cycles.",
+          "explanation": "At constant speed a new cycle begins each unit of scaled time; changing Speed can jump the phase.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from X-PostProcessing-Library, Copyright (c) 2020 浅墨, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/rgb-burst.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-rgb-burst",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/rgb-burst.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from X-PostProcessing-Library, Copyright (c) 2020 浅墨, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "RGB Strobe",
+      "slug": "openmosh-rgb-strobe",
+      "toolId": "openmosh-rgb-strobe",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/RGB_Strobe-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Each colour channel flips to its negative on its own clock.",
+        "about": "Turn individual RGB channels into alternating negative-image pulses. Stagger separates their phases; Duty changes how long each enabled channel stays inverted. ",
+        "implementation": "One stateless nearest-sampled pass computes three fractional time phases separated by Stagger, compares each with Duty and mixes the original channel with its inverse. Channel toggles gate inversion; input alpha is unchanged."
+      },
+      "parameters": [
+        {
+          "key": "speed",
+          "label": "Rate",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "behaviour": null,
+          "explanation": "Zero aligns all enabled channels; the third channel receives twice the offset.",
+          "mapping": null
+        },
+        {
+          "key": "duty",
+          "label": "Duty",
+          "behaviour": "Sets the fraction of a cycle each enabled channel remains inverted.",
+          "explanation": "Higher values lengthen the negative-image phase.",
+          "mapping": null
+        },
+        {
+          "key": "red",
+          "label": "Red",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "green",
+          "label": "Green",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "blue",
+          "label": "Blue",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/rgb-strobe.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Contains flashing imagery; use caution around photosensitive viewers and avoid rapid high-contrast modulation. Rate is host-time scaling."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-rgb-strobe",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/rgb-strobe.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Radial Blur",
+      "slug": "openmosh-radial-blur",
+      "toolId": "openmosh-radial-blur",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Radial_Blur-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Streaks the frame out from the centre.",
+        "about": "A zoom-like smearing of the picture that grows away from the centre. The middle stays relatively sharp while outer details leave long radial traces. It can suggest motion without rotating or tracking anything.",
+        "implementation": "One stateless nearest-sampled pass averages twelve positions along the line from each pixel towards the centre; weights decrease with sample distance. Strength controls the sampling distance and therefore the radial smear."
+      },
+      "parameters": [
+        {
+          "key": "strength",
+          "label": "Strength",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/radial-blur.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-radial-blur",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/radial-blur.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Relief",
+      "slug": "openmosh-relief",
+      "toolId": "openmosh-relief",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Relief-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Turns brightness into relief, like embossed metal.",
+        "about": "Give a flat image a displaced, relief-like depth using its own brightness. High and low tones are sampled as if they were heights along an angled ray, so turning Angle can reveal quite different apparent folds. It is an image-space illusion rather than actual geometry or a lighting model.",
+        "implementation": "A single fragment pass treats weighted luma as surface height and marches a descending ray through 64 fixed steps along the chosen direction. It interpolates the first height intersection, then samples the original colour at that location. There is no separate normal-map lighting or cast-shadow calculation."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Depth",
+          "behaviour": "Sets ray travel distance (Depth), controlling how strongly luma-driven displacement appears.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": "Sets the direction of the virtual ray in degrees.",
+          "explanation": "It changes the apparent viewing direction, not a light source's angle.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/relief.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Intensive in the tests reference. The loop retains 64 iterations, even when Depth is small; this is not a mesh or physical illumination simulation."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-relief",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/relief.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Resize Glitch",
+      "slug": "openmosh-resize-glitch",
+      "toolId": "openmosh-resize-glitch",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Resize_Glitch-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "The frame snaps to a new scale around a point on random ticks.",
+        "about": "Sudden changes of scale, with a different chance of occurrence on every clock tick. The picture can enlarge, contract or stretch unevenly around a fixed or wandering centre, revealing transparent regions where the scaled image no longer covers the frame.",
+        "implementation": "One stateless shader hashes the quantised time to decide whether to resize. Each axis uses either a fixed scale or its hashed fraction; the centre is fixed or independently hashed. It inverse-maps the output coordinates and returns transparent RGBA outside the input."
+      },
+      "parameters": [
+        {
+          "key": "chance",
+          "label": "Chance",
+          "behaviour": "Controls how often the hashed tick selects the resized state.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Rate",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "levelX",
+          "label": "Level X",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "levelY",
+          "label": "Level Y",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "randomWidth",
+          "label": "Random Width",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "randomHeight",
+          "label": "Random Height",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "randomCenter",
+          "label": "Random Center",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/resize-glitch.ts"
+        }
+      ],
+      "development": {
+        "limitations": "This is a coordinate remap, not a change to the actual render target resolution. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-resize-glitch",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/resize-glitch.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Ring Warp",
+      "slug": "openmosh-ring-warp",
+      "toolId": "openmosh-ring-warp",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Ring_Warp-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Concentric rings fold the picture in and out.",
+        "about": "Concentric folds pull the picture towards a chosen centre, sometimes compressing different distances into the same part of the image. Single produces regular radial oscillations; Double turns the rings into a more complicated phase-dependent pattern. X and Y Smear let you relax the fold separately along each axis.",
+        "implementation": "A linearly sampled pass uses radial distance in resolution-scaled coordinates. A sine wave modulates the mapped radius; Double nests a cosine in the radial phase. Per-axis mixing interpolates back towards the original coordinates and out-of-bounds samples are transparent."
+      },
+      "parameters": [
+        {
+          "key": "rings",
+          "label": "Rings",
+          "behaviour": "Sets the spatial frequency of the radial fold across the frame diagonal.",
+          "explanation": "The noninteger range changes spacing continuously rather than counting a fixed number of visible circles.",
+          "mapping": null
+        },
+        {
+          "key": "offset",
+          "label": "Phase",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": "A slow cyclic ramp can drive the fold manually."
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": "Use a fixed speed and slower Rings movement for evolving patterns."
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "behaviour": "Selects Single (0) regular sine folds or Double (1) phase-modulated folds.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "xSmear",
+          "label": "X Smear",
+          "behaviour": "Reduces the horizontal component of radial remapping as it increases.",
+          "explanation": null,
+          "mapping": "Move against Y Smear to alternate axis emphasis."
+        },
+        {
+          "key": "ySmear",
+          "label": "Y Smear",
+          "behaviour": "Reduces the vertical component of radial remapping as it increases.",
+          "explanation": null,
+          "mapping": "Use contrasting X/Y envelopes for different stretch directions."
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/ring-warp.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-ring-warp",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/ring-warp.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Ripple",
+      "slug": "openmosh-ripple",
+      "toolId": "openmosh-ripple",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Ripple-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Waves run through the frame like a disturbed pond.",
+        "about": "Drop a virtual disturbance into the centre of the frame and watch waves pass through the image. Strong Amount bends the sampling coordinates; Frequency controls how tightly the wavefronts sit together. The distortion weakens with distance from the centre.",
+        "implementation": "One stateless nearest-sampled pass evaluates a radial sine wave in aspect-adjusted distance, attenuates it by radius and displaces coordinates along the radial direction in resolution-normalised pixel units."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/ripple.ts"
+        }
+      ],
+      "development": {
+        "limitations": "This is a procedural wave, not a simulated liquid surface or a source-triggered impact. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-ripple",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/ripple.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Scanlines",
+      "slug": "openmosh-scanlines",
+      "toolId": "openmosh-scanlines",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Scanlines-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Rolling CRT lines across the picture.",
+        "about": "A rolling stripe pattern darkens the incoming picture, recalling a CRT without adding a separate display surface. Low Count gives broad bands, high Count a fine texture. Amount determines how much the pattern interrupts the original brightness.",
+        "implementation": "A stateless shader multiplies sampled RGB by a mix of one and a vertical sine mask; the mask phase scrolls with host time at a fixed coefficient. Input alpha is retained."
+      },
+      "parameters": [
+        {
+          "key": "count",
+          "label": "Count",
+          "behaviour": null,
+          "explanation": "The code uses Count × π, so Count is not an exact full-cycle count.",
+          "mapping": null
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/scanlines.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Count is a frequency coefficient multiplying π, not a literal number of fully visible black lines. No adjustable scan speed or actual CRT simulation."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-scanlines",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/scanlines.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Screen Jump",
+      "slug": "openmosh-screen-jump",
+      "toolId": "openmosh-screen-jump",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Screen_Jump-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "The frame rolls like a TV losing its vertical hold.",
+        "about": "Make the image roll across a wrapping seam like a television losing its hold. Vertical rolls upward; Horizontal rolls across the frame. Partial Intensity blends the original coordinate towards its wrapped counterpart, producing a different shear from a full-frame roll.",
+        "implementation": "One nearest-sampled pass wraps the selected UV coordinate with fract() and mixes it with the original coordinate by Intensity. The export remaps the numeric direction selector to the upstream branch, preserving the displayed Vertical/Horizontal meanings."
+      },
+      "parameters": [
+        {
+          "key": "direction",
+          "label": "Direction",
+          "behaviour": "Selects Vertical (0) upward roll or Horizontal (1) lateral roll.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "behaviour": "Controls the interpolation toward the wrapped coordinate; zero leaves the original, one fully rolls.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the host time that drives the wrapping phase; zero stops the roll at the initial phase.",
+          "explanation": null,
+          "mapping": "Keep the rate fixed for periodic rolls rather than expecting beat synchronisation."
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from X-PostProcessing-Library, Copyright (c) 2020 浅墨, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/screen-jump.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No random jump detector or separate trigger. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-screen-jump",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/screen-jump.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from X-PostProcessing-Library, Copyright (c) 2020 浅墨, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Shockwave",
+      "slug": "openmosh-shockwave",
+      "toolId": "openmosh-shockwave",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Shockwave-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "A ring of distortion travels out from a point.",
+        "about": "Send a ring-shaped disturbance outward from a movable point. Only samples around the current wavefront are displaced, leaving the rest of the picture comparatively still. Magnitude widens the affected band; Distortion reshapes the offset within it.",
+        "implementation": "One linearly sampled pass computes aspect-corrected distance to the chosen centre, derives a repeating radial front from fractional scaled time and applies a signed radial offset inside a distance band. Distortion modifies the nonlinear displacement profile."
+      },
+      "parameters": [
+        {
+          "key": "speed",
+          "label": "Rate",
+          "behaviour": null,
+          "explanation": "At fixed speed the phase resets each cycle; changing speed can jump it.",
+          "mapping": null
+        },
+        {
+          "key": "magnitude",
+          "label": "Magnitude",
+          "behaviour": "Controls the half-width of the affected band around the current front.",
+          "explanation": "Zero leaves only the zero-distance boundary condition, with no meaningful offset.",
+          "mapping": null
+        },
+        {
+          "key": "distortion",
+          "label": "Distortion",
+          "behaviour": "Shapes the radial displacement multiplier inside the band.",
+          "explanation": "It is not a simple linear gain; strong values can change the offset profile and sign.",
+          "mapping": null
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/shockwave.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No event-trigger input or history; the wave repeats with scaled host time. The ring speed is not a constant physical propagation velocity."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-shockwave",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/shockwave.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Slices",
+      "slug": "openmosh-slices",
+      "toolId": "openmosh-slices",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Slices-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Cuts the frame into strips and slides them out of place.",
+        "about": "Imagine a row of sliding slats that can be tilted as a group. Every strip receives a deterministic displacement along its axis, so changing Count rearranges the cut and Offset decides how far the slats drift. The effect is static until its input or controls change.",
+        "implementation": "A single nearest-sampled pass projects pixel coordinates onto an aspect-aware strip axis, hashes the integer slice index, and applies a signed displacement along the orthogonal direction. There is no alternating-strip rule or internal animation clock."
+      },
+      "parameters": [
+        {
+          "key": "count",
+          "label": "Count",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "offset",
+          "label": "Offset",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/slices.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-slices",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/slices.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Smear",
+      "slug": "openmosh-smear",
+      "toolId": "openmosh-smear",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Smear-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Pushes each pixel along a direction set by its own colour.",
+        "about": "Let the colours themselves decide where the picture moves. Red and green become a little displacement vector for every pixel, so the same settings can read very differently on warm and cool imagery. Trail broadens the displacement path into a softer streak.",
+        "implementation": "One stateless pass reads the current pixel's red/green values, rotates the centred vector and scales it by Amount. It samples the displaced position with mirrored boundaries; with Trail enabled it averages eight positions along the same vector and mixes them with the displaced sample."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": "Scales the colour-derived displacement vector; zero collapses the path.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": "Rotates the red/green-derived displacement vector in degrees.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "trail",
+          "label": "Trail",
+          "behaviour": "Mixes the displaced pixel with the average along its spatial path.",
+          "explanation": "Zero uses one displaced sample; higher values reveal a softer streak, not older frames.",
+          "mapping": "Try out Trail in contrast to Amount for crisp pulls or broader smears."
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/smear.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-smear",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/smear.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Stylize Glitch",
+      "slug": "openmosh-stylize-glitch",
+      "toolId": "openmosh-stylize-glitch",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Stylize_Glitch-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Random rectangles get inverted, dithered or hue shifted.",
+        "about": "Little rectangles of the image change their minds about colour. They can invert, dither or rotate hue; Random chooses among these independently. The rectangles can overlap, so the colour treatments can stack inside the same part of the frame.",
+        "implementation": "One stateless shader hashes the quantised time and rectangle index to define up to ten bounded boxes. It applies inversion, an 8×8 Bayer-threshold colour mask or an HSV hue shift of about one third of a turn, sequentially where boxes overlap."
+      },
+      "parameters": [
+        {
+          "key": "level",
+          "label": "Glitch Size",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Glitch Rate",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "count",
+          "label": "Count",
+          "behaviour": null,
+          "explanation": "Rectangles can overlap, so count is not equal to disjoint visible regions.",
+          "mapping": null
+        },
+        {
+          "key": "mode",
+          "label": "Style",
+          "behaviour": "Selects Random (0), Invert (1), Dither (2) or Hue Shift (3).",
+          "explanation": "Dither darkens selected pixels using an ordered threshold; Hue Shift rotates HSV hue rather than replacing colours with a palette.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/stylize-glitch.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-stylize-glitch",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/stylize-glitch.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh; ported from Vidvox ISF-Files, Copyright (c) 2018, MIT"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Swirl",
+      "slug": "openmosh-swirl",
+      "toolId": "openmosh-swirl",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Swirl-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Twists the frame around its centre.",
+        "about": "Twist the source around its centre, keeping the outer region less disturbed. The centre carries most of the turn, and the swirl can rock back and forth around a chosen base angle instead of winding endlessly.",
+        "implementation": "One aspect-corrected, linearly sampled fragment pass rotates UV coordinates by a quadratic radial falloff. The base Angle receives a bounded ±60-degree sine modulation before the falloff is applied."
+      },
+      "parameters": [
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the host-time rocking of the twist around Angle.",
+          "explanation": "It does not accumulate unbounded rotation.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/swirl.ts"
+        }
+      ],
+      "development": {
+        "limitations": "Fixed centre. Angle zero is not a complete bypass when Speed is nonzero; Speed zero stops the rocking term. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-swirl",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/swirl.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Thermal",
+      "slug": "openmosh-thermal",
+      "toolId": "openmosh-thermal",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Thermal-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "A heat-camera palette: thermal, infrared or night vision.",
+        "about": "Make bright and dark areas read like a false-colour camera. Thermal moves through dark purple, red and yellow towards white; Infrared uses a pink-purple ramp; Night Vision gives green tones. It is the existing brightness that drives the colours, not the temperature of the subject.",
+        "implementation": "One nearest-sampled fragment pass computes weighted RGB luma and evaluates one of three piecewise smooth colour ramps. Intensity mixes that colour with the original RGB, preserving input alpha."
+      },
+      "parameters": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": "Fade into the palette slowly, or use an envelope to introduce false colour on an accent."
+        },
+        {
+          "key": "palette",
+          "label": "Palette",
+          "behaviour": "Selects Thermal (0), Infrared (1) or Night Vision (2).",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/thermal.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-thermal",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/thermal.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Tile",
+      "slug": "openmosh-tile",
+      "toolId": "openmosh-tile",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Tile-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Repeats the frame as a grid of copies that can drift along the rows.",
+        "about": "A whole picture becomes a repeating pattern. Copies can overlap, sit near edge-to-edge or leave small gaps; neighbouring copies mirror to keep the folds readable. Rotate the grid and let it drift along its rows to build a moving pattern from a single source.",
+        "implementation": "One aspect-aware nearest-sampled pass rotates coordinates into grid space, computes a nearest repeated cell using Size and Offset, mirrors odd cells and tests whether the local coordinate lies inside the copy. It mixes the resulting RGBA with the original."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "behaviour": "Controls the inverse width and height of each copy; larger values produce smaller repeated images.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "offset",
+          "label": "Offset",
+          "behaviour": "Sets spacing relative to copy size, from heavy overlap to a small gap.",
+          "explanation": "Copies sit approximately edge-to-edge near 0.9.",
+          "mapping": "Try Offset against Size to separate grid density from the space between copies."
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Scales the time-driven translation along the grid rows.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/tile.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-tile",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/tile.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Tunnel",
+      "slug": "openmosh-tunnel",
+      "toolId": "openmosh-tunnel",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Tunnel-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Feeds the last frame back in, zoomed and turned, into an endless tunnel.",
+        "about": "One picture echoes into the next, expanding and turning into a recursive tunnel. Bright parts of the fresh image are continually retained through a maximum blend, while older echoes slowly disappear. Try it on moving lines or strong shapes to see how the geometry repeats.",
+        "implementation": "One history-enabled pass resamples the previous output using a centre-based delta-scaled zoom and spin, mirrors boundary samples and attenuates the history by an exponential decay. Fresh and retained RGB/alpha are combined by componentwise maximum."
+      },
+      "parameters": [
+        {
+          "key": "zoom",
+          "label": "Zoom",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "spin",
+          "label": "Spin",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "decay",
+          "label": "Decay",
+          "behaviour": null,
+          "explanation": "The shader floors the decay input at 0.02.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/tunnel.ts"
+        }
+      ],
+      "development": {
+        "limitations": "History is per instance and only advances on committed frames. Decay has a nonzero floor; even zero eventually fades. Reset History does not reset the host clock."
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-tunnel",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": true,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/tunnel.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "VHS",
+      "slug": "openmosh-vhs",
+      "toolId": "openmosh-vhs",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/VHS-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "Tape noise, colour bleed and a tracking band rolling down the frame.",
+        "about": "Give a clean picture the uneven noise of a damaged tape: coloured flecks, bright horizontal streaks, wandering tracking bars and small channel offsets. Its activity comes in busy and quiet spells instead of a uniform noise overlay.",
+        "implementation": "A single stateless pass combines quantised temporal hashes and spatial noise to generate coloured dashes, streaks and drifting tracking bands. It applies horizontal RGB resampling offsets, screen-like noise brightening and tracking-band noise replacement; alpha follows the widest red/blue sample coverage."
+      },
+      "parameters": [
+        {
+          "key": "static",
+          "label": "Static",
+          "behaviour": "Controls noise density, flecks, streaks and local horizontal jitter.",
+          "explanation": "The density grows nonlinearly and also follows the internal activity envelope.",
+          "mapping": "Use short restrained static accents against a lower constant Tracking setting."
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "tracking",
+          "label": "Tracking",
+          "behaviour": "Sets strength of the moving tracking bars, their horizontal distortion and noise mix.",
+          "explanation": "It remains active independently of Static.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/vhs.ts"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-vhs",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/vhs.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Wobble",
+      "slug": "openmosh-wobble",
+      "toolId": "openmosh-wobble",
+      "toolType": "effect",
+      "version": "v1.0",
+      "file": "openmosh-fx/Wobble-v1.0.html",
+      "renderer": "WebGL2 FX",
+      "conceptTags": [
+        "fx"
+      ],
+      "provenanceTags": [
+        "openmosh"
+      ],
+      "copy": {
+        "short": "A slow noise warp that makes the frame swim.",
+        "about": "A slow noise-driven warp makes the picture swim without breaking it into explicit blocks. Amount sets the displacement; Frequency determines how broad or fine the moving disturbance is. The effect can look like a gentle drifting surface or a more restless one.",
+        "implementation": "One stateless nearest-sampled fragment pass builds two independent three-octave noise fields from spatial coordinates and scaled host time. Their centred values displace both axes in the export's resolution-normalised sampling space. This export scales host time by Speed squared."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "behaviour": "Controls the temporal rate of the noise field; the export multiplies host time by Speed squared.",
+          "explanation": "It is not linear and changes can jump the sampled time phase.",
+          "mapping": null
+        }
+      ],
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/wobble.ts"
+        }
+      ],
+      "development": {
+        "limitations": "No history or physical fluid model. Speed is nonlinear in the exported adapter, so doubling Speed quadruples the time scale. "
+      },
+      "capabilities": {
+        "requires": {
+          "renderer": "fragment-webgl2",
+          "visualInput": "lower-composite",
+          "audioInput": "none"
+        },
+        "supports": {
+          "colorOpacity": false
+        }
+      },
+      "effect": {
+        "moduleId": "openmosh-wobble",
+        "moduleVersion": "v1.0",
+        "apiVersion": 2,
+        "type": "fragment-webgl2",
+        "history": false,
+        "passCount": 1,
+        "provenance": {
+          "author": "OpenMosh",
+          "source": "https://github.com/zivavu/OpenMosh/blob/a229bdcd85f527aa80bd4f4e9cee706469185dc5/src/lib/effects/catalog/wobble.ts",
+          "adaptation": "Exported by OpenMosh's INDEX FX exporter. The shader body is OpenMosh's; a header maps its uniforms, y direction and texture sampling onto the INDEX host's, and Speed scales uTime.",
+          "license": "MIT",
+          "notice": "Copyright (c) 2026 OpenMosh"
+        }
+      },
+      "hero": {
+        "enabled": false
+      }
+    }
+  ]
+}

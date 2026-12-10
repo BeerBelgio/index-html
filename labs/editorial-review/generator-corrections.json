@@ -1,0 +1,43 @@
+[
+  {
+    "id": "IDX-002",
+    "field": "implementation",
+    "before": "Canvas2D; two-focus product-distance Cassini field, six modes, clipped filled slices, continuous integrated Drift and independent BG controls.",
+    "after": "Canvas2D; two-focus product-distance Cassini field, six modes, clipped filled slices, continuous integrated Drift and independent primary/accent colours and transparent output.",
+    "reason": "No BG control in the actual manifest; canvas is cleared to transparency."
+  },
+  {
+    "id": "IDX-004",
+    "field": "parameters.edge",
+    "before": {
+      "key": "edge",
+      "label": "Membrane",
+      "behaviour": "Controls the thickness of the cellular membranes.",
+      "explanation": "How thick the membrane is. Attention though: they will cover up the entire space!",
+      "mapping": null
+    },
+    "after": "membrane (editorial binding only)",
+    "reason": "Numerical thickness is membrane; edge is a colour in INDEX_TOOL."
+  },
+  {
+    "id": "IDX-004",
+    "field": "implementation",
+    "before": "WebGL; standard Worley F1/F2 neighbourhood core with its own hash/feature motion, accumulated warp-drift phase, multi-band deformation, membrane/core/gap model and premultiplied-alpha BG composition.",
+    "after": "WebGL; standard Worley F1/F2 neighbourhood core with its own hash/feature motion, accumulated warp-drift phase, multi-band deformation, membrane/core/gap model and premultiplied-alpha composition of the core and membrane masks over transparency.",
+    "reason": "No independent BG in canonical manifest or draw code."
+  },
+  {
+    "id": "IDX-004",
+    "field": "parameters.drift_bpm.mapping",
+    "before": "usually I don't map it, but go wild",
+    "after": null,
+    "reason": "Not in current audio[]; personal wording preserved in audit, not presented as a supported modulation route."
+  },
+  {
+    "id": "IDX-009",
+    "field": "implementation",
+    "before": "Canvas2D; six custom scalar-field families, continuous Drift, explicit marching-squares-style contour extraction, 0–10 accent amount and independent BG controls.",
+    "after": "Canvas2D; six custom scalar-field families, continuous Drift, explicit marching-squares-style contour extraction, 0–10 accent amount and independent primary/accent colours and transparent output.",
+    "reason": "No BG control in the actual manifest; canvas is cleared to transparency."
+  }
+]

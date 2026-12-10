@@ -1,0 +1,2434 @@
+{
+  "schema": "index-editorial-bindings/1",
+  "tools": [
+    {
+      "toolId": "IDX-001",
+      "version": "v2.1",
+      "file": "linking-nodes/Linking_Nodes-v2.1.html",
+      "sha256": "df91959885bed03d4e593dba7eaa998673ac70134932614b94bec1934c4efcf3",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "audioEligible": true
+        },
+        {
+          "key": "wandering_bpm",
+          "label": "Wandering BPM",
+          "audioEligible": true
+        },
+        {
+          "key": "wandering",
+          "label": "Wandering",
+          "audioEligible": true
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "linking",
+          "label": "Linking",
+          "audioEligible": true
+        },
+        {
+          "key": "link_width",
+          "label": "Link Width",
+          "audioEligible": true
+        },
+        {
+          "key": "center_size",
+          "label": "Center Size",
+          "audioEligible": true
+        },
+        {
+          "key": "melt",
+          "label": "Melt",
+          "audioEligible": true
+        },
+        {
+          "key": "fill_opacity",
+          "label": "Fill Opacity",
+          "audioEligible": true
+        },
+        {
+          "key": "blob_color",
+          "label": "Blob Color",
+          "audioEligible": false
+        },
+        {
+          "key": "link_color",
+          "label": "Link Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-002",
+      "version": "v1.7",
+      "file": "cassini-flow/Cassini_Flow-v1.7.html",
+      "sha256": "4f598439b97db800672d6d172552f62f0beb070354c717f17c7381200dd6baa2",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": true
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": true
+        },
+        {
+          "key": "core_separation",
+          "label": "Core Separation",
+          "audioEligible": true
+        },
+        {
+          "key": "slices",
+          "label": "Slices",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "slice_width",
+          "label": "Slice Width",
+          "audioEligible": true
+        },
+        {
+          "key": "accent",
+          "label": "Accent",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "slice_color",
+          "label": "Slice Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-003",
+      "version": "v1.9",
+      "file": "caustic-stitch/Caustic_Stitch-v1.9.html",
+      "sha256": "e6ba3aca40e02384fe665fa38e1e1a210fb135880d044b409d2e4bee313d3396",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "points",
+          "label": "Points",
+          "audioEligible": true
+        },
+        {
+          "key": "multiplier",
+          "label": "Multiplier",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "accent",
+          "label": "Accent",
+          "audioEligible": true
+        },
+        {
+          "key": "accent_width",
+          "label": "Accent Width",
+          "audioEligible": true
+        },
+        {
+          "key": "accent_variations",
+          "label": "Accent Variations",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-004",
+      "version": "v1.5",
+      "file": "cellular-field/Cellular_Field-v1.5.html",
+      "sha256": "bd0e52e384df1edd2a266be4cde15367170a00322fcaee92187aa7b0e4157da1",
+      "controls": [
+        {
+          "key": "drift_bpm",
+          "label": "Drift BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "cell_count",
+          "label": "Cell Count",
+          "audioEligible": true
+        },
+        {
+          "key": "core",
+          "label": "Core Size",
+          "audioEligible": true
+        },
+        {
+          "key": "inner_gap",
+          "label": "Inner Gap",
+          "audioEligible": true
+        },
+        {
+          "key": "membrane",
+          "label": "Membrane",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "warp_scale",
+          "label": "Warp Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "warp_drift",
+          "label": "Warp Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "warp_complexity",
+          "label": "Warp Complexity",
+          "audioEligible": true
+        },
+        {
+          "key": "core_color",
+          "label": "Core",
+          "audioEligible": true
+        },
+        {
+          "key": "edge",
+          "label": "Membrane",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-005",
+      "version": "v1.9",
+      "file": "nodal-morph/Nodal_Morph-v1.9.html",
+      "sha256": "717b27e13ac7aea932301f4e690858b3fdf6c8a2e5a080870dc345ec2b2b9a15",
+      "controls": [
+        {
+          "key": "mode_x",
+          "label": "Mode X",
+          "audioEligible": true
+        },
+        {
+          "key": "mode_y",
+          "label": "Mode Y",
+          "audioEligible": true
+        },
+        {
+          "key": "morph",
+          "label": "Morph",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": true
+        },
+        {
+          "key": "bg_opacity",
+          "label": "BG Opacity",
+          "audioEligible": true
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        },
+        {
+          "key": "bg_color",
+          "label": "BG Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-006",
+      "version": "v1.4",
+      "file": "form-cutter/FormCutter-v1.4.html",
+      "sha256": "91cfd82fc488e7399f0c90ddef33d150a5483116a0413571833e05e8eb1961f3",
+      "controls": [
+        {
+          "key": "cut_mode",
+          "label": "Cut Mode",
+          "audioEligible": true
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "audioEligible": true
+        },
+        {
+          "key": "trigger",
+          "label": "Trigger",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "stroke_width",
+          "label": "Stroke Width",
+          "audioEligible": true
+        },
+        {
+          "key": "cut_density",
+          "label": "Cut Density",
+          "audioEligible": true
+        },
+        {
+          "key": "cut_size",
+          "label": "Cut Size",
+          "audioEligible": true
+        },
+        {
+          "key": "displacement",
+          "label": "Displacement",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "main_color",
+          "label": "Main Color",
+          "audioEligible": false
+        },
+        {
+          "key": "base_color",
+          "label": "Base Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-007",
+      "version": "v1.7",
+      "file": "fractured-mask/Fractured_Mask-v1.7.html",
+      "sha256": "44cbcc0208bc5fbbcc4475c2af85df3ce0f3ab4bfa8d9daa0f529a40b4ee17ae",
+      "controls": [
+        {
+          "key": "layout",
+          "label": "Layout",
+          "audioEligible": true
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": true
+        },
+        {
+          "key": "density",
+          "label": "Density",
+          "audioEligible": true
+        },
+        {
+          "key": "cut_asymmetry",
+          "label": "Cut Asymmetry",
+          "audioEligible": true
+        },
+        {
+          "key": "coverage_distribution",
+          "label": "Coverage Distribution",
+          "audioEligible": true
+        },
+        {
+          "key": "fragment_fill",
+          "label": "Fragment Fill",
+          "audioEligible": true
+        },
+        {
+          "key": "fill_opacity",
+          "label": "Fill Opacity",
+          "audioEligible": true
+        },
+        {
+          "key": "fill_color",
+          "label": "Fill Color",
+          "audioEligible": false
+        },
+        {
+          "key": "bg_color",
+          "label": "BG Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-008",
+      "version": "v1.7",
+      "file": "scatter-front/Scatter_Front-v1.7.html",
+      "sha256": "293b47f87d9cfca6071eb7dc0f3e4eea7f93db8fbab161b34638107ca3ce8fe4",
+      "controls": [
+        {
+          "key": "progress",
+          "label": "Progress",
+          "audioEligible": true
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "audioEligible": true
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "particle_size",
+          "label": "Particle Size",
+          "audioEligible": true
+        },
+        {
+          "key": "edge_width",
+          "label": "Edge Width",
+          "audioEligible": true
+        },
+        {
+          "key": "scatter",
+          "label": "Scatter",
+          "audioEligible": true
+        },
+        {
+          "key": "turbulence",
+          "label": "Turbulence",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": true
+        },
+        {
+          "key": "trail",
+          "label": "Trail",
+          "audioEligible": true
+        },
+        {
+          "key": "grain",
+          "label": "Grain",
+          "audioEligible": true
+        },
+        {
+          "key": "particle_color",
+          "label": "Particle Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-009",
+      "version": "v1.4",
+      "file": "topographic/Topographic-v1.4.html",
+      "sha256": "9ca8c84d55bb9fe824c96501df0c7812d51e492fa4f7e757963cd4e30bb23d32",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Terrain Mode",
+          "audioEligible": true
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": true
+        },
+        {
+          "key": "levels",
+          "label": "Levels",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "ruggedness",
+          "label": "Roughness",
+          "audioEligible": true
+        },
+        {
+          "key": "height_shift",
+          "label": "Height Shift",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "accent",
+          "label": "Accent",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-010",
+      "version": "v1.11",
+      "file": "topographic-mask/Topographic_Mask-v1.11.html",
+      "sha256": "3e1180aba7cb7c3dbe81b11d7de9aa513f6a99a2f290bb92e5cf4278715a96b7",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": true
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": true
+        },
+        {
+          "key": "levels",
+          "label": "Levels",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "ruggedness",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "height_shift",
+          "label": "Band Shift",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "mask_fill",
+          "label": "Mask Fill",
+          "audioEligible": true
+        },
+        {
+          "key": "bg_opacity",
+          "label": "BG Opacity",
+          "audioEligible": false
+        },
+        {
+          "key": "fill_color",
+          "label": "Fill Color",
+          "audioEligible": false
+        },
+        {
+          "key": "bg_color",
+          "label": "BG Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-011",
+      "version": "v1.8",
+      "file": "formshift/FormShift-v1.8.html",
+      "sha256": "63db872eb77a7ef937a2921a996cbc3d5caa7e84bd845a93f8744253d839be0e",
+      "controls": [
+        {
+          "key": "scene",
+          "label": "FX Type",
+          "audioEligible": true
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "audioEligible": true
+        },
+        {
+          "key": "trigger",
+          "label": "Trigger",
+          "audioEligible": true
+        },
+        {
+          "key": "impact",
+          "label": "Impact",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "stretch_x",
+          "label": "Horizontal Stretch",
+          "audioEligible": true
+        },
+        {
+          "key": "stretch_y",
+          "label": "Vertical Stretch",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "split",
+          "label": "Split",
+          "audioEligible": true
+        },
+        {
+          "key": "shutter",
+          "label": "Shutter",
+          "audioEligible": true
+        },
+        {
+          "key": "shape_color",
+          "label": "Shape Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-012",
+      "version": "v1.0",
+      "file": "kinda-flower/Kinda_Flower-v1.0.html",
+      "sha256": "1bf1796ab829b404f7f71bfac646cce3010902f6f428c0fd5024b78d44ac6ee1",
+      "controls": [
+        {
+          "key": "rays",
+          "label": "Rays",
+          "audioEligible": true
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "audioEligible": true
+        },
+        {
+          "key": "ragged",
+          "label": "Ragged",
+          "audioEligible": true
+        },
+        {
+          "key": "center_x",
+          "label": "Center X",
+          "audioEligible": false
+        },
+        {
+          "key": "center_y",
+          "label": "Center Y",
+          "audioEligible": false
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "audioEligible": true
+        },
+        {
+          "key": "dash",
+          "label": "Dash",
+          "audioEligible": true
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "audioEligible": true
+        },
+        {
+          "key": "bend",
+          "label": "Bend",
+          "audioEligible": true
+        },
+        {
+          "key": "beads",
+          "label": "Beads",
+          "audioEligible": true
+        },
+        {
+          "key": "layer_spread",
+          "label": "Layer Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-013",
+      "version": "v1.0",
+      "file": "syn-division/Syn_Division-v1.0.html",
+      "sha256": "0f922ae0e30b415fc1b99a0f559ee72c2a1684631a4eb70a7650576f35a2f869",
+      "controls": [
+        {
+          "key": "stripes",
+          "label": "Stripes",
+          "audioEligible": true
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing",
+          "audioEligible": true
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "audioEligible": true
+        },
+        {
+          "key": "tooth_depth",
+          "label": "Tooth Depth",
+          "audioEligible": true
+        },
+        {
+          "key": "tooth_length",
+          "label": "Tooth Length",
+          "audioEligible": true
+        },
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "ripple",
+          "label": "Ripple",
+          "audioEligible": true
+        },
+        {
+          "key": "vector_mode",
+          "label": "Vector Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "phase",
+          "label": "Phase",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "primary_color",
+          "label": "Primary Color",
+          "audioEligible": false
+        },
+        {
+          "key": "secondary_color",
+          "label": "Secondary Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Third Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-014",
+      "version": "v1.0",
+      "file": "dna-filament/DNA_Filament-v1.0.html",
+      "sha256": "6e2e1e017075bdb0062837b41a8c4d8dad17594918a3ed7278dfa55cc887f592",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "lines",
+          "label": "Lines",
+          "audioEligible": true
+        },
+        {
+          "key": "length",
+          "label": "Length",
+          "audioEligible": true
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "bundle",
+          "label": "Bundle",
+          "audioEligible": true
+        },
+        {
+          "key": "field",
+          "label": "Field",
+          "audioEligible": true
+        },
+        {
+          "key": "curl",
+          "label": "Curl",
+          "audioEligible": true
+        },
+        {
+          "key": "twist",
+          "label": "Twist",
+          "audioEligible": true
+        },
+        {
+          "key": "weave",
+          "label": "DNA Maker",
+          "audioEligible": true
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-015",
+      "version": "v1.0",
+      "file": "scan-accumulator/Scan_Accumulator-v1.0.html",
+      "sha256": "6df0fa9600e01f6ae4c95b111214aab729fa22d9537a89adbe8920b24feab81a",
+      "controls": [
+        {
+          "key": "scan_position",
+          "label": "Scan Position",
+          "audioEligible": true
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "audioEligible": false
+        },
+        {
+          "key": "scan_width",
+          "label": "Scan Width",
+          "audioEligible": true
+        },
+        {
+          "key": "temporal_offset",
+          "label": "Temporal Offset",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "hold",
+          "label": "Hold Time (0.01s)",
+          "audioEligible": true
+        },
+        {
+          "key": "smear",
+          "label": "Smear",
+          "audioEligible": true
+        },
+        {
+          "key": "trigger",
+          "label": "HARD RESET",
+          "audioEligible": false
+        },
+        {
+          "key": "source_type",
+          "label": "Source Type",
+          "audioEligible": false
+        },
+        {
+          "key": "source_detail",
+          "label": "Source Detail",
+          "audioEligible": true
+        },
+        {
+          "key": "source_scale",
+          "label": "Source Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-016",
+      "version": "v1.0",
+      "file": "orbital-geometry/Orbital_Geometry-v1.0.html",
+      "sha256": "894fa95af98dd0b5f346d5b410a87b73388631066ebe9b423f536d2af1dee856",
+      "controls": [
+        {
+          "key": "system",
+          "label": "System",
+          "audioEligible": false
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "ratio",
+          "label": "Ratio",
+          "audioEligible": true
+        },
+        {
+          "key": "phase",
+          "label": "Phase",
+          "audioEligible": true
+        },
+        {
+          "key": "eccentricity",
+          "label": "Eccentricity",
+          "audioEligible": true
+        },
+        {
+          "key": "arc_length",
+          "label": "Arc Length",
+          "audioEligible": true
+        },
+        {
+          "key": "drift",
+          "label": "Drift",
+          "audioEligible": true
+        },
+        {
+          "key": "intersection",
+          "label": "Intersection",
+          "audioEligible": true
+        },
+        {
+          "key": "intersection_size",
+          "label": "Intersection Size",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "intersection_color",
+          "label": "Intersection Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-017",
+      "version": "v1.0",
+      "file": "lava-lamp/Lava_Lamp-v1.0.html",
+      "sha256": "08423e3852d11a2e309306b042f47a6e304abb42af44e4e11112f1d0d9fcced6",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "audioEligible": true
+        },
+        {
+          "key": "viscosity",
+          "label": "Viscosity",
+          "audioEligible": true
+        },
+        {
+          "key": "merge",
+          "label": "Merge",
+          "audioEligible": true
+        },
+        {
+          "key": "wandering",
+          "label": "Wandering",
+          "audioEligible": true
+        },
+        {
+          "key": "turbulence",
+          "label": "Turbulence",
+          "audioEligible": true
+        },
+        {
+          "key": "color_groups",
+          "label": "Color Groups",
+          "audioEligible": false
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": false
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "color_a",
+          "label": "Color A",
+          "audioEligible": false
+        },
+        {
+          "key": "color_b",
+          "label": "Color B",
+          "audioEligible": false
+        },
+        {
+          "key": "color_c",
+          "label": "Color C",
+          "audioEligible": false
+        },
+        {
+          "key": "bg_color",
+          "label": "BG Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-018",
+      "version": "v1.0",
+      "file": "electrostatic-field/Electrostatic_Field-v1.0.html",
+      "sha256": "01aa0a0d6cb38d5c509b28ba32ce257f333f079ab72ef5750b78ffec06df12fc",
+      "controls": [
+        {
+          "key": "system_shape",
+          "label": "System Shape",
+          "audioEligible": false
+        },
+        {
+          "key": "density",
+          "label": "Density",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "pole_force",
+          "label": "Pole Force",
+          "audioEligible": true
+        },
+        {
+          "key": "pole_count",
+          "label": "Pole Count",
+          "audioEligible": true
+        },
+        {
+          "key": "path_length",
+          "label": "Path Length",
+          "audioEligible": true
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "accent",
+          "label": "Accent",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        },
+        {
+          "key": "accent_color",
+          "label": "Accent Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-019",
+      "version": "v1.0",
+      "file": "homers-hair/Homers_Hair-v1.0.html",
+      "sha256": "d0d9524178c43fab50a4d1847ac65451429fff1e94ab8e522783e4d078d39b07",
+      "controls": [
+        {
+          "key": "system",
+          "label": "Base Curve",
+          "audioEligible": false
+        },
+        {
+          "key": "repetitions",
+          "label": "Repetitions",
+          "audioEligible": true
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing",
+          "audioEligible": true
+        },
+        {
+          "key": "displacement",
+          "label": "Displacement",
+          "audioEligible": true
+        },
+        {
+          "key": "phase_offset",
+          "label": "Phase Offset",
+          "audioEligible": true
+        },
+        {
+          "key": "scale_step",
+          "label": "Scale Step",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation_step",
+          "label": "Rotation Step",
+          "audioEligible": true
+        },
+        {
+          "key": "curve_tension",
+          "label": "Curve Tension",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "propagation",
+          "label": "Propagation",
+          "audioEligible": true
+        },
+        {
+          "key": "line_width",
+          "label": "Line Width",
+          "audioEligible": true
+        },
+        {
+          "key": "motion_bpm",
+          "label": "Motion BPM",
+          "audioEligible": false
+        },
+        {
+          "key": "line_color",
+          "label": "Line Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "IDX-020",
+      "version": "v1.0",
+      "file": "sticky-plants/Sticky_Plants-v1.0.html",
+      "sha256": "34aaeb19f3e9012802e7829b925b15e3c5e04f6e817734010f63ff878bc8a91a",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "branches",
+          "label": "Branches",
+          "audioEligible": true
+        },
+        {
+          "key": "forking",
+          "label": "Forking",
+          "audioEligible": true
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing",
+          "audioEligible": true
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "audioEligible": true
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "audioEligible": true
+        },
+        {
+          "key": "wobble",
+          "label": "Wobble",
+          "audioEligible": true
+        },
+        {
+          "key": "growth",
+          "label": "Growth",
+          "audioEligible": true
+        },
+        {
+          "key": "rib_density",
+          "label": "Rib Density",
+          "audioEligible": true
+        },
+        {
+          "key": "rib_length",
+          "label": "Rib Length",
+          "audioEligible": true
+        },
+        {
+          "key": "seed",
+          "label": "Seed",
+          "audioEligible": true
+        },
+        {
+          "key": "asymmetry",
+          "label": "Asymmetry",
+          "audioEligible": true
+        },
+        {
+          "key": "branch_color",
+          "label": "Branch Color",
+          "audioEligible": false
+        },
+        {
+          "key": "rib_color",
+          "label": "Rib Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-blur",
+      "version": "v1.0",
+      "file": "openmosh-fx/Blur-v1.0.html",
+      "sha256": "22c17c5b78ac38ce34a48365ecde6e0a2866caf871ebfce8d9602970b5e3af12",
+      "controls": [
+        {
+          "key": "radius",
+          "label": "Radius",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-bulge",
+      "version": "v1.0",
+      "file": "openmosh-fx/Bulge-v1.0.html",
+      "sha256": "5b9aea56cd01161aca9f7f6be39129f55f8d205a0610a2d0dc857479ef7c5c31",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "audioEligible": true
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "audioEligible": true
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-channel-split",
+      "version": "v1.0",
+      "file": "openmosh-fx/Channel_Split-v1.0.html",
+      "sha256": "569fd8197518cfaf96d99f320e7b2fba101b359dcc84938bb89a54c70c1ab542",
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        },
+        {
+          "key": "falloff",
+          "label": "Falloff",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        },
+        {
+          "key": "saturation",
+          "label": "Hue Shift",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-circle-warp",
+      "version": "v1.0",
+      "file": "openmosh-fx/Circle_Warp-v1.0.html",
+      "sha256": "a9d2fa222a33b86bcdedf426e55293ca1a7c7cb558a6c4cc18e4c7598346a2c0",
+      "controls": [
+        {
+          "key": "radius",
+          "label": "Radius",
+          "audioEligible": true
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "audioEligible": true
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "audioEligible": true
+        },
+        {
+          "key": "feather",
+          "label": "Feather",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-data-bend",
+      "version": "v1.0",
+      "file": "openmosh-fx/Data_Bend-v1.0.html",
+      "sha256": "588e7fe8e1cb1039e25b20d1aaa2bbaa5dc07da16d5cd6b637fae5f4071f836e",
+      "controls": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "audioEligible": true
+        },
+        {
+          "key": "corruption",
+          "label": "Corruption",
+          "audioEligible": true
+        },
+        {
+          "key": "channelShift",
+          "label": "Channel Shift",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-duotone",
+      "version": "v1.0",
+      "file": "openmosh-fx/Duotone-v1.0.html",
+      "sha256": "39027444a69ed090a589cb085b47aec43dbf359cb96cf83e1b658a960768ecaf",
+      "controls": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "audioEligible": true
+        },
+        {
+          "key": "shadowColor",
+          "label": "Shadow",
+          "audioEligible": false
+        },
+        {
+          "key": "highlightColor",
+          "label": "Highlight",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-feedback",
+      "version": "v1.0",
+      "file": "openmosh-fx/Feedback-v1.0.html",
+      "sha256": "7deb6387f8b6ebb6fbe32d1b655b90b36aca4b7de3746134661ed151f925f90a",
+      "controls": [
+        {
+          "key": "decay",
+          "label": "Decay",
+          "audioEligible": true
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "audioEligible": true
+        },
+        {
+          "key": "rotate",
+          "label": "Rotate",
+          "audioEligible": true
+        },
+        {
+          "key": "warp",
+          "label": "Warp",
+          "audioEligible": true
+        },
+        {
+          "key": "hue",
+          "label": "Hue Shift",
+          "audioEligible": true
+        },
+        {
+          "key": "blend",
+          "label": "Blend",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-fiber-displace",
+      "version": "v1.0",
+      "file": "openmosh-fx/Fiber_Displace-v1.0.html",
+      "sha256": "fc131dcb3e4d626194e17e9c3dca0c727058c25682acfb0dff275e47e426baa7",
+      "controls": [
+        {
+          "key": "strength",
+          "label": "Pull",
+          "audioEligible": true
+        },
+        {
+          "key": "density",
+          "label": "Fiber Density",
+          "audioEligible": true
+        },
+        {
+          "key": "comb",
+          "label": "Comb",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        },
+        {
+          "key": "chrome",
+          "label": "Sheen",
+          "audioEligible": true
+        },
+        {
+          "key": "smoothness",
+          "label": "Silk",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-flow-contours",
+      "version": "v1.0",
+      "file": "openmosh-fx/Flow_Contours-v1.0.html",
+      "sha256": "e2d03604299e2f7e979f678d7f87777392cb75209dcc13a1605e8e137af0494b",
+      "controls": [
+        {
+          "key": "bands",
+          "label": "Bands",
+          "audioEligible": true
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "audioEligible": true
+        },
+        {
+          "key": "cycle",
+          "label": "Hue Cycle",
+          "audioEligible": true
+        },
+        {
+          "key": "sheen",
+          "label": "Sheen",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-soft-glitch",
+      "version": "v1.0",
+      "file": "openmosh-fx/Glitch-v1.0.html",
+      "sha256": "20a026ac071b7b6ad6e4490744d25c54c759eb86b267b142c90004600f28d44e",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-grain",
+      "version": "v1.0",
+      "file": "openmosh-fx/Grain-v1.0.html",
+      "sha256": "b742bd53ba725072f554f40837fabd53432d1d1e787afedfcdc8cec9be79f556",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "rgb",
+          "label": "RGB",
+          "audioEligible": false
+        },
+        {
+          "key": "blendMode",
+          "label": "Blend Mode",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-jitter",
+      "version": "v1.0",
+      "file": "openmosh-fx/Jitter-v1.0.html",
+      "sha256": "4e6c25b9e1ef8163b4053729ea968d0d348c2148bf96f7378cf87dee5394feab",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-kaleido",
+      "version": "v1.0",
+      "file": "openmosh-fx/Kaleido-v1.0.html",
+      "sha256": "ad024b59c6a6e53bcdfd6170b6dc8423a40e95588ad76d61ef9472e6bc924c99",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "sides",
+          "label": "Sides",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-liquid-light",
+      "version": "v1.0",
+      "file": "openmosh-fx/Liquid_Light-v1.0.html",
+      "sha256": "e79df136d2bfa2940cd89f193954e75b7bf922417d0ba3a88ba687b912b58d76",
+      "controls": [
+        {
+          "key": "scale",
+          "label": "Cell Size",
+          "audioEligible": true
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "audioEligible": true
+        },
+        {
+          "key": "refraction",
+          "label": "Refraction",
+          "audioEligible": true
+        },
+        {
+          "key": "dispersion",
+          "label": "Dispersion",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-melt",
+      "version": "v1.0",
+      "file": "openmosh-fx/Melt-v1.0.html",
+      "sha256": "0e9facad7ae52cf6f0a8aedd8dd7ab15b4b60ec3d767b1ffe81c09ce73c7ff87",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-mirror",
+      "version": "v1.0",
+      "file": "openmosh-fx/Mirror-v1.0.html",
+      "sha256": "9a9b81f53cdc3bdf9f598f2e09ecd5386b2a91fafa72ae851bcd55bc444391de",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "side",
+          "label": "Side",
+          "audioEligible": true
+        },
+        {
+          "key": "position",
+          "label": "Position",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-optical-flow",
+      "version": "v1.0",
+      "file": "openmosh-fx/Optical_Flow-v1.0.html",
+      "sha256": "190c292ee69a9367562220fcdc75ce6ed99fa379254dd875fd3200bb1e50650b",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-pixel-shifter",
+      "version": "v1.0",
+      "file": "openmosh-fx/Pixel_Shifter-v1.0.html",
+      "sha256": "5967cbad057313fd428359f819bbec8b339e1407d3663f04e77dc75d1035385d",
+      "controls": [
+        {
+          "key": "hFrequency",
+          "label": "H Frequency",
+          "audioEligible": true
+        },
+        {
+          "key": "hPhase",
+          "label": "H Phase",
+          "audioEligible": true
+        },
+        {
+          "key": "hRandom",
+          "label": "H Random",
+          "audioEligible": true
+        },
+        {
+          "key": "vFrequency",
+          "label": "V Frequency",
+          "audioEligible": true
+        },
+        {
+          "key": "vPhase",
+          "label": "V Phase",
+          "audioEligible": true
+        },
+        {
+          "key": "vRandom",
+          "label": "V Random",
+          "audioEligible": true
+        },
+        {
+          "key": "sinusoidal",
+          "label": "Sinusoidal",
+          "audioEligible": false
+        },
+        {
+          "key": "mirror",
+          "label": "Mirror",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-pixel-sort",
+      "version": "v1.0",
+      "file": "openmosh-fx/Pixel_Sort-v1.0.html",
+      "sha256": "fa98b6d1d132155ac7503d4b4262815a150ef975dee37a6064a31905d38675b4",
+      "controls": [
+        {
+          "key": "threshold",
+          "label": "Threshold",
+          "audioEligible": true
+        },
+        {
+          "key": "ceiling",
+          "label": "Ceiling",
+          "audioEligible": true
+        },
+        {
+          "key": "range",
+          "label": "Range",
+          "audioEligible": true
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "audioEligible": false
+        },
+        {
+          "key": "reverse",
+          "label": "Reverse",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-rgb-burst",
+      "version": "v1.0",
+      "file": "openmosh-fx/RGB_Burst-v1.0.html",
+      "sha256": "c640ac662a04e43cde3c65270c1ee3fcb5bdda9cda47162e885eb339be38f1a4",
+      "controls": [
+        {
+          "key": "amplitude",
+          "label": "Amplitude",
+          "audioEligible": true
+        },
+        {
+          "key": "decay",
+          "label": "Decay",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-rgb-strobe",
+      "version": "v1.0",
+      "file": "openmosh-fx/RGB_Strobe-v1.0.html",
+      "sha256": "0bfc1bd2093874b5ee60cb1302f8bfbf66a01f26fb3fcbdfeaaf4ab1bfaa9615",
+      "controls": [
+        {
+          "key": "speed",
+          "label": "Rate",
+          "audioEligible": true
+        },
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "audioEligible": true
+        },
+        {
+          "key": "duty",
+          "label": "Duty",
+          "audioEligible": true
+        },
+        {
+          "key": "red",
+          "label": "Red",
+          "audioEligible": false
+        },
+        {
+          "key": "green",
+          "label": "Green",
+          "audioEligible": false
+        },
+        {
+          "key": "blue",
+          "label": "Blue",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-radial-blur",
+      "version": "v1.0",
+      "file": "openmosh-fx/Radial_Blur-v1.0.html",
+      "sha256": "18415741d8b01576ba7f3ae722164d7acdb866b21bf807182c6f85e10c2ce16c",
+      "controls": [
+        {
+          "key": "strength",
+          "label": "Strength",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-relief",
+      "version": "v1.0",
+      "file": "openmosh-fx/Relief-v1.0.html",
+      "sha256": "fd11add0bc7348373655eeb2f030a9d2577c06d9d5529d149e8657b63b6e9ecd",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Depth",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-resize-glitch",
+      "version": "v1.0",
+      "file": "openmosh-fx/Resize_Glitch-v1.0.html",
+      "sha256": "f043b75974e769289c45bc61e06da094913ba24a30ebb6d5c674fc753b498cd2",
+      "controls": [
+        {
+          "key": "chance",
+          "label": "Chance",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Rate",
+          "audioEligible": true
+        },
+        {
+          "key": "levelX",
+          "label": "Level X",
+          "audioEligible": true
+        },
+        {
+          "key": "levelY",
+          "label": "Level Y",
+          "audioEligible": true
+        },
+        {
+          "key": "randomWidth",
+          "label": "Random Width",
+          "audioEligible": false
+        },
+        {
+          "key": "randomHeight",
+          "label": "Random Height",
+          "audioEligible": false
+        },
+        {
+          "key": "randomCenter",
+          "label": "Random Center",
+          "audioEligible": false
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "audioEligible": true
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-ring-warp",
+      "version": "v1.0",
+      "file": "openmosh-fx/Ring_Warp-v1.0.html",
+      "sha256": "a0d15475e00921d905a4605b5beee7a00788597d52352a1c9fdb3aaa1236e0d7",
+      "controls": [
+        {
+          "key": "rings",
+          "label": "Rings",
+          "audioEligible": true
+        },
+        {
+          "key": "offset",
+          "label": "Phase",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "audioEligible": false
+        },
+        {
+          "key": "xSmear",
+          "label": "X Smear",
+          "audioEligible": true
+        },
+        {
+          "key": "ySmear",
+          "label": "Y Smear",
+          "audioEligible": true
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "audioEligible": true
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-ripple",
+      "version": "v1.0",
+      "file": "openmosh-fx/Ripple-v1.0.html",
+      "sha256": "a12fd0bb4afd64ab24f48aa7a3d83e1f6b2fe7b25475ece0aef2c8a847a9364e",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-scanlines",
+      "version": "v1.0",
+      "file": "openmosh-fx/Scanlines-v1.0.html",
+      "sha256": "b2f7570a7c63c873d33a21c2ea54ecb52ec798348775ca74ca9537752745b73f",
+      "controls": [
+        {
+          "key": "count",
+          "label": "Count",
+          "audioEligible": true
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-screen-jump",
+      "version": "v1.0",
+      "file": "openmosh-fx/Screen_Jump-v1.0.html",
+      "sha256": "46104c3e6b2f5f182b267edc29e4aebdda94b8c53fcba0b2581e77800bb81366",
+      "controls": [
+        {
+          "key": "direction",
+          "label": "Direction",
+          "audioEligible": false
+        },
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-shockwave",
+      "version": "v1.0",
+      "file": "openmosh-fx/Shockwave-v1.0.html",
+      "sha256": "84218d56b61842cd777ec825b6682a97f0525e5eee3b0d257edd25a2d9d1bbb2",
+      "controls": [
+        {
+          "key": "speed",
+          "label": "Rate",
+          "audioEligible": true
+        },
+        {
+          "key": "magnitude",
+          "label": "Magnitude",
+          "audioEligible": true
+        },
+        {
+          "key": "distortion",
+          "label": "Distortion",
+          "audioEligible": true
+        },
+        {
+          "key": "centerX",
+          "label": "Center X",
+          "audioEligible": true
+        },
+        {
+          "key": "centerY",
+          "label": "Center Y",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-slices",
+      "version": "v1.0",
+      "file": "openmosh-fx/Slices-v1.0.html",
+      "sha256": "f1566470ae5520d76697609c80f9d53a573a475e949ff1657b375f2563849c06",
+      "controls": [
+        {
+          "key": "count",
+          "label": "Count",
+          "audioEligible": true
+        },
+        {
+          "key": "offset",
+          "label": "Offset",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-smear",
+      "version": "v1.0",
+      "file": "openmosh-fx/Smear-v1.0.html",
+      "sha256": "b6cd4245f7a2ab4aeeb949147b61ad6300f46799737d263cbba5121976480cd8",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        },
+        {
+          "key": "trail",
+          "label": "Trail",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-stylize-glitch",
+      "version": "v1.0",
+      "file": "openmosh-fx/Stylize_Glitch-v1.0.html",
+      "sha256": "dc2a62544da6613d7166928d5593b45857555d5c84a23d079a54e2f8be33900b",
+      "controls": [
+        {
+          "key": "level",
+          "label": "Glitch Size",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Glitch Rate",
+          "audioEligible": true
+        },
+        {
+          "key": "count",
+          "label": "Count",
+          "audioEligible": true
+        },
+        {
+          "key": "mode",
+          "label": "Style",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-swirl",
+      "version": "v1.0",
+      "file": "openmosh-fx/Swirl-v1.0.html",
+      "sha256": "5ec0133442543ff9f4c7a80fa6a8a911219ed0acf8dc1e022363c901a09d9492",
+      "controls": [
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-thermal",
+      "version": "v1.0",
+      "file": "openmosh-fx/Thermal-v1.0.html",
+      "sha256": "bc77a2c1cf7e31f5ce2ace740a9ec19a01673fca34319dcbd710464a4c1252a9",
+      "controls": [
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "audioEligible": true
+        },
+        {
+          "key": "palette",
+          "label": "Palette",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-tile",
+      "version": "v1.0",
+      "file": "openmosh-fx/Tile-v1.0.html",
+      "sha256": "e8751ed8fe0c836e6da0ec79a3a29d6102976187d8a18cf8de3d846332b43148",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "audioEligible": true
+        },
+        {
+          "key": "offset",
+          "label": "Offset",
+          "audioEligible": true
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-tunnel",
+      "version": "v1.0",
+      "file": "openmosh-fx/Tunnel-v1.0.html",
+      "sha256": "c03223ee4d07f97e06e45ff6b608fe78059c52557df7efed39511d1b715bfc22",
+      "controls": [
+        {
+          "key": "zoom",
+          "label": "Zoom",
+          "audioEligible": true
+        },
+        {
+          "key": "spin",
+          "label": "Spin",
+          "audioEligible": true
+        },
+        {
+          "key": "decay",
+          "label": "Decay",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-vhs",
+      "version": "v1.0",
+      "file": "openmosh-fx/VHS-v1.0.html",
+      "sha256": "1e903c714013d7a19ce44f9b8f9355471ca8f007aa3c7b7e5cd79700b225a83b",
+      "controls": [
+        {
+          "key": "static",
+          "label": "Static",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        },
+        {
+          "key": "tracking",
+          "label": "Tracking",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-wobble",
+      "version": "v1.0",
+      "file": "openmosh-fx/Wobble-v1.0.html",
+      "sha256": "7db3aacd81022eac5a5f2b1631fe909ff59818088fbcc604ec02b04edf72d218",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "audioEligible": true
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "audioEligible": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>INDEX operational editorial smoke</title><pre id="results" data-result="PENDING">Running</pre><iframe title="Operational page" width="1024" height="800"></iframe><script>
+(async()=>{
+ const out=document.querySelector('#results'),frame=document.querySelector('iframe'),log=[];
+ const ck=(ok,msg)=>{if(!ok)throw Error(msg);};
+ const wait=async(test)=>{const end=Date.now()+9000;while(Date.now()<end){if(test())return;await new Promise(r=>setTimeout(r,60));}throw Error('Timed out: '+frame.src);};
+ const d=()=>frame.contentDocument,w=()=>frame.contentWindow;
+ const read=p=>fetch('../'+p).then(r=>r.json());
+ const [g,f,receipt]=await Promise.all([read('labs/editorial-review/tools.candidate.json'),read('labs/editorial-review/fx.candidate.json'),read('labs/editorial-review/source-receipt.json')]);
+ const all=[...g.tools,...f.tools];
+ const tool=id=>all.find(t=>t.toolId===id);
+ function noteRows(t){return t.parameters.filter(p=>[p.behaviour,p.explanation,p.mapping].some(v=>typeof v==='string'&&v.trim()));}
+ function verify(t){
+   const doc=d(),notes=noteRows(t),meta=receipt.tools.find(m=>m.id===t.toolId);
+   ck(doc.documentElement.dataset.editorialStatus==='approved',t.toolId+' status');
+   ck(doc.querySelector('#editorial-notice').hidden,t.toolId+' unexpected fallback notice');
+   ck(doc.querySelector('#tool-name').textContent===t.name,t.toolId+' name');
+   ck(doc.querySelector('#short-copy').textContent===t.copy.short,t.toolId+' short');
+   ck(doc.querySelector('#description').textContent===t.copy.about,t.toolId+' about');
+   ck(doc.querySelector('#implementation').textContent===(t.copy.implementation??''),t.toolId+' implementation');
+   ck(doc.querySelector('#implementation').hidden===!t.copy.implementation,t.toolId+' implementation visibility');
+   ck(doc.querySelector('meta[name="description"]').content===t.copy.short,t.toolId+' metadata');
+   const rows=[...doc.querySelectorAll('#parameters .parameter-item')];ck(rows.length===notes.length,t.toolId+' editorial rows');
+   ck(doc.querySelector('#parameters').closest('.content-card').hidden===!notes.length,t.toolId+' empty section');
+   rows.forEach((row,i)=>{const p=notes[i];ck(row.querySelector('.parameter-name').textContent===p.label,t.toolId+' label');ck(row.querySelector('.parameter-copy').children.length>0,t.toolId+' empty row');ck((row.querySelector('.modulation-copy')?.textContent??null)===(p.mapping??null),t.toolId+' mapping');});
+   ck(doc.querySelectorAll('#controls .control-row').length===meta.params.length,t.toolId+' actual numeric/discrete controls');
+   ck(doc.querySelectorAll('#colors .color-row').length===meta.colors.length,t.toolId+' actual color controls');
+   ck(doc.querySelector('#download-link').getAttribute('href')===t.file,t.toolId+' original download');
+   log.push('PASS '+t.toolId+' approved editorial / original controls / metadata / download');
+ }
+ try{
+   frame.src='../index.html';
+   await wait(()=>d()?.querySelectorAll('#tools .tool-card').length===58);
+   ck(d().documentElement.dataset.editorialStatus==='approved','home overlay status');
+   const cards=[...d().querySelectorAll('#tools .tool-card')];
+   for(const t of all){const c=cards.find(a=>new URL(a.href).searchParams.get('tool')===t.slug);ck(c&&c.querySelector('.tool-card-copy p').textContent===t.copy.short,t.toolId+' home card');}
+   ck(cards.filter(a=>a.dataset.toolType==='generator').length===20&&cards.filter(a=>a.dataset.toolType==='effect').length===38,'home identities');
+   log.push('PASS 58 homepage cards show approved short copy and original links');
+   for(const id of ['IDX-001','openmosh-duotone','openmosh-slices','openmosh-rgb-strobe']){
+     const t=tool(id),meta=receipt.tools.find(m=>m.id===id);
+     frame.src='../tool.html?tool='+encodeURIComponent(t.slug);
+     await wait(()=>d()?.querySelector('#description')?.textContent===t.copy.about&&d().querySelectorAll('#controls .control-row').length===meta.params.length&&d().querySelectorAll('#colors .color-row').length===meta.colors.length);
+     verify(t);
+   }
+   const cat=d().querySelector('#tool-category');cat.value='generator';cat.dispatchEvent(new (w().Event)('change',{bubbles:true}));
+   const first=g.tools[0],fm=receipt.tools.find(m=>m.id===first.toolId);
+   await wait(()=>d()?.querySelector('#description')?.textContent===first.copy.about&&d().querySelectorAll('#controls .control-row').length===fm.params.length&&d().querySelectorAll('#colors .color-row').length===fm.colors.length);verify(first);
+   log.push('PASS category switch uses correct approved text without affecting tool controls');
+   const original=await w().IndexCatalogues.load();
+   const fallback=await w().IndexEditorial.load(original.tools,async()=>({ok:false,status:404}));
+   ck(fallback.status==='fallback'&&fallback.view(original.tools[0])===original.tools[0]&&d().documentElement.dataset.editorialStatus==='fallback'&&!d().querySelector('#editorial-notice').hidden,'visible fallback diagnostic');
+   log.push('PASS missing overlay diagnostic and original catalogue fallback');
+   out.textContent=log.join('\n');out.dataset.result='PASS';
+ }catch(e){out.textContent=log.join('\n')+'\nFAIL '+String(e.stack||e);out.dataset.result='FAIL';}
+})().catch(e=>{const out=document.querySelector('#results');out.textContent=String(e.stack||e);out.dataset.result='FAIL';});
+</script>

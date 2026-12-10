@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="../../" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="index-html-build" content="0.23.0" />
+  <title>INDEX HTML - Tool</title>
+  <meta name="description" content="Explore standalone visual generators and creative coding tools from INDEX HTML." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="INDEX HTML" />
+  <meta property="og:url" content="https://beerbelgio.github.io/index-html/tool.html" />
+  <meta property="og:title" content="INDEX HTML - Tool" />
+  <meta property="og:description" content="Explore standalone visual generators and creative coding tools from INDEX HTML." />
+  <meta property="og:image" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-favicon-og.jpg" />
+  <meta property="og:image:secure_url" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-favicon-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="INDEX HTML favicon — creative code for visual systems" />
+  
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="INDEX HTML - Tool" />
+  <meta name="twitter:description" content="Explore standalone visual generators and creative coding tools from INDEX HTML." />
+  <meta name="twitter:image" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-favicon-og.jpg" />
+  <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/tool-page.css?v=0220-fx-int03" />
+  <link rel="stylesheet" href="assets/css/tool-performance.css?v=benchmark04" />
+<link rel="stylesheet" href="labs/benchmark/site-nav.css">
+  <style>/* Review only: no empty editorial rows; actual live controls are untouched. */
+    #parameters .parameter-item:has(> .parameter-copy:empty){display:none;}
+  </style>
+</head>
+<body>
+  <aside id="editorial-review-banner" style="position:sticky;top:0;z-index:10000;background:#272727;color:#fff;padding:12px 20px;font:14px/1.5 system-ui">EDITORIAL CANDIDATE · OWNER WORKBOOK 10 DEC · 58 tools · Modulation tips are creative suggestions for capable hosts, not a Bridge compatibility declaration.</aside>
+  <div id="standard-page">
+    <header class="site-header">
+      <a class="index-html-brand" href="./" aria-label="INDEX HTML home">
+        <img class="index-html-wordmark" src="assets/branding/wordmark.svg?v=0182" alt="INDEX HTML" /><img class="index-html-favicon" src="assets/branding/favicon.svg" alt="" aria-hidden="true" />
+        <span class="index-html-claim">CREATIVE CODE FOR VISUAL SYSTEMS</span>
+      </a>
+
+      <div class="tool-switcher" id="tool-switcher">
+        <a class="tool-playground-link" href="playground.html">PLAYGROUND</a>
+        <a class="tool-playground-link" href="labs/benchmark/">BENCHMARK</a>
+        <span class="tool-switcher-label">CHANGE TOOL</span>
+        <span class="tool-category-shell" data-label="GENERATORS"><select id="tool-category" aria-label="Tool category"><option value="generator">GENERATORS</option><option value="effect">FX</option></select></span>
+        <button id="tool-picker-button" class="tool-picker-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tool-picker-menu">
+          <span id="tool-picker-current">Loading…</span>
+          <span class="tool-picker-chevron" aria-hidden="true"></span>
+        </button>
+        <div id="tool-picker-menu" class="tool-picker-menu" role="menu" hidden></div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="tool-name">
+        <div class="hero-main-row">
+          <div class="tool-title-line">
+            <h1 id="tool-name">Loading tool…</h1>
+            <span id="tool-version" class="tool-version"></span>
+          </div>
+
+          <div class="hero-side">
+            <div class="meta-row" id="meta-row"></div>
+            <div class="hero-actions">
+              <a id="standalone-link" class="button button-secondary" href="#" target="_blank" rel="noopener">
+                <span>OPEN CURRENT SETUP</span><span class="arrow-icon" aria-hidden="true"></span>
+              </a>
+              <a id="download-link" class="button button-primary" href="#" download>DOWNLOAD HTML</a>
+            </div>
+            <a class="collection-download-link" href="about.html#download-all">NEED THE WHOLE COLLECTION? <span>DOWNLOAD ALL</span><span class="arrow-icon" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <p id="short-copy" class="short-copy"></p>
+      </section>
+
+      <section class="workbench" aria-label="Live tool preview and controls">
+        <div class="preview-panel">
+          <div class="panel-head"><span>LIVE PREVIEW</span><button id="fx-preview-reset-history" type="button" class="text-button" hidden>RESET HISTORY</button></div>
+          <div class="preview-stage" id="preview-stage">
+            <iframe id="tool-frame" title="Visual tool live preview"></iframe>
+            <canvas id="fx-preview-canvas" aria-label="FX live preview on INDEX favicon" hidden></canvas>
+          </div>
+          <div class="colors-dock">
+            <div class="panel-head colors-head"><span>COLORS</span></div>
+            <div id="colors" class="colors-body" aria-live="polite">
+              <p class="muted">Waiting for tool manifest…</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="controls-panel">
+          <div class="panel-head controls-head">
+            <span>CONTROLS</span>
+            <button id="reset-button" class="text-button reset-button" type="button" disabled><span>RESET</span><span class="reset-icon" aria-hidden="true"></span></button>
+          </div>
+          <div id="controls" class="controls-body" aria-live="polite">
+            <p class="muted">Waiting for tool manifest…</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-stack">
+        <article class="content-card">
+          <p class="section-kicker">ABOUT</p>
+          <div class="about-copy">
+            <p id="description" class="section-lead"></p>
+            <p id="implementation" class="implementation-copy"></p>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <p class="section-kicker">PARAMETERS</p>
+          <div id="parameters" class="parameters-list"></div>
+        </article>
+
+        <article class="content-card" id="tool-performance" aria-label="Performance" hidden></article>
+
+        <article class="content-card">
+          <p class="section-kicker">LINEAGE</p>
+          <div id="lineage"></div>
+        </article>
+
+        <article class="content-card">
+          <p class="section-kicker">DEVELOPMENT</p>
+          <div id="development"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-signature">
+      <span class="footer-signature-left">© 2026 BeerBelgio</span>
+      <span class="footer-signature-dot" aria-hidden="true">•</span>
+      <span class="footer-signature-right">FUN IS A SERIOUS THING</span>
+    </div>
+      <nav class="footer-links" aria-label="INDEX HTML links">
+        <a class="privacy-link" href="about.html#privacy">PRIVACY</a>
+        <a href="https://github.com/BeerBelgio/index-html" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository">
+          <img class="github-icon" src="assets/icon-github.svg" alt="" aria-hidden="true" />
+        </a>
+        <a class="hub-link" href="https://beerbelgio.github.io/" target="_blank" rel="noopener">
+          <span>BEERBELGIO</span><img src="assets/BeerBelgio-button.svg" alt="" aria-hidden="true" />
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <main id="standalone-page" class="standalone-page" hidden>
+    <div class="standalone-stage" id="standalone-stage"></div>
+  </main>
+
+  <div class="email-fallback" id="email-fallback" hidden>
+    <div class="email-fallback-card" role="dialog" aria-modal="true" aria-labelledby="email-fallback-title">
+      <button class="email-fallback-close" id="email-fallback-close" type="button" aria-label="Close email details">×</button>
+      <h2 id="email-fallback-title">NO MAIL APP?</h2>
+      <p>Use these three fields in your webmail.</p>
+      <div class="email-field"><span>TO</span><code id="email-fallback-to">matteo.sonodgtl@gmail.com</code><button type="button" data-copy-target="email-fallback-to">COPY</button></div>
+      <div class="email-field"><span>SUBJECT</span><code id="email-fallback-subject"></code><button type="button" data-copy-target="email-fallback-subject">COPY</button></div>
+      <div class="email-field email-field-body"><span>MESSAGE</span><code id="email-fallback-body"></code><button type="button" data-copy-target="email-fallback-body">COPY</button></div>
+    </div>
+  </div>
+
+  <div id="fatal-error" class="fatal-error" hidden></div>
+  <script src="labs/editorial-review/preview-catalogues.js"></script>
+  <script src="assets/js/index-numeric-controls.js?v=fx-int01"></script>
+  <script src="assets/js/playground-import-preflight.js?v=fx-int01"></script>
+  <script src="assets/js/playground-webgl2-lab.js?v=fx-webgl2-bitmapflip-01"></script>
+  <script src="assets/js/index-fx-preview.js?v=fx-int02"></script>
+  <script src="assets/js/tool-performance.js?v=benchmark04-m5"></script>
+  <script src="assets/js/tool-page.js?v=fx-int03-benchmark04"></script>
+</body>
+</html>
