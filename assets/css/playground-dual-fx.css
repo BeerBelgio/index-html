@@ -1,6 +1,13 @@
-/* Two serial WebGL2 instances within one existing layer card. */
-.pg-dual-fx{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;min-width:0}
-.pg-dual-fx button{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font:inherit;font-size:10px;padding:4px 6px}
-.pg-dual-fx button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-2px}
-.pg-dual-fx label{display:flex;align-items:center;gap:4px;width:calc(100% - 30px);font-size:10px}
-.pg-dual-fx input{flex:1;min-width:0}
+/* Full-width, independently labelled FX controls inside the existing card. */
+.pg-dual-fx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;min-width:0;box-sizing:border-box;margin:4px 0 8px;padding:7px;border:1px solid var(--line);border-radius:8px}
+.pg-fx-section{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.pg-fx-section+.pg-fx-section{border-top:1px solid var(--line);padding-top:8px}
+.pg-fx-heading{display:flex;align-items:stretch;gap:4px;min-width:0}
+.pg-dual-fx button{display:block;width:100%;min-width:0;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:12px;font-weight:700;line-height:1.3;text-align:left;overflow-wrap:anywhere;white-space:normal;cursor:pointer;padding:7px}
+.pg-dual-fx button[aria-pressed="true"]{border-color:var(--orange-deep);color:var(--orange-deep);box-shadow:inset 0 0 0 1px var(--orange-deep)}
+.pg-fx-heading>button:first-child{flex:1}
+.pg-dual-fx .pg-fx-remove{flex:0 0 25px;width:25px;padding:3px;text-align:center;font-size:17px}
+.pg-fx-wet-label{font-size:10px;font-weight:800;letter-spacing:.03em}
+.pg-dual-fx .pg-opacity-row{margin:0;gap:4px}
+.pg-dual-fx .pg-opacity-slider{flex:1 1 0;max-width:none;min-width:18px}
+.pg-dual-fx .pg-opacity-number{width:39px;flex:0 0 39px}

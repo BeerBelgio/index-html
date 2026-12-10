@@ -353,23 +353,32 @@ function renderLayerRack(){const focus=document.activeElement,id=focus?.dataset?
  slider.addEventListener('input',()=>updateOpacity(slider.value));numeric.addEventListener('change',()=>updateOpacity(numeric.value));
  const perc=document.createElement('span');perc.textContent='%';row.append(slider,numeric,perc);
  const blend=document.createElement('select');blend.className='pg-blend-select';blend.dataset.focusKey='blend-'+layer.id;blend.setAttribute('aria-label','L'+layer.id+' blend mode');for(const [v,n] of [['normal','NORMAL'],['add','ADD'],['multiply','MULTIPLY'],['screen','SCREEN']]){const o=document.createElement('option');o.value=v;o.textContent=n;blend.append(o);}blend.value=layer.blend;blend.addEventListener('change',()=>{layer.blend=blend.value;dirty=true;if(!running)paint();});
- card.append(top,row,blend);
+ card.append(top);
  if(layer.role==='effect-webgl2'){
-  row.title='FX A Dry/Wet';
+  row.title='FX A Dry/Wet';slider.setAttribute('aria-label','L'+layer.id+' FX A Dry/Wet percentage');numeric.setAttribute('aria-label','L'+layer.id+' FX A Dry/Wet numeric percentage');
   const dual=document.createElement('div');dual.className='pg-dual-fx';
-  const a=document.createElement('button');a.type='button';a.textContent='FX A';a.dataset.focusKey='fx-a-'+layer.id;a.setAttribute('aria-pressed',String(selected===layer.id-1&&editorSlot==='A'));a.addEventListener('click',()=>choose(layer.id-1,'A'));
+  const a=document.createElement('button');a.type='button';a.textContent='FX A / '+layer.name;a.title=a.textContent;a.dataset.focusKey='fx-a-'+layer.id;a.setAttribute('aria-pressed',String(selected===layer.id-1&&editorSlot==='A'));a.addEventListener('click',()=>choose(layer.id-1,'A'));
   const b=document.createElement('button');b.type='button';b.textContent=layer.fxB?'FX B / '+layer.fxB.name:'+ FX B';b.dataset.focusKey='fx-b-'+layer.id;b.title=b.textContent;b.setAttribute('aria-pressed',String(selected===layer.id-1&&editorSlot==='B'));b.addEventListener('click',()=>choose(layer.id-1,'B'));
-  dual.append(a,b);
+  const aSection=document.createElement('div');aSection.className='pg-fx-section';
+  const aLabel=document.createElement('span');aLabel.className='pg-fx-wet-label';aLabel.textContent='DRY/WET A';
+  aSection.append(a,aLabel,row);dual.append(aSection);
+  const bSection=document.createElement('div');bSection.className='pg-fx-section';
+  const bHeader=document.createElement('div');bHeader.className='pg-fx-heading';bHeader.append(b);bSection.append(bHeader);
   if(layer.fxB){
-   const wet=document.createElement('input');wet.type='range';wet.min='0';wet.max='100';wet.step='1';wet.value=String(Math.round(layer.fxB.opacity*100));wet.dataset.focusKey='wet-b-'+layer.id;wet.setAttribute('aria-label','L'+layer.id+' FX B Dry/Wet percentage');
-   const label=document.createElement('label');label.textContent='B WET ';const value=document.createElement('output');value.textContent=wet.value+'%';label.append(wet,value);
-   wet.addEventListener('input',()=>{layer.fxB.opacity=Number(wet.value)/100;value.textContent=wet.value+'%';dirty=true;if(!running)paint();});
-   const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove L'+layer.id+' FX B');remove.addEventListener('click',()=>removeB(layer));
-   dual.append(label,remove);
+   const instance=layer.fxB;
+   const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.className='pg-fx-remove';remove.setAttribute('aria-label','Remove L'+layer.id+' FX B');remove.addEventListener('click',()=>removeB(layer));bHeader.append(remove);
+   const label=document.createElement('span');label.className='pg-fx-wet-label';label.textContent='DRY/WET B';
+   const wetRow=document.createElement('div');wetRow.className='pg-opacity-row pg-fx-b-wet';
+   const wet=document.createElement('input');wet.type='range';wet.min='0';wet.max='100';wet.step='1';wet.value=String(Math.round(instance.opacity*100));wet.className='pg-opacity-slider';wet.dataset.focusKey='wet-b-'+layer.id;wet.setAttribute('aria-label','L'+layer.id+' FX B Dry/Wet percentage');
+   const value=document.createElement('input');value.type='number';value.min='0';value.max='100';value.step='1';value.value=wet.value;value.className='pg-opacity-number';value.dataset.focusKey='num-b-'+layer.id;value.setAttribute('aria-label','L'+layer.id+' FX B Dry/Wet numeric percentage');
+   const pctMark=document.createElement('span');pctMark.textContent='%';
+   const updateB=raw=>{if(layer.fxB!==instance)return;const n=Number(raw);const pct=raw===''||!Number.isFinite(n)?Math.round(instance.opacity*100):Math.round(clamp(n,0,100));instance.opacity=pct/100;wet.value=value.value=String(pct);dirty=true;if(!running)paint();};
+   wet.addEventListener('input',()=>updateB(wet.value));value.addEventListener('change',()=>updateB(value.value));
+   wetRow.append(wet,value,pctMark);bSection.append(label,wetRow);
   }
-  card.append(dual);
- }
- ui.layers.append(card);}
+  dual.append(bSection);card.append(dual);
+ }else card.append(row);
+ card.append(blend);ui.layers.append(card);}
  if(id){const item=ui.layers.querySelector(`[data-focus-key="${id}"]`);item?.focus({preventScroll:true});}
  updateLoadTarget();
 }

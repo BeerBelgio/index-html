@@ -8,3 +8,6 @@ Hosted product browser tests and existing BG/import/renderer regression; trusted
 
 ## Study
 38 FX manifests, 673/703 distinct unordered pairs fit a hypothetical 12 numeric slots; 708/741 including duplicate pairs. Duotone uses one numeric and two colors. Bridge dynamic bank and second Wet require separate host-specific verification. Historical serial 11 ordered chains functionally PASS on Intel and M5, not a blanket performance guarantee.
+
+## LIVE review / FIX01 — 2026-12-10
+Owner reports all other functions working; Dry/Wet independence and compact rack presentation require correction. Explicit full-width A/B sections, independent sliders and numeric fields, selection persistence and separate pixel assertions at intermediate Wet values. Serial downstream image changes are expected; the other Wet value must remain unchanged. No shader, history, layer budget or blend change. Pending hosted qualification and targeted LIVE recheck.
