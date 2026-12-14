@@ -5,7 +5,8 @@ Changes to the INDEX HTML site, Playground, public contract and tool collection.
 ## [0.26.0] — Candidate (Generator Optimization)
 - Integrates eleven owner-accepted optimized generator revisions (ten WebGL1 and one Canvas2D), preserving controls and the generator contract. No experimental alternatives, FX or compositor changes.
 - Benchmark 0.4.1: Current Revision Only. Excludes 220 superseded observations, retains 2,088 unchanged observations across 47 measured tools; eleven new revisions are not yet measured by the reference protocol. A/B evidence is separate. Historical releases remain available in Git.
-- Native qualification: Intel campaign and M5 50/50 blocks, plus Sticky Plants 8/8 confirmation rounds. Original intermittent cadence anomaly retained; cause unresolved. Legacy / NO_CREDIT, no MC02 enrollment. Post-deploy reference measurements pending.
+- Native qualification: Intel campaign and M5 50/50 blocks, plus Sticky Plants 8/8 confirmation rounds. Original intermittent cadence anomaly retained; cause unresolved. Legacy / NO_CREDIT, no MC02 enrollment.
+- Benchmark 0.4.2: opt-in terminal Global/Standard partial import, original provenance and explicit exclusion of failed jobs and dependent FX. LIVE 8 s Global Intel 978/980 and M5 980/980; 4,046 accepted candidate records, 58 classified revisions, previous 2,088 observations unchanged. Cadence investigation separate; no scheduler change.
 
 ## [0.25.0] — 2026-12-10 (Editorial Completion, Background Base & Dual FX)
 

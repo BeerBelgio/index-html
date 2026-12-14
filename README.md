@@ -6,7 +6,7 @@ An independently developed, source-available visual tool ecosystem by BeerBelgio
 - **Website:** https://beerbelgio.github.io/index-html/
 - **Playground:** https://beerbelgio.github.io/index-html/playground.html
 - **Repository:** https://github.com/BeerBelgio/index-html
-- **Current platform build:** `0.26.0` (Generator Optimization; INDEX Benchmark 0.4.1 / Current Revision Only). The generator contract v1.0 remains unchanged.
+- **Current platform build:** `0.26.0` (Generator Optimization; INDEX Benchmark 0.4.2 / Current Revision Only & Partial Import). The generator contract v1.0 remains unchanged.
 - **Benchmark:** https://beerbelgio.github.io/index-html/labs/benchmark/
 
 ## What INDEX is
@@ -39,13 +39,13 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 
 38 standalone effects adapted and exported by [zivavu](https://github.com/zivavu) from [OpenMosh](https://github.com/zivavu/OpenMosh), preserved under MIT with upstream notices. They have their own catalogue and can be previewed, downloaded individually and loaded into the Playground. Download All remains a generator-only bundle.
 
-## INDEX Benchmark — 0.4.1 / Current Revision Only
+## INDEX Benchmark — 0.4.2 / Current Revision Only & Partial Import
 
 <img src="labs/benchmark/wordmark.svg" alt="INDEX Benchmark" width="640">
 
 The [benchmark](labs/benchmark/) consolidates the earlier local Global and Serial FX laboratories into a static browser-local interface. Single, Paired FX, Standard, Global and Serial FX modes require no account or result submission service. Experimental A/B requires a separate trusted local installation. The public website has no automatic contribution or dataset write path.
 
-[Performance evidence and maintainer workflow](performance/README.md): 2,088 retained compact records from Intel and Apple M5, 47 measured current tool revisions and 11 awaiting new reference measurements, versioned derived summaries and explicit owner-only offline import. Both native matrices are accepted. Maintainer visual review on Intel and the 92-check integration gate passed, including a software-rendered Chromium smoke, persistent journal and isolated A/B initialization. The benchmark version is independent from the platform build. Reference evidence is unchanged.
+[Performance evidence and maintainer workflow](performance/README.md): 4,046 compact reference observations across seven reviewed runs from Intel and Apple M5, covering all 58 current tool revisions. The 2,088 retained records are unchanged; the new live Global 8 s matrices contribute 978 Intel PASS observations (two failed generator loads excluded through explicit partial admission) and 980 M5 PASS observations. The default import remains strict. Original full diagnostics stay private; no automatic contribution or dataset write path. Cadence anomalies remain under investigation. Benchmark versioning is independent of the platform build.
 
 ## Project structure
 
