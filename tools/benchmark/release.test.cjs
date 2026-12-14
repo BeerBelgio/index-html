@@ -1,7 +1,7 @@
 /* Verify release metadata and generator-only ZIP entries without a browser or GPU. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
-const version='0.26.0',bench='0.4.1',hash=b=>createHash('sha256').update(b).digest('hex');
+const version='0.26.0',bench='0.4.2',hash=b=>createHash('sha256').update(b).digest('hex');
 let n=0;const ck=(ok,name)=>{assert(ok,name);console.log('PASS '+name);n++;};
 (async()=>{
  for(const page of ['index.html','about.html','tool.html','playground.html'])assert.equal((read(page).toString().match(/name="index-html-build" content="0\.26\.0"/g)||[]).length,1,page);
