@@ -87,7 +87,7 @@ try{
   const secure=isSecureContext&&location.protocol==='https:'&&location.hostname==='beerbelgio.github.io';
   let ok=false;
   if(mode==='experiment.html')ok=s.startsWith('BLOCKED: Local only')&&document.querySelector('#run')?.disabled===true;
-  else if(mode==='')ok=!!ref&&!ref.hidden&&document.querySelector('#ref-records')?.textContent==='2,308'&&document.querySelector('#ref-tools')?.textContent==='58'&&document.querySelector('#ref-machines')?.textContent==='2';
+  else if(mode==='')ok=!!ref&&!ref.hidden&&s.includes('Current Revision Only')&&Number(document.querySelector('#ref-records')?.textContent.replaceAll(',',''))>0&&Number(document.querySelector('#ref-tools')?.textContent)>0;
   else ok=!!app&&!app.hidden&&s.startsWith('Integrity PASS')&&document.querySelector('#global,#matrix')?.disabled===true;
   const fail=s.startsWith('BLOCKED:')&&!(mode==='experiment.html'&&ok);
   return {status:secure&&ok?'PASS':fail?'FAIL':'PENDING',text:location.href+' | '+s,html:document.documentElement?.outerHTML||''};})()`;

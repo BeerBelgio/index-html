@@ -71,9 +71,9 @@
     },
     {
       "toolId": "IDX-002",
-      "version": "v1.7",
-      "file": "cassini-flow/Cassini_Flow-v1.7.html",
-      "sha256": "4f598439b97db800672d6d172552f62f0beb070354c717f17c7381200dd6baa2",
+      "version": "v1.8",
+      "file": "cassini-flow/Cassini_Flow-v1.8.html",
+      "sha256": "fad6078866418996ebeb1ddd1896c63d42e088b61fb523c1646ad35e684dc2c1",
       "controls": [
         {
           "key": "mode",
@@ -454,9 +454,9 @@
     },
     {
       "toolId": "IDX-008",
-      "version": "v1.7",
-      "file": "scatter-front/Scatter_Front-v1.7.html",
-      "sha256": "293b47f87d9cfca6071eb7dc0f3e4eea7f93db8fbab161b34638107ca3ce8fe4",
+      "version": "v1.8",
+      "file": "scatter-front/Scatter_Front-v1.8.html",
+      "sha256": "d52e25b5fe3fa8d5b9a8da76bb1a7266016df1d526a224f1e3e3b89a8f365db1",
       "controls": [
         {
           "key": "progress",
@@ -522,9 +522,9 @@
     },
     {
       "toolId": "IDX-009",
-      "version": "v1.4",
-      "file": "topographic/Topographic-v1.4.html",
-      "sha256": "9ca8c84d55bb9fe824c96501df0c7812d51e492fa4f7e757963cd4e30bb23d32",
+      "version": "v1.5",
+      "file": "topographic/Topographic-v1.5.html",
+      "sha256": "42e20768fe0d64c38b9431024635f14988f4c93a740cebb3f60ab85d093686e8",
       "controls": [
         {
           "key": "mode",
@@ -590,9 +590,9 @@
     },
     {
       "toolId": "IDX-010",
-      "version": "v1.11",
-      "file": "topographic-mask/Topographic_Mask-v1.11.html",
-      "sha256": "3e1180aba7cb7c3dbe81b11d7de9aa513f6a99a2f290bb92e5cf4278715a96b7",
+      "version": "v1.12",
+      "file": "topographic-mask/Topographic_Mask-v1.12.html",
+      "sha256": "c29bf7321efea4375ce578aa7a0319a81968e218be69476ce81e29b7c398cbf4",
       "controls": [
         {
           "key": "mode",
@@ -721,9 +721,9 @@
     },
     {
       "toolId": "IDX-012",
-      "version": "v1.0",
-      "file": "kinda-flower/Kinda_Flower-v1.0.html",
-      "sha256": "1bf1796ab829b404f7f71bfac646cce3010902f6f428c0fd5024b78d44ac6ee1",
+      "version": "v1.1",
+      "file": "kinda-flower/Kinda_Flower-v1.1.html",
+      "sha256": "976eba85967e16f83cdc4fb5499ec027e3d3db36319832be8f0c8d3112bb2977",
       "controls": [
         {
           "key": "rays",
@@ -799,9 +799,9 @@
     },
     {
       "toolId": "IDX-013",
-      "version": "v1.0",
-      "file": "syn-division/Syn_Division-v1.0.html",
-      "sha256": "0f922ae0e30b415fc1b99a0f559ee72c2a1684631a4eb70a7650576f35a2f869",
+      "version": "v1.1",
+      "file": "syn-division/Syn_Division-v1.1.html",
+      "sha256": "cadbc3cee8a27a6406a2ebd2efb3e8478f9f69ac577234927c865a22a8e987e6",
       "controls": [
         {
           "key": "stripes",
@@ -877,9 +877,9 @@
     },
     {
       "toolId": "IDX-014",
-      "version": "v1.0",
-      "file": "dna-filament/DNA_Filament-v1.0.html",
-      "sha256": "6e2e1e017075bdb0062837b41a8c4d8dad17594918a3ed7278dfa55cc887f592",
+      "version": "v1.1",
+      "file": "dna-filament/DNA_Filament-v1.1.html",
+      "sha256": "697dbe4664a5a266cc8351b1e0c91b951c06eaaf05db6e7802ae17c3bcee1535",
       "controls": [
         {
           "key": "mode",
@@ -1111,9 +1111,9 @@
     },
     {
       "toolId": "IDX-017",
-      "version": "v1.0",
-      "file": "lava-lamp/Lava_Lamp-v1.0.html",
-      "sha256": "08423e3852d11a2e309306b042f47a6e304abb42af44e4e11112f1d0d9fcced6",
+      "version": "v1.1",
+      "file": "lava-lamp/Lava_Lamp-v1.1.html",
+      "sha256": "8dbf573b638261cb2091e0175779a544062fa7880e67f09bc15e272adfee3e9f",
       "controls": [
         {
           "key": "amount",
@@ -1184,9 +1184,9 @@
     },
     {
       "toolId": "IDX-018",
-      "version": "v1.0",
-      "file": "electrostatic-field/Electrostatic_Field-v1.0.html",
-      "sha256": "01aa0a0d6cb38d5c509b28ba32ce257f333f079ab72ef5750b78ffec06df12fc",
+      "version": "v1.1",
+      "file": "electrostatic-field/Electrostatic_Field-v1.1.html",
+      "sha256": "f5b3ac34c55788a85ca4bd43c00d0db3aef9c5b275e299e4ece531002fa4afb4",
       "controls": [
         {
           "key": "system_shape",
@@ -1262,9 +1262,9 @@
     },
     {
       "toolId": "IDX-019",
-      "version": "v1.0",
-      "file": "homers-hair/Homers_Hair-v1.0.html",
-      "sha256": "d0d9524178c43fab50a4d1847ac65451429fff1e94ab8e522783e4d078d39b07",
+      "version": "v1.1",
+      "file": "homers-hair/Homers_Hair-v1.1.html",
+      "sha256": "f70d661c615ae492cc69449821d3ec2d0c5c140f2b110805dc414de2a3133516",
       "controls": [
         {
           "key": "system",
@@ -1335,9 +1335,9 @@
     },
     {
       "toolId": "IDX-020",
-      "version": "v1.0",
-      "file": "sticky-plants/Sticky_Plants-v1.0.html",
-      "sha256": "34aaeb19f3e9012802e7829b925b15e3c5e04f6e817734010f63ff878bc8a91a",
+      "version": "v1.1",
+      "file": "sticky-plants/Sticky_Plants-v1.1.html",
+      "sha256": "6741000487876c1bab371eaa6b8253d63590e05a912dd3971fd9fa6dd9425937",
       "controls": [
         {
           "key": "mode",

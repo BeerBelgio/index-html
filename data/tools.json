@@ -8,7 +8,7 @@
     "technicalSourceOfTruth": "Each tool's window.INDEX_TOOL manifest (SKETCH_TOOL is a generated host adapter)",
     "editorialSourceOfTruth": "index-html_content-inventory_v10.xlsx",
     "notes": "INDEX_TOOL carries canonical controls, defaults, colors, role and capability declarations. SKETCH_TOOL is the compatible host mirror; each tool stays one standalone HTML file. Stable tool identity/type, public editorial copy and preview behaviour are maintained in the catalog and content inventory.",
-    "releaseBuild": "0.22.1"
+    "releaseBuild": "0.26.0"
   },
   "tools": [
     {
@@ -133,9 +133,9 @@
       "slug": "cassini-flow",
       "toolId": "IDX-002",
       "toolType": "generator",
-      "version": "v1.7",
-      "file": "cassini-flow/Cassini_Flow-v1.7.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.8",
+      "file": "cassini-flow/Cassini_Flow-v1.8.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "field",
         "stripes"
@@ -779,9 +779,9 @@
       "slug": "scatter-front",
       "toolId": "IDX-008",
       "toolType": "generator",
-      "version": "v1.7",
-      "file": "scatter-front/Scatter_Front-v1.7.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.8",
+      "file": "scatter-front/Scatter_Front-v1.8.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "particles",
         "transition"
@@ -895,9 +895,9 @@
       "slug": "topographic",
       "toolId": "IDX-009",
       "toolType": "generator",
-      "version": "v1.4",
-      "file": "topographic/Topographic-v1.4.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.5",
+      "file": "topographic/Topographic-v1.5.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "field",
         "lines"
@@ -1009,9 +1009,9 @@
       "slug": "topographic-mask",
       "toolId": "IDX-010",
       "toolType": "generator",
-      "version": "v1.11",
-      "file": "topographic-mask/Topographic_Mask-v1.11.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.12",
+      "file": "topographic-mask/Topographic_Mask-v1.12.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "field",
         "shapes"
@@ -1241,9 +1241,9 @@
       "slug": "kinda-flower",
       "toolId": "IDX-012",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "kinda-flower/Kinda_Flower-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "kinda-flower/Kinda_Flower-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "lines",
         "flow"
@@ -1369,9 +1369,9 @@
       "slug": "syn-division",
       "toolId": "IDX-013",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "syn-division/Syn_Division-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "syn-division/Syn_Division-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "lines",
         "field"
@@ -1492,9 +1492,9 @@
       "slug": "dna-filament",
       "toolId": "IDX-014",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "dna-filament/DNA_Filament-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "dna-filament/DNA_Filament-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "lines",
         "field"
@@ -1878,9 +1878,9 @@
       "slug": "lava-lamp",
       "toolId": "IDX-017",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "lava-lamp/Lava_Lamp-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "lava-lamp/Lava_Lamp-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "field",
         "shapes"
@@ -1985,9 +1985,9 @@
       "slug": "electrostatic-field",
       "toolId": "IDX-018",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "electrostatic-field/Electrostatic_Field-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "electrostatic-field/Electrostatic_Field-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "flow",
         "lines"
@@ -2113,9 +2113,9 @@
       "slug": "homers-hair",
       "toolId": "IDX-019",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "homers-hair/Homers_Hair-v1.0.html",
-      "renderer": "Canvas 2D",
+      "version": "v1.1",
+      "file": "homers-hair/Homers_Hair-v1.1.html",
+      "renderer": "WebGL 1",
       "conceptTags": [
         "lines",
         "flow"
@@ -2241,8 +2241,8 @@
       "slug": "sticky-plants",
       "toolId": "IDX-020",
       "toolType": "generator",
-      "version": "v1.0",
-      "file": "sticky-plants/Sticky_Plants-v1.0.html",
+      "version": "v1.1",
+      "file": "sticky-plants/Sticky_Plants-v1.1.html",
       "renderer": "Canvas 2D",
       "conceptTags": [
         "lines",

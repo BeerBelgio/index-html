@@ -1,0 +1,271 @@
+<!--
+INDEX HTML — IDX-013
+Syn Division v1.1
+
+A [syn] approach to Joy Division
+
+Creative code for visual systems.
+Created by BeerBelgio
+https://beerbelgio.github.io/
+
+License: PolyForm Noncommercial 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://beerbelgio.github.io/
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Syn Division v1.1</title>
+  <style>
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#111; }
+    body { display:flex; align-items:center; justify-content:center; }
+    canvas { display:block; background:transparent; }
+  </style>
+</head>
+<body>
+<canvas id="sketch-canvas"></canvas>
+<script>
+/*
+  Syn Division v1.1
+  Original INDEX HTML implementation.
+  Creative reference: PLAYGRND / Zig — interlocking zigzags and staircase structures.
+  No third-party implementation code is incorporated here.
+*/
+// INDEX native contract v1.0 RC — canonical manifest; Sketch mirror generated from this source.
+window.INDEX_TOOL = {
+  role: "generator",
+  toolId: "IDX-013",
+  capabilities: {
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
+    supports: { colorOpacity: true }
+  },
+  schemaVersion: 1,
+  name: "Syn Division v1.1",
+  params: [
+    { key: "stripes", label: "Stripes", min: 3, max: 80, step: 1, default: 18 },
+    { key: "spacing", label: "Spacing", min: 0, max: 200, step: 1, default: 70 },
+    { key: "weight", label: "Weight", min: 5, max: 100, step: 1, default: 58 },
+    { key: "tooth_depth", label: "Tooth Depth", min: 0, max: 200, step: 1, default: 86 },
+    { key: "tooth_length", label: "Tooth Length", min: 10, max: 240, step: 1, default: 92 },
+    { key: "stagger", label: "Stagger", min: 0, max: 200, step: 1, default: 72 },
+    { key: "warp", label: "Warp", min: -200, max: 200, step: 1, default: 26 },
+    { key: "ripple", label: "Ripple", min: -200, max: 200, step: 1, default: 42 },
+    { key: "vector_mode", label: "Vector Mode", min: 0, max: 2, step: 1, default: 0 },
+    { key: "phase", label: "Phase", min: 0, max: 360, step: 1, default: 0 },
+    { key: "motion_bpm", label: "Motion BPM", min: 0, max: 260, step: 1, default: 72 }
+  ],
+  colors: [
+    { key: "primary_color", label: "Primary Color", default: "#E8DDC8" },
+    { key: "secondary_color", label: "Secondary Color", default: "#EC6B2D" },
+    { key: "accent_color", label: "Third Color", default: "#6A9E5D" }
+  ],
+  audio: [
+    "stripes", "spacing", "weight", "tooth_depth",
+    "tooth_length", "stagger", "warp", "ripple",
+    "phase"
+  ]
+};
+
+// Sketch-compatible literal manifest — generated mirror; do not edit independently.
+window.SKETCH_TOOL = {
+  schemaVersion: 1,
+  name: "Syn Division v1.1",
+  params: [
+    { key: "stripes", label: "Stripes", min: 3, max: 80, step: 1, default: 18 },
+    { key: "spacing", label: "Spacing", min: 0, max: 200, step: 1, default: 70 },
+    { key: "weight", label: "Weight", min: 5, max: 100, step: 1, default: 58 },
+    { key: "tooth_depth", label: "Tooth Depth", min: 0, max: 200, step: 1, default: 86 },
+    { key: "tooth_length", label: "Tooth Length", min: 10, max: 240, step: 1, default: 92 },
+    { key: "stagger", label: "Stagger", min: 0, max: 200, step: 1, default: 72 },
+    { key: "warp", label: "Warp", min: -200, max: 200, step: 1, default: 26 },
+    { key: "ripple", label: "Ripple", min: -200, max: 200, step: 1, default: 42 },
+    { key: "vector_mode", label: "Vector Mode", min: 0, max: 2, step: 1, default: 0 },
+    { key: "phase", label: "Phase", min: 0, max: 360, step: 1, default: 0 },
+    { key: "motion_bpm", label: "Motion BPM", min: 0, max: 260, step: 1, default: 72 }
+  ],
+  colors: [
+    { key: "primary_color", label: "Primary Color", default: "#E8DDC8" },
+    { key: "secondary_color", label: "Secondary Color", default: "#EC6B2D" },
+    { key: "accent_color", label: "Third Color", default: "#6A9E5D" }
+  ],
+  audio: [
+    "stripes", "spacing", "weight", "tooth_depth",
+    "tooth_length", "stagger", "warp", "ripple",
+    "phase"
+  ]
+};
+
+const canvas=document.getElementById("sketch-canvas");
+
+
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function fract(v){ return v-Math.floor(v); }
+function hash01(n){ return fract(Math.sin(n*127.1+311.7)*43758.5453123); }
+function readVal(obj,key,fallback){
+  return (obj && Object.prototype.hasOwnProperty.call(obj,key) && obj[key]!==undefined && obj[key]!==null)
+    ? obj[key] : fallback;
+}
+function triangle(t){ const f=fract(t); return 1-4*Math.abs(f-0.5); }
+function steppedTriangle(t){ return Math.round(triangle(t)*3)/3; }
+function smoothWave(t){ return -Math.cos(fract(t)*Math.PI*2); }
+
+
+function indexColorOpacity(hostContext, key){
+  if (!hostContext || !hostContext.colorOpacity) return 1;
+  const value = Number(hostContext.colorOpacity[key]);
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 1;
+}
+
+window.indexResize=function(width,height){
+  width=Math.max(1,Math.floor(width));
+  height=Math.max(1,Math.floor(height));
+  if(canvas.width!==width || canvas.height!==height){ canvas.width=width; canvas.height=height; }
+};
+
+const API="webgl";
+const GEOMETRY="precision highp float;\nattribute vec3 a_segment;\nuniform vec4 u_geom; // w h span samples\nuniform vec4 u_row; // baseY period phaseCycles amp\nuniform vec4 u_ripple; // frequency phaseY phaseX amplitude\nuniform vec4 u_warp; // freqA phaseA phaseB phaseC\nuniform vec4 u_shift; // warpX phases, signed warp, absolute warp\nuniform vec4 u_misc; // flip hook offset mode absRipple\nuniform float u_first,u_radius;\nvarying vec2 v_local;\nvarying float v_length;\nfloat tri(float x){return 1.0-4.0*abs(fract(x)-0.5);}\nvec2 pointAt(float i){\n float w=u_geom.x,g=u_geom.y/20.0;\n float x=-3.0*w+i/u_geom.w*u_geom.z, xn=x/w;\n float u=x/u_row.y+u_row.z;\n float hard=clamp(tri(u)*0.72+tri(u+u_misc.y)*0.52,-1.0,1.0);\n float y=u_row.x+mix(hard,-cos(fract(u+0.12)*6.28318530718),0.58)*u_row.w;\n float ry=sin(xn*u_ripple.x+u_ripple.y)*u_ripple.w;\n float rx=cos(xn*u_ripple.x*0.92+u_ripple.z)*g*0.84*u_misc.w;\n float wy=(sin(xn*u_warp.x+u_warp.y)*0.56+sin(xn*20.7345115137+u_warp.z)*0.26+sin(xn*42.0973415581+u_warp.w)*0.18)*g*1.50*u_shift.z;\n float wx=sin(xn*4.71238898038+u_shift.x)*g*0.56*u_shift.z+cos(xn*13.1946891451+u_shift.y)*g*0.36*u_shift.w;\n if(u_misc.z<0.5){y+=ry+wy;x+=rx*0.20+wx*0.25;}\n else if(u_misc.z<1.5){y+=wy+ry*0.38;x+=wx*0.18+rx*1.32;}\n else{y+=(wy*1.22-ry*1.08)*u_misc.x+wx*0.58-rx*0.34;x+=(rx*1.38-wx*1.14)*u_misc.x+ry*0.48-wy*0.36;}\n return vec2(x,y);\n}\nvoid main(){\n float i=u_first+a_segment.x;\n vec2 a=pointAt(i),b=pointAt(i+1.0),d=b-a;\n float len=length(d),pad=u_radius+1.0;\n vec2 dir=len>0.00001?d/len:vec2(1.0,0.0),normal=vec2(-dir.y,dir.x);\n v_local=vec2(mix(-pad,len+pad,a_segment.y),a_segment.z*pad);v_length=len;\n vec2 p=a+dir*v_local.x+normal*v_local.y;\n gl_Position=vec4(p.x/u_geom.x*2.0-1.0,1.0-p.y/u_geom.y*2.0,0.0,1.0);\n}\n";
+const MASK="precision highp float;\nvarying vec2 v_local;\nvarying float v_length;\nuniform float u_radius;\nvoid main(){\n float d=length(vec2(v_local.x-clamp(v_local.x,0.0,v_length),v_local.y));\n float a=clamp(u_radius+0.5-d,0.0,1.0)-clamp(0.5-u_radius-d,0.0,1.0);\n gl_FragColor=vec4(a);\n}\n";
+const COVER_VERTEX="precision highp float;\nattribute vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n";
+const COVER_FRAGMENT="precision highp float;\nuniform sampler2D u_mask;\nuniform vec2 u_size;\nuniform vec4 u_color;\nvoid main(){float a=texture2D(u_mask,gl_FragCoord.xy/u_size).a*u_color.a;gl_FragColor=vec4(u_color.rgb*a,a);}\n";
+// OPT016 experimental: exact sample lattice, GPU capsule union per row.
+let gl=null,maskProgram=null,coverProgram=null,maskBuffer=null,coverBuffer=null,tex=null,fb=null,texW=0,texH=0,capacity=0,maskLoc=null,coverLoc=null,maxEquation=0,lost=false,lastError=0,stats={};
+function compile(type,src){const s=gl.createShader(type);if(!s)throw Error('Shader allocation');gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(e)}return s}
+function link(v,f){const vs=compile(gl.VERTEX_SHADER,v),fs=compile(gl.FRAGMENT_SHADER,f),p=gl.createProgram();if(!p)throw Error('Program allocation');gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+function locations(p,keys,a){let l={a:gl.getAttribLocation(p,a)};if(l.a<0)throw Error('Missing attribute '+a);for(const k of keys){l[k]=gl.getUniformLocation(p,'u_'+k);if(l[k]===null)throw Error('Missing uniform '+k)}return l}
+function initialize(){
+ gl=canvas.getContext(API,{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)throw Error(API+' unavailable');
+ const ext=API==='webgl'?gl.getExtension('EXT_blend_minmax'):null;if(API==='webgl'&&!ext)throw Error('EXT_blend_minmax required');maxEquation=API==='webgl'?ext.MAX_EXT:gl.MAX;
+ if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('Fragment highp required');
+ maskProgram=link(GEOMETRY,MASK);coverProgram=link(COVER_VERTEX,COVER_FRAGMENT);
+ maskLoc=locations(maskProgram,['geom','row','ripple','warp','shift','misc','first','radius'],'a_segment');coverLoc=locations(coverProgram,['mask','size','color'],'a_pos');
+ maskBuffer=gl.createBuffer();coverBuffer=gl.createBuffer();tex=gl.createTexture();fb=gl.createFramebuffer();if(!maskBuffer||!coverBuffer||!tex||!fb)throw Error('Resource allocation');
+ gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ texW=texH=capacity=0;gl.disable(gl.DITHER);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);lastError=gl.getError();if(lastError)throw Error('GL init '+lastError);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{lost=false;try{initialize()}catch(e){lost=true;console.error(e)}});
+function allocate(w,h,n){
+ let upload=0;if(w!==texW||h!==texH){if(w>gl.getParameter(gl.MAX_TEXTURE_SIZE)||h>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('Mask exceeds max texture size');gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Mask framebuffer incomplete');gl.bindFramebuffer(gl.FRAMEBUFFER,null);texW=w;texH=h}
+ if(n>capacity){let a=new Float32Array(n*18),corners=[0,-1,1,-1,0,1,0,1,1,-1,1,1];for(let i=0;i<n;i++)for(let j=0;j<6;j++){let k=i*18+j*3;a[k]=i;a[k+1]=corners[j*2];a[k+2]=corners[j*2+1]}gl.bindBuffer(gl.ARRAY_BUFFER,maskBuffer);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);capacity=n;upload=a.byteLength}return upload;
+}
+function color(s,a){let h=String(s).replace(/^#/,'');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Expected hex RGB');let v=parseInt(h,16);return [(v>>16)/255,((v>>8)&255)/255,(v&255)/255,a]}
+const TAU=Math.PI*2,angle=x=>x%TAU;
+function gpuRows(rowCount,w,h,opts){
+ if(lost||!gl||gl.isContextLost())return;const g=h/20,radius=Math.max(.75,g*(.08+.92*opts.weight))*.5,span=7*w,samples=Math.max(420,Math.ceil(span/4));
+ const wa=Math.abs(opts.warpN),ra=Math.abs(opts.rippleN),mode=opts.vectorMode|0,ry=g*(.30+2.20*ra)*(.42+.58*ra),rx=g*.84*ra,wy=g*1.50*wa,wx=g*.92*wa,pad=radius+3;
+ const bx=mode===0?rx*.20+wx*.25:mode===1?wx*.18+rx*1.32:rx*1.38+wx*1.14+ry*.48+wy*.36;
+ const first=Math.max(0,Math.floor((-bx-pad+3*w)/span*samples)-1),last=Math.min(samples,Math.ceil((w+bx+pad+3*w)/span*samples)+1),count=last-first;
+ const upload=allocate(w,h,count),period=Math.max(8,opts.toothLengthPx),colors=[color(opts.primary,opts.primaryOpacity),color(opts.secondary,opts.secondaryOpacity),color(opts.accent,opts.accentOpacity)];let rows=0,segments=0;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(let row=0;row<rowCount;row++){
+  const col=colors[row%3];if(col[3]===0)continue;const seed=row*19.37+137,baseY=h*.5+(row-(rowCount-1)*.5)*opts.spacingPx,amp=g*(.08+1.15*opts.depth)*(.88+.24*hash01(seed*2.9));
+  const by=amp+(mode===0?ry+wy:mode===1?wy+ry*.38:wy*1.22+ry*1.08+wx*.58+rx*.34),top=Math.max(0,Math.floor(baseY-by-pad)),bottom=Math.min(h,Math.ceil(baseY+by+pad));if(bottom<=top||count<=0)continue;
+  const flip=row%2===0?1:-1,dir=mode===2?-flip:1,phase=opts.phaseCycles+row*opts.staggerCycles+(hash01(seed*1.7)-.5)*.18*wa;
+  const freq=TAU*(.80+ra*2.6)*(opts.rippleN<0?-1:1),travel=-.5*freq+row*.41+opts.motionPhase*.19*(mode===2?flip:1)+opts.phaseCycles*TAU;
+  gl.scissor(0,h-bottom,w,bottom-top);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.clear(gl.COLOR_BUFFER_BIT);gl.blendEquation(maxEquation);gl.blendFunc(gl.ONE,gl.ONE);
+  gl.useProgram(maskProgram);gl.bindBuffer(gl.ARRAY_BUFFER,maskBuffer);gl.enableVertexAttribArray(maskLoc.a);gl.vertexAttribPointer(maskLoc.a,3,gl.FLOAT,false,0,0);
+  gl.uniform4f(maskLoc.geom,w,h,span,samples);gl.uniform4f(maskLoc.row,baseY,period,fract(phase),amp);gl.uniform4f(maskLoc.ripple,freq,angle(travel),angle(travel*.92+row*.23),ry);
+  gl.uniform4f(maskLoc.warp,TAU*(1.15+hash01(seed*3.8)*1.35),angle(row*.31+opts.motionPhase*.15*dir),angle(-row*.17-opts.motionPhase*.08*dir),angle(row*.11+opts.motionPhase*.03*dir));
+  gl.uniform4f(maskLoc.shift,angle(row*.23+opts.motionPhase*.04*dir),angle(-row*.19-opts.motionPhase*.06*dir),opts.warpN,wa);gl.uniform4f(maskLoc.misc,flip,.23+(row%2)*.12,mode,ra);gl.uniform1f(maskLoc.first,first);gl.uniform1f(maskLoc.radius,radius);
+  gl.drawArrays(gl.TRIANGLES,0,count*6);gl.disableVertexAttribArray(maskLoc.a);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(coverProgram);gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.enableVertexAttribArray(coverLoc.a);gl.vertexAttribPointer(coverLoc.a,2,gl.FLOAT,false,0,0);gl.uniform1i(coverLoc.mask,0);gl.uniform2f(coverLoc.size,w,h);gl.uniform4fv(coverLoc.color,col);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(coverLoc.a);rows++;segments+=count;
+ }
+ gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);lastError=gl.getError();stats={drawCalls:rows*2,rows,segments,meshUploadBytes:upload,maskBytes:w*h*4,geometry:'GPU endpoints / MAX coverage / row source-over'};if(lastError)throw Error('OPT016 GL draw '+lastError);
+}
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:lost||gl.isContextLost(),error:lastError,stats});
+initialize();
+
+window.indexDraw = function(state, hostContext){
+  const w=canvas.width,h=canvas.height;
+  if(w<2||h<2) return;
+
+  const stripes=Math.round(clamp(readVal(state,"stripes",18),3,80));
+  const spacing=clamp(readVal(state,"spacing",70),0,200)/200;
+  const weight=clamp(readVal(state,"weight",58),5,100)/100;
+  const depth=clamp(readVal(state,"tooth_depth",86),0,200)/200;
+  const toothLength=clamp(readVal(state,"tooth_length",92),10,240);
+  const stagger=clamp(readVal(state,"stagger",72),0,200)/200;
+  const warp=clamp(readVal(state,"warp",26),-200,200)/200;
+  const ripple=clamp(readVal(state,"ripple",42),-200,200)/200;
+  const vectorMode=Math.round(clamp(readVal(state,"vector_mode",0),0,2));
+  const phase=clamp(readVal(state,"phase",0),0,360)/360;
+  const bpm=clamp(readVal(state,"motion_bpm",72),0,260);
+  const t=Number(readVal(state,"time",0))||0;
+
+  const primary=readVal(state,"primary_color","#E8DDC8");
+  const secondary=readVal(state,"secondary_color","#EC6B2D");
+  const accent=readVal(state,"accent_color","#6A9E5D");
+  const primaryOpacity=indexColorOpacity(hostContext,"primary_color");
+  const secondaryOpacity=indexColorOpacity(hostContext,"secondary_color");
+  const accentOpacity=indexColorOpacity(hostContext,"accent_color");
+
+
+  const rowCount=stripes;
+  const minSide=Math.min(w,h);
+  const referenceGap=h/20;
+  const spacingPx=referenceGap*lerp(0.22,3.40,spacing);
+  const toothLengthPx=minSide*(0.035+0.34*(toothLength/240));
+  const phaseCycles=phase+(bpm<=0?0:t*(bpm/60)*0.14);
+  const opts={
+    spacingPx,
+    weight,
+    depth,
+    toothLengthPx,
+    staggerCycles:stagger*0.72,
+    warpN:warp,
+    rippleN:ripple,
+    vectorMode,
+    phaseCycles,
+    motionPhase:(bpm<=0?0:t*(bpm/60)*Math.PI*2),
+    primary,
+    secondary,
+    accent,
+    primaryOpacity,
+    secondaryOpacity,
+    accentOpacity
+  };
+
+  gpuRows(rowCount,w,h,opts);
+};
+
+// Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.
+window.sketchResize = function(width, height) { return window.indexResize(width, height); };
+window.sketchDraw = function(state, hostContext) { return window.indexDraw(state, hostContext); };
+
+</script>
+<script>
+(function localPreview(){
+  if(window.parent!==window) return;
+  const manifest=window.INDEX_TOOL,state={time:0};
+  for(const p of manifest.params) state[p.key]=p.default;
+  for(const c of manifest.colors) state[c.key]=c.default;
+  function fit(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const side=Math.max(96,Math.min(window.innerWidth,window.innerHeight)-40);
+    canvas.style.width=side+"px"; canvas.style.height=side+"px";
+    window.indexResize(Math.max(1,Math.floor(side*dpr)),Math.max(1,Math.floor(side*dpr)));
+  }
+  fit(); window.addEventListener("resize",fit);
+  let last=performance.now();
+  function tick(now){
+    state.time+=Math.min(0.05,(now-last)/1000); last=now;
+    try{ window.indexDraw(state); } catch(err){ console.error("[sketch] draw threw:",err); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
+
+<!--
+INDEX HTML
+Creative code for visual systems.
+
+BeerBelgio
+https://beerbelgio.github.io/
+
+Fun is a serious thing.
+-->

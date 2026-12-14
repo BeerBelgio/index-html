@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-012
-Kinda Flower v1.0
+Kinda Flower v1.1
 
 "Flowers are blooming everywhere"
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kinda Flower v1.0</title>
+  <title>Kinda Flower v1.1</title>
   <style>
     html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#111; }
     body { display:flex; align-items:center; justify-content:center; }
@@ -28,7 +28,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <canvas id="sketch-canvas"></canvas>
 <script>
 /*
-  Kinda Flower v1.0
+  Kinda Flower v1.1
   Original INDEX HTML implementation.
   Creative reference: PLAYGRND / Dahlia — radial segmented rays, curvature and bead accents.
   No third-party implementation code is incorporated here.
@@ -38,11 +38,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-012",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "Kinda Flower v1.0",
+  name: "Kinda Flower v1.1",
   params: [
     { key: "rays", label: "Rays", min: 6, max: 180, step: 1, default: 48 },
     { key: "size", label: "Size", min: 20, max: 180, step: 1, default: 100 },
@@ -71,7 +71,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "Kinda Flower v1.0",
+  name: "Kinda Flower v1.1",
   params: [
     { key: "rays", label: "Rays", min: 6, max: 180, step: 1, default: 48 },
     { key: "size", label: "Size", min: 20, max: 180, step: 1, default: 100 },
@@ -98,7 +98,7 @@ window.SKETCH_TOOL = {
 };
 
 const canvas = document.getElementById("sketch-canvas");
-const ctx = canvas.getContext("2d", { alpha:true });
+
 
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function clamp01(v){ return clamp(v,0,1); }
@@ -126,6 +126,7 @@ window.indexResize=function(width,height){
   }
 };
 
+const kfProfileSamples=Array.from({length:111},(_,i)=>Math.sin(Math.PI*(i/110)));
 function buildRayPath(cx,cy,angle,startR,endR,bendArc,raggedN,seed,phase){
   const pts=[];
   const samples=110;
@@ -139,7 +140,7 @@ function buildRayPath(cx,cy,angle,startR,endR,bendArc,raggedN,seed,phase){
 
   for(let s=0;s<=samples;s++){
     const u=s/samples;
-    const p=Math.sin(Math.PI*u);
+    const p=kfProfileSamples[s];
     const profile=Math.pow(Math.max(0,p),profilePow);
     const rr=lerp(innerR,endR,profile);
 
@@ -168,10 +169,7 @@ function drawDashedPolyline(points,dashPx,gapPx,offsetPx,lineWidth,alpha){
   let drawing=cursor<dash;
   let remain=drawing ? dash-cursor : cycle-cursor;
 
-  ctx.globalAlpha=alpha;
-  ctx.lineWidth=lineWidth;
-  ctx.lineCap="round";
-  ctx.lineJoin="round";
+
 
   let a=points[0];
   for(let i=1;i<points.length;i++){
@@ -190,10 +188,7 @@ function drawDashedPolyline(points,dashPx,gapPx,offsetPx,lineWidth,alpha){
       const x1=a.x+dx*t1, y1=a.y+dy*t1;
 
       if(drawing && take>0.05){
-        ctx.beginPath();
-        ctx.moveTo(x0,y0);
-        ctx.lineTo(x1,y1);
-        ctx.stroke();
+        kfPrimitive(x0,y0,x1,y1,lineWidth*0.5,alpha,0);
       }
 
       used+=take;
@@ -207,14 +202,19 @@ function drawDashedPolyline(points,dashPx,gapPx,offsetPx,lineWidth,alpha){
   }
 }
 
-function pointOnPath(points,u){
-  u=clamp01(u);
+function pathMetrics(points){
   const lengths=[0];
   let total=0;
   for(let i=1;i<points.length;i++){
     total+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
     lengths.push(total);
   }
+  return {lengths,total};
+}
+
+function pointOnPath(points,u,metrics){
+  u=clamp01(u);
+  const {lengths,total}=metrics;
   if(total<1e-6) return points[0];
   const target=u*total;
   for(let i=1;i<lengths.length;i++){
@@ -229,6 +229,57 @@ function pointOnPath(points,u){
   }
   return points[points.length-1];
 }
+
+const API="webgl";
+const VERT="precision highp float;\nattribute vec2 corner;\nattribute vec4 endpoints;\nattribute vec3 style;\nuniform vec2 size;\nvarying vec2 localPx;\nvarying vec3 geom;\nvarying float ink;\nvoid main(){\n  vec2 d=endpoints.zw-endpoints.xy;\n  float len=length(d);\n  vec2 tangent=len>0.000001?d/len:vec2(1.0,0.0);\n  vec2 normal=vec2(-tangent.y,tangent.x);\n  float pad=style.x+0.75;\n  localPx=vec2(mix(-pad,len+pad,corner.x*0.5+0.5),corner.y*pad);\n  vec2 p=endpoints.xy+tangent*localPx.x+normal*localPx.y;\n  geom=vec3(len,style.x,style.y);\n  ink=style.z;\n  gl_Position=vec4(p.x/size.x*2.0-1.0,1.0-p.y/size.y*2.0,0.0,1.0);\n}\n";
+const FRAG="precision highp float;\nvarying vec2 localPx;\nvarying vec3 geom;\nvarying float ink;\nuniform vec4 lineInk;\nuniform vec4 beadInk;\nvoid main(){\n  float outside=max(max(-localPx.x,localPx.x-geom.x),0.0);\n  float d=length(vec2(outside,localPx.y));\n  float coverage=clamp(geom.y+0.5-d,0.0,1.0)-clamp(0.5-geom.y-d,0.0,1.0);\n  vec4 c=mix(lineInk,beadInk,ink);\n  float a=coverage*geom.z*c.a;\n  gl_FragColor=vec4(c.rgb*a,a);\n}\n";
+const gl=canvas.getContext(API,{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true,depth:false,stencil:false});
+if(!gl)throw Error('OPT022 WebGL context unavailable');
+// One fixed-size streaming buffer; flush in original primitive order.
+const kfCapacity=32768,kfData=new Float32Array(kfCapacity*7);
+let kfCount=0,kfLost=false,kfProgram,kfQuad,kfBuffer,kfLoc,kfExt,kfStats={};
+// INDEX color controls are hex RGB. CSS normalized fallback preserves valid rgba colors.
+const kfColorCtx=document.createElement('canvas').getContext('2d');
+function kfInk(value,kind){
+  const prop=kind===0?'strokeStyle':'fillStyle';kfColorCtx[prop]=value;
+  const s=kfColorCtx[prop];
+  if(/^#[0-9a-f]{6}$/i.test(s))return [parseInt(s.slice(1,3),16)/255,parseInt(s.slice(3,5),16)/255,parseInt(s.slice(5,7),16)/255,1];
+  const m=s.match(/^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/);
+  if(m)return [Number(m[1])/255,Number(m[2])/255,Number(m[3])/255,m[4]===undefined?1:Number(m[4])];
+  throw Error('Unsupported CSS color in OPT022: '+s);
+}
+function kfCompile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+function kfInit(){
+  kfExt=API==='webgl'?gl.getExtension('ANGLE_instanced_arrays'):null;
+  if(API==='webgl'&&!kfExt)throw Error('ANGLE_instanced_arrays unavailable');
+  if(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision===0)throw Error('highp unavailable');
+  const v=kfCompile(gl.VERTEX_SHADER,VERT),f=kfCompile(gl.FRAGMENT_SHADER,FRAG);kfProgram=gl.createProgram();gl.attachShader(kfProgram,v);gl.attachShader(kfProgram,f);gl.linkProgram(kfProgram);if(!gl.getProgramParameter(kfProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(kfProgram));gl.deleteShader(v);gl.deleteShader(f);
+  kfLoc={};for(const n of ['corner','endpoints','style'])kfLoc[n]=gl.getAttribLocation(kfProgram,n);for(const n of ['size','lineInk','beadInk'])kfLoc[n]=gl.getUniformLocation(kfProgram,n);
+  kfQuad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,kfQuad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,-1,1,1,-1,1]),gl.STATIC_DRAW);kfBuffer=gl.createBuffer();
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();kfLost=true;});
+canvas.addEventListener('webglcontextrestored',()=>{kfInit();kfLost=false;});kfInit();
+function kfDiv(loc,n){if(kfExt)kfExt.vertexAttribDivisorANGLE(loc,n);else gl.vertexAttribDivisor(loc,n);}
+function kfBegin(w,h,line,bead){
+  kfCount=0;kfStats={drawCalls:0,submitted:0,culled:0,dashes:0,beads:0,uploadBytes:0,bufferBytes:kfData.byteLength};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);for(const cap of [gl.SCISSOR_TEST,gl.DEPTH_TEST,gl.CULL_FACE,gl.STENCIL_TEST,gl.DITHER])gl.disable(cap);gl.colorMask(true,true,true,true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(kfProgram);gl.uniform2f(kfLoc.size,w,h);gl.uniform4f(kfLoc.lineInk,...kfInk(line,0));gl.uniform4f(kfLoc.beadInk,...kfInk(bead,1));
+}
+function kfPrimitive(x0,y0,x1,y1,r,a,kind){
+  if(kind===0)kfStats.dashes++;else kfStats.beads++;
+  const pad=r+2;if(a<=0||Math.max(x0,x1)+pad<0||Math.max(y0,y1)+pad<0||Math.min(x0,x1)-pad>canvas.width||Math.min(y0,y1)-pad>canvas.height){kfStats.culled++;return;}
+  if(kfCount===kfCapacity)kfFlush();
+  let i=kfCount++*7;kfData[i]=x0;kfData[i+1]=y0;kfData[i+2]=x1;kfData[i+3]=y1;kfData[i+4]=r;kfData[i+5]=a;kfData[i+6]=kind;
+}
+function kfFlush(){
+  if(!kfCount)return;
+  gl.bindBuffer(gl.ARRAY_BUFFER,kfQuad);gl.enableVertexAttribArray(kfLoc.corner);gl.vertexAttribPointer(kfLoc.corner,2,gl.FLOAT,false,0,0);kfDiv(kfLoc.corner,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,kfBuffer);gl.bufferData(gl.ARRAY_BUFFER,kfData.subarray(0,kfCount*7),gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(kfLoc.endpoints);gl.vertexAttribPointer(kfLoc.endpoints,4,gl.FLOAT,false,28,0);kfDiv(kfLoc.endpoints,1);
+  gl.enableVertexAttribArray(kfLoc.style);gl.vertexAttribPointer(kfLoc.style,3,gl.FLOAT,false,28,16);kfDiv(kfLoc.style,1);
+  if(kfExt)kfExt.drawArraysInstancedANGLE(gl.TRIANGLES,0,6,kfCount);else gl.drawArraysInstanced(gl.TRIANGLES,0,6,kfCount);
+  kfDiv(kfLoc.endpoints,0);kfDiv(kfLoc.style,0);kfStats.drawCalls++;kfStats.submitted+=kfCount;kfStats.uploadBytes+=kfCount*28;kfCount=0;
+}
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:kfLost||gl.isContextLost(),error:gl.getError(),stats:kfStats});
 
 window.indexDraw = function(state, hostContext){
   const w=canvas.width,h=canvas.height;
@@ -249,10 +300,7 @@ window.indexDraw = function(state, hostContext){
   const t=Number(readVal(state,"time",0))||0;
   const phase=bpm<=0 ? 0 : t*(bpm/60)*Math.PI*2;
 
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.globalCompositeOperation="source-over";
-  ctx.globalAlpha=1;
-  ctx.clearRect(0,0,w,h);
+  if(kfLost||gl.isContextLost())return;
 
   const minSide=Math.min(w,h);
   const cx=w*(0.5+centerX*0.5);
@@ -267,11 +315,13 @@ window.indexDraw = function(state, hostContext){
   const globalRotation=phase*0.018;
   const angularStep=(Math.PI*2)/rays;
 
-  ctx.strokeStyle=readVal(state,"line_color","#E8DDC8");
+  const line=readVal(state,"line_color","#E8DDC8");
   const accent=readVal(state,"accent_color","#EC6B2D");
   const lineColorOpacity=indexColorOpacity(hostContext,"line_color");
   const accentColorOpacity=indexColorOpacity(hostContext,"accent_color");
 
+  kfBegin(w,h,line,accent);
+  const centerPaths=[];
   const layers=[-1,0,1];
   const layerAlpha=[0.36,0.96,0.36];
   const layerWidth=[0.72,1.0,0.72];
@@ -301,6 +351,7 @@ window.indexDraw = function(state, hostContext){
         cx,cy,angle,startR,endR,rayBend,raggedN,seed+l*17.0,phase
       );
 
+      if(li===1 && beadsN>0.001) centerPaths[i]=path;
       const dashVariation=1+(h3-0.5)*0.26*raggedN;
       const localDash=Math.max(0.7,dashPx*dashVariation);
       const localGap=Math.max(0,gapPx*(1+(h1-0.5)*0.24*raggedN));
@@ -319,8 +370,7 @@ window.indexDraw = function(state, hostContext){
 
   // Beads: accent markers travel slowly along selected centre-layer rays.
   if(beadsN>0.001){
-    ctx.fillStyle=accent;
-    ctx.globalAlpha=0.95*accentColorOpacity;
+
 
     for(let i=0;i<rays;i++){
       const seed=i+1.137;
@@ -337,7 +387,8 @@ window.indexDraw = function(state, hostContext){
         bendArc*(0.92+0.22*h3) +
         Math.sin(phase*0.21+h1*Math.PI*2)*0.10*raggedN;
 
-      const path=buildRayPath(cx,cy,angle,startR,endR,rayBend,raggedN,seed,phase);
+      const path=centerPaths[i];
+      const metrics=pathMetrics(path);
       const copies=1+Math.floor(beadsN*4.999);
       for(let b=0;b<copies;b++){
         const shift=hash01(seed*19.37 + b*7.13);
@@ -346,17 +397,15 @@ window.indexDraw = function(state, hostContext){
           ? fract(hash01(seed*14.17+b*3.21))
           : fract(hash01(seed*14.17+b*3.21)+phase/(Math.PI*2)*speed+shift*0.35);
         const u=lerp(0.10,0.98,travel);
-        const p=pointOnPath(path,u);
+        const p=pointOnPath(path,u,metrics);
         const r=width*1.25;
 
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,Math.max(1,r),0,Math.PI*2);
-        ctx.fill();
+        kfPrimitive(p.x,p.y,p.x,p.y,Math.max(1,r),0.95*accentColorOpacity,1);
       }
     }
   }
 
-  ctx.globalAlpha=1;
+  kfFlush();
 };
 
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

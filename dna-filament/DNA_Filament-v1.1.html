@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-014
-DNA Filament v1.0
+DNA Filament v1.1
 
 Angel hair is a type of pasta. I loved it as a child.
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DNA Filament v1.0</title>
+  <title>DNA Filament v1.1</title>
   <style>
     html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#111; }
     body { display:flex; align-items:center; justify-content:center; }
@@ -28,7 +28,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <canvas id="sketch-canvas"></canvas>
 <script>
 /*
-  DNA Filament v1.0
+  DNA Filament v1.1
   Original INDEX HTML implementation.
   Creative reference: PLAYGRND / Filament — bundled streamlines moving through a vector/noise field.
   No third-party implementation code is incorporated here.
@@ -44,11 +44,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-014",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "DNA Filament v1.0",
+  name: "DNA Filament v1.1",
   params: [
     { key: "mode", label: "Mode", min: 0, max: 3, step: 1, default: 2 },
     { key: "lines", label: "Lines", min: 4, max: 180, step: 1, default: 56 },
@@ -77,7 +77,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "DNA Filament v1.0",
+  name: "DNA Filament v1.1",
   params: [
     { key: "mode", label: "Mode", min: 0, max: 3, step: 1, default: 2 },
     { key: "lines", label: "Lines", min: 4, max: 180, step: 1, default: 56 },
@@ -104,7 +104,7 @@ window.SKETCH_TOOL = {
 };
 
 const canvas=document.getElementById("sketch-canvas");
-const ctx=canvas.getContext("2d",{alpha:true});
+
 
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function clamp01(v){ return clamp(v,0,1); }
@@ -274,6 +274,23 @@ function traceLine(root,index,count,w,h,opts){
   const uniqueSeed=131.7 + index*7.31;
   const seed=lerp(uniqueSeed,bi.groupSeed,Math.pow(opts.bundleN,0.78));
 
+  // OPT020: exact per-filament invariants; no temporal cache.
+  const personalHash=hash01(index*3.7),driftHash=hash01(index*4.9);
+  const follow=0.075+0.30*opts.fieldN+0.08*opts.bundleN;
+  const curlGain =
+    (opts.curlN===0 ? 0 : Math.sign(opts.curlN)) *
+    Math.pow(Math.abs(opts.curlN),0.72);
+  const twistGain =
+    (opts.twistN===0 ? 0 : Math.sign(opts.twistN)) *
+    Math.pow(Math.abs(opts.twistN),0.72);
+  const weaveAbs=Math.abs(opts.weaveN);
+  const weaveSign=(opts.weaveN===0 ? 0 : Math.sign(opts.weaveN));
+  const weaveCycles=1.15 + 3.10*weaveAbs;
+  const weaveAmp=
+    Math.min(w,h) *
+    (0.002 + 0.030*weaveAbs) *
+    (0.28 + 0.72*opts.bundleN);
+
   for(let s=0;s<maxSteps;s++){
     const t=s/Math.max(1,maxSteps-1);
 
@@ -288,25 +305,18 @@ function traceLine(root,index,count,w,h,opts){
 
     // Bundle high = less line-specific divergence, more shared trajectory.
     const personalNoise=
-      Math.sin(t*Math.PI*2*(1.0+hash01(index*3.7)*2.4)+index*0.27+opts.time*0.21)
+      Math.sin(t*Math.PI*2*(1.0+personalHash*2.4)+index*0.27+opts.time*0.21)
       *0.18*(1-opts.bundleN);
 
     const target=structural + fieldOffset + personalNoise;
-    const follow=0.075+0.30*opts.fieldN+0.08*opts.bundleN;
     heading += angleDiff(target,heading)*follow;
 
     // CURL: strong accumulated curvature.
     // Non-linear response makes mid/high values much more obvious while preserving a calm centre.
-    const curlGain =
-      (opts.curlN===0 ? 0 : Math.sign(opts.curlN)) *
-      Math.pow(Math.abs(opts.curlN),0.72);
     heading += curlGain * (0.060 + 0.080*opts.fieldN);
 
     // TWIST: strong alternating torsion with a secondary harmonic.
     // Positive/negative values reverse the twist direction.
-    const twistGain =
-      (opts.twistN===0 ? 0 : Math.sign(opts.twistN)) *
-      Math.pow(Math.abs(opts.twistN),0.72);
 
     const twistPhase=
       t*Math.PI*2*(1.15+opts.fieldN*2.15) +
@@ -320,26 +330,20 @@ function traceLine(root,index,count,w,h,opts){
 
     // Drift remains a smaller, slower instability layer.
     heading +=
-      Math.sin(t*Math.PI*2*(0.55+hash01(index*4.9)*1.15)+opts.time*0.18+index*0.13)
+      Math.sin(t*Math.PI*2*(0.55+driftHash*1.15)+opts.time*0.18+index*0.13)
       *0.012*opts.driftN;
 
-    x += Math.cos(heading)*step;
-    y += Math.sin(heading)*step;
+    const headingCos=Math.cos(heading),headingSin=Math.sin(heading);
+    x += headingCos*step;
+    y += headingSin*step;
 
     // WEAVE: visual braiding around the shared bundle trajectory.
     // The underlying field trajectory stays intact; only the rendered strand
     // moves around it, so the bundle reads like a rope rather than extra noise.
-    const weaveAbs=Math.abs(opts.weaveN);
-    const weaveSign=(opts.weaveN===0 ? 0 : Math.sign(opts.weaveN));
-    const weaveCycles=1.15 + 3.10*weaveAbs;
     const weavePhase=
       memberPhase +
       weaveSign*(t*Math.PI*2*weaveCycles + opts.time*0.34);
 
-    const weaveAmp=
-      Math.min(w,h) *
-      (0.002 + 0.030*weaveAbs) *
-      (0.28 + 0.72*opts.bundleN);
 
     const weaveOffset =
       weaveSign===0 ? 0 :
@@ -349,8 +353,8 @@ function traceLine(root,index,count,w,h,opts){
       ) * weaveAmp;
 
     // Normal to the local trajectory.
-    const nx=-Math.sin(heading);
-    const ny= Math.cos(heading);
+    const nx=-headingSin;
+    const ny= headingCos;
 
     pts.push({
       x:x + nx*weaveOffset,
@@ -363,18 +367,74 @@ function traceLine(root,index,count,w,h,opts){
   return pts;
 }
 
-function drawPolyline(points,width,color,alpha){
-  if(points.length<2) return;
-  ctx.strokeStyle=color;
-  ctx.lineWidth=width;
-  ctx.lineCap="round";
-  ctx.lineJoin="round";
-  ctx.globalAlpha=alpha;
-  ctx.beginPath();
-  ctx.moveTo(points[0].x,points[0].y);
-  for(let i=1;i<points.length;i++) ctx.lineTo(points[i].x,points[i].y);
-  ctx.stroke();
+const API="webgl";
+const GEOMETRY="precision highp float;\nattribute vec2 a_corner;\nattribute vec4 a_endpoints;\nuniform vec2 u_size;\nuniform float u_radius;\nvarying vec2 v_local;\nvarying float v_length;\nvoid main(){\n vec2 a=a_endpoints.xy,b=a_endpoints.zw,d=b-a;\n float len=length(d),pad=u_radius+1.0;\n vec2 dir=len>0.00001?d/len:vec2(1.0,0.0),normal=vec2(-dir.y,dir.x);\n v_local=vec2(mix(-pad,len+pad,a_corner.x),a_corner.y*pad);v_length=len;\n vec2 p=a+dir*v_local.x+normal*v_local.y;\n gl_Position=vec4(p.x/u_size.x*2.0-1.0,1.0-p.y/u_size.y*2.0,0.0,1.0);\n}\n";
+const MASK="precision highp float;\nvarying vec2 v_local;\nvarying float v_length;\nuniform float u_radius;\nvoid main(){\n float d=length(vec2(v_local.x-clamp(v_local.x,0.0,v_length),v_local.y));\n float a=clamp(u_radius+0.5-d,0.0,1.0)-clamp(0.5-u_radius-d,0.0,1.0);\n gl_FragColor=vec4(a);\n}\n";
+const COVER_VERTEX="precision highp float;\nattribute vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n";
+const COVER_FRAGMENT="precision highp float;\nuniform sampler2D u_mask;\nuniform vec2 u_size;\nuniform vec4 u_color;\nvoid main(){float a=texture2D(u_mask,gl_FragCoord.xy/u_size).a*u_color.a;gl_FragColor=vec4(u_color.rgb*a,a);}\n";
+// Exact original polylines, no curve tessellation or resampling.
+// Store GPU endpoints in Float32, reject only capsules whose bounding boxes
+// do not reach the canvas. Each filament stays an independent ordered stroke.
+let segmentStorage=new Float32Array(4096);
+function geometryForPaths(paths,w,h){
+ let used=0;const batches=[];
+ for(const path of paths){
+  const {points,width,color,alpha}=path;
+  if(!Number.isFinite(width)||width<=0||!Number.isFinite(alpha)||alpha<0||alpha>1)throw Error('Invalid stroke');
+  const start=used/4,pad=width*.5+3;let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  if(alpha!==0)for(let i=1;i<points.length;i++){
+   let ax=Math.fround(points[i-1].x),ay=Math.fround(points[i-1].y),bx=Math.fround(points[i].x),by=Math.fround(points[i].y);
+   if(![ax,ay,bx,by].every(Number.isFinite))throw Error('Nonfinite endpoint');
+   const l=Math.min(ax,bx),r=Math.max(ax,bx),t=Math.min(ay,by),b=Math.max(ay,by);
+   if(r+pad<0||l-pad>w||b+pad<0||t-pad>h)continue;
+   if(used+4>segmentStorage.length){let next=new Float32Array(segmentStorage.length*2);next.set(segmentStorage);segmentStorage=next}
+   segmentStorage[used++]=ax;segmentStorage[used++]=ay;segmentStorage[used++]=bx;segmentStorage[used++]=by;
+   minX=Math.min(minX,l);minY=Math.min(minY,t);maxX=Math.max(maxX,r);maxY=Math.max(maxY,b);
+  }
+  batches.push({start,count:used/4-start,minX,minY,maxX,maxY,width,color,alpha});
+ }
+ return {segments:segmentStorage.subarray(0,used),batches};
 }
+
+// OPT020 local experiment. CPU double-precision integration; ordered per-filament MAX masks.
+let gl=null,maskProgram,coverProgram,corners,segments,coverBuffer,tex,fb,ml,cl,inst,maxEquation,texW=0,texH=0,lost=false,lastError=0,stats={};
+function compile(type,src){const s=gl.createShader(type);if(!s)throw Error('Shader allocation');gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(e)}return s}
+function link(v,f){const vs=compile(gl.VERTEX_SHADER,v),fs=compile(gl.FRAGMENT_SHADER,f),p=gl.createProgram();if(!p)throw Error('Program allocation');gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+function locations(p,uniforms,attrs){const o={};for(const k of uniforms){o[k]=gl.getUniformLocation(p,'u_'+k);if(o[k]===null)throw Error('Missing uniform '+k)}for(const k of attrs){o[k]=gl.getAttribLocation(p,'a_'+k);if(o[k]<0)throw Error('Missing attribute '+k)}return o}
+function initialize(){
+ gl=canvas.getContext(API,{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)throw Error(API+' unavailable');
+ if(API==='webgl'){const ext=gl.getExtension('EXT_blend_minmax');inst=gl.getExtension('ANGLE_instanced_arrays');if(!ext||!inst)throw Error('WebGL1 MAX blend and instancing required');maxEquation=ext.MAX_EXT}else{inst=null;maxEquation=gl.MAX}
+ if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('Fragment highp required');
+ maskProgram=link(GEOMETRY,MASK);coverProgram=link(COVER_VERTEX,COVER_FRAGMENT);
+ ml=locations(maskProgram,['size','radius'],['corner','endpoints']);cl=locations(coverProgram,['mask','size','color'],['pos']);
+ corners=gl.createBuffer();segments=gl.createBuffer();coverBuffer=gl.createBuffer();tex=gl.createTexture();fb=gl.createFramebuffer();if(!corners||!segments||!coverBuffer||!tex||!fb)throw Error('Resource allocation');
+ gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,-1,1,-1,0,1,0,1,1,-1,1,1]),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ texW=texH=0;gl.disable(gl.DITHER);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);lastError=gl.getError();if(lastError)throw Error('GL init '+lastError);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{lost=false;try{initialize()}catch(e){lost=true;console.error(e)}});
+function allocate(w,h){if(w===texW&&h===texH)return;if(w>gl.getParameter(gl.MAX_TEXTURE_SIZE)||h>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('Mask exceeds max texture size');gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete mask framebuffer');gl.bindFramebuffer(gl.FRAMEBUFFER,null);texW=w;texH=h}
+function divisor(a,n){if(inst)inst.vertexAttribDivisorANGLE(a,n);else gl.vertexAttribDivisor(a,n)}
+function instances(n){if(inst)inst.drawArraysInstancedANGLE(gl.TRIANGLES,0,6,n);else gl.drawArraysInstanced(gl.TRIANGLES,0,6,n)}
+function color(s,a){let h=String(s).replace(/^#/,'');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Expected hex RGB');let v=parseInt(h,16);return [(v>>16)/255,((v>>8)&255)/255,(v&255)/255,a]}
+function gpuPaths(paths,w,h){
+ if(lost||!gl||gl.isContextLost())return;allocate(w,h);
+ const t0=performance.now(),g=geometryForPaths(paths,w,h),t1=performance.now();
+ gl.bindBuffer(gl.ARRAY_BUFFER,segments);gl.bufferData(gl.ARRAY_BUFFER,g.segments,gl.DYNAMIC_DRAW);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ let draws=0,submitted=0,maskPixels=0;
+ function paint(b,col,radius){if(!b.count||col[3]===0)return;
+  const pad=radius+3,l=Math.max(0,Math.floor(b.minX-pad)),r=Math.min(w,Math.ceil(b.maxX+pad)),t=Math.max(0,Math.floor(b.minY-pad)),bot=Math.min(h,Math.ceil(b.maxY+pad));if(r<=l||bot<=t)return;
+  gl.scissor(l,h-bot,r-l,bot-t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.clear(gl.COLOR_BUFFER_BIT);gl.blendEquation(maxEquation);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(maskProgram);
+  gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.enableVertexAttribArray(ml.corner);gl.vertexAttribPointer(ml.corner,2,gl.FLOAT,false,0,0);divisor(ml.corner,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,segments);gl.enableVertexAttribArray(ml.endpoints);gl.vertexAttribPointer(ml.endpoints,4,gl.FLOAT,false,16,b.start*16);divisor(ml.endpoints,1);gl.uniform2f(ml.size,w,h);gl.uniform1f(ml.radius,radius);instances(b.count);divisor(ml.endpoints,0);gl.disableVertexAttribArray(ml.endpoints);gl.disableVertexAttribArray(ml.corner);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(coverProgram);gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.enableVertexAttribArray(cl.pos);gl.vertexAttribPointer(cl.pos,2,gl.FLOAT,false,0,0);divisor(cl.pos,0);gl.uniform1i(cl.mask,0);gl.uniform2f(cl.size,w,h);gl.uniform4fv(cl.color,col);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(cl.pos);draws+=2;submitted+=b.count;maskPixels+=(r-l)*(bot-t);
+ }
+ for(const b of g.batches)if(b.count&&b.alpha!==0)paint(b,color(b.color,b.alpha),b.width*.5);
+ gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);lastError=gl.getError();stats={drawCalls:draws,paths:paths.length,segments:g.segments.length/4,submittedSegments:submitted,meshUploadBytes:g.segments.byteLength,maskBytes:w*h*4,maskScissorPixels:maskPixels,geometryBuildMs:t1-t0,geometry:'CPU double-precision polyline / GPU instanced MAX coverage'};if(lastError)throw Error('OPT020 GL draw '+lastError);
+}
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:lost||gl.isContextLost(),error:lastError,stats});
+initialize();
 
 window.indexDraw = function(state, hostContext){
   const w=canvas.width,h=canvas.height;
@@ -399,10 +459,8 @@ window.indexDraw = function(state, hostContext){
   const lineColorOpacity=indexColorOpacity(hostContext,"line_color");
   const accentColorOpacity=indexColorOpacity(hostContext,"accent_color");
 
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.globalCompositeOperation="source-over";
-  ctx.globalAlpha=1;
-  ctx.clearRect(0,0,w,h);
+  if(lost||!gl||gl.isContextLost())return;
+  const paths=[];
 
   for(let i=0;i<lines;i++){
     const root=sourcePoint(mode,i,lines,w,h,spreadN,bundleN);
@@ -427,15 +485,12 @@ window.indexDraw = function(state, hostContext){
     const lineSeed=137.0+i*1.137;
     const localWidth=width*(0.78+0.38*hash01(lineSeed*3.9));
 
-    drawPolyline(
-      pts,
-      localWidth*(accent?1.35:1),
-      accent?accentColor:lineColor,
-      (accent?0.98:0.72)*(accent?accentColorOpacity:lineColorOpacity)
-    );
+    paths.push({points:pts,width:localWidth*(accent?1.35:1),
+      color:accent?accentColor:lineColor,
+      alpha:(accent?0.98:0.72)*(accent?accentColorOpacity:lineColorOpacity)});
   }
 
-  ctx.globalAlpha=1;
+  gpuPaths(paths,w,h);
 };
 
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

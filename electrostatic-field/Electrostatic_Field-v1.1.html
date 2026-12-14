@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-018
-Electrostatic Field v1.0
+Electrostatic Field v1.1
 
 Imagine seeing an electrostatic energy field in a couple of colors, maybe across a couple of materials too.
 
@@ -14,7 +14,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 -->
 <!doctype html>
 <!--
-INDEX HTML freeze — Electrostatic Field v1.0
+INDEX HTML freeze — Electrostatic Field v1.1
 Code provenance: original implementation.
 Creative reference: selected Book of Shapes flow / physics studies (conceptual and visual research only).
 No Book of Shapes pattern, node graph, generator, or implementation code is redistributed here.
@@ -23,7 +23,7 @@ No Book of Shapes pattern, node graph, generator, or implementation code is redi
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Electrostatic Field v1.0</title>
+  <title>Electrostatic Field v1.1</title>
   <style>
     html, body {
       margin: 0;
@@ -51,11 +51,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-018",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "Electrostatic Field v1.0",
+  name: "Electrostatic Field v1.1",
   params: [
     { key: "system_shape", label: "System Shape", min: 0, max: 3, step: 1, default: 3 },
     { key: "density", label: "Density", min: 6, max: 120, step: 1, default: 90 },
@@ -84,7 +84,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "Electrostatic Field v1.0",
+  name: "Electrostatic Field v1.1",
   params: [
     { key: "system_shape", label: "System Shape", min: 0, max: 3, step: 1, default: 3 },
     { key: "density", label: "Density", min: 6, max: 120, step: 1, default: 90 },
@@ -111,7 +111,7 @@ window.SKETCH_TOOL = {
 };
 
     const canvas = document.getElementById("sketch-canvas");
-    const ctx = canvas.getContext("2d", { alpha: true });
+
 
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
     function clamp01(v) { return clamp(v, 0, 1); }
@@ -330,14 +330,53 @@ window.indexResize = function(width, height) {
       return { x: Math.cos(a) * r, y: Math.sin(a) * r, family: band, id: index };
     }
 
-    function vectorField(x, y, state, radius, phase, poles, mode) {
-      const flowAmt = Math.max(0, readVal(state, "flow", 58) / 100);
-      const warpNorm = clamp01(readVal(state, "warp", 42) / 100);
-      const poleForce = clamp01(readVal(state, "pole_force", 52) / 100);
-      const spreadAmt = Math.max(0, readVal(state, "spread", 44) / 100);
+    // OPT-017: conservative broad phase, rebuilt once per frame.
+    // Keep the original pole order and the original exact distance predicate.
+    function preparePoleIndex(poles, radius, state) {
+      const records = poles.map((p, index) => {
+        const sigma = radius * (p.influence || 0.22);
+        const cutoff = sigma * 3.25;
+        return {x:p.x,y:p.y,sign:p.sign,index,cutoff,cutoff2:cutoff*cutoff,denom:2*sigma*sigma};
+      });
+      const cfg = {
+        flowAmt: Math.max(0, readVal(state, "flow", 58) / 100),
+        warpNorm: clamp01(readVal(state, "warp", 42) / 100),
+        poleForce: clamp01(readVal(state, "pole_force", 52) / 100),
+        spreadAmt: Math.max(0, readVal(state, "spread", 44) / 100)
+      };
+      const cell = radius * 0.125;
+      const result = {records,cfg,cell,bins:null};
+      if (!(cell > 0) || !Number.isFinite(cell) || !records.length) return result;
+      // A full guard cell on every side also protects bin boundaries against rounding.
+      const boxes = records.map(p => ({
+        x0:Math.floor((p.x-p.cutoff)/cell)-1,x1:Math.floor((p.x+p.cutoff)/cell)+1,
+        y0:Math.floor((p.y-p.cutoff)/cell)-1,y1:Math.floor((p.y+p.cutoff)/cell)+1
+      }));
+      if (!boxes.every(b=>Object.values(b).every(Number.isSafeInteger))) return result;
+      const x0=Math.min(...boxes.map(b=>b.x0)), x1=Math.max(...boxes.map(b=>b.x1));
+      const y0=Math.min(...boxes.map(b=>b.y0)), y1=Math.max(...boxes.map(b=>b.y1));
+      const nx=x1-x0+1, ny=y1-y0+1;
+      if (nx<1||ny<1||nx*ny>16384) return result;
+      const bins=Array.from({length:nx*ny},()=>[]);
+      for(let i=0;i<records.length;i++) {
+        const b=boxes[i];
+        for(let y=b.y0;y<=b.y1;y++) for(let x=b.x0;x<=b.x1;x++) bins[(y-y0)*nx+x-x0].push(records[i]);
+      }
+      return Object.assign(result,{bins,x0,y0,nx,ny});
+    }
+    const opt017Empty = [];
+    function localPoles(index,x,y) {
+      if (!index.bins || !Number.isFinite(x) || !Number.isFinite(y)) return index.records;
+      const ix=Math.floor(x/index.cell)-index.x0, iy=Math.floor(y/index.cell)-index.y0;
+      if(ix<0||iy<0||ix>=index.nx||iy>=index.ny) return opt017Empty;
+      return index.bins[iy*index.nx+ix];
+    }
 
-      const r = Math.sqrt(x * x + y * y) + 1e-6;
-      const a = Math.atan2(y, x);
+    function vectorField(x, y, state, radius, phase, poles, mode) {
+      const {flowAmt,warpNorm,poleForce,spreadAmt} = poles.cfg;
+
+      const r = mode === 0 ? Math.sqrt(x * x + y * y) + 1e-6 : 0;
+      const a = mode === 0 || mode === 2 ? Math.atan2(y, x) : 0;
 
       let vx = 0;
       let vy = 0;
@@ -415,18 +454,18 @@ window.indexResize = function(width, height) {
       // Each pole now owns a smaller influence zone instead of all poles blending
       // into one broad deformation field. This makes individual centres readable.
       const poleGain = mode === 3 ? 1.15 : mode === 2 ? 1.35 : 1.25;
-      for (let i = 0; i < poles.length; i++) {
-        const p = poles[i];
+      const nearby = localPoles(poles,x,y);
+      for (let j = 0; j < nearby.length; j++) {
+        const p = nearby[j];
+        const i = p.index;
         const dx = p.x - x;
         const dy = p.y - y;
         const d2 = dx * dx + dy * dy;
 
-        const sigma = radius * (p.influence || 0.22);
-        const cutoff = sigma * 3.25;
-        if (d2 > cutoff * cutoff) continue;
+        if (d2 > p.cutoff2) continue;
 
         const d = Math.sqrt(d2) + 1e-6;
-        const local = Math.exp(-d2 / (2 * sigma * sigma));
+        const local = Math.exp(-d2 / p.denom);
 
         // Radial attract / repel component.
         const radial = local * p.sign * poleGain * poleForce;
@@ -533,37 +572,97 @@ window.indexResize = function(width, height) {
       return pts;
     }
 
-    function drawPath(points, cx, cy, color, width, alpha) {
-      if (!points || points.length < 2) return;
+const API="webgl";
+const GEOMETRY="precision highp float;\nattribute vec2 a_corner;\nattribute vec4 a_endpoints;\nuniform vec2 u_size;\nuniform float u_radius;\nvarying vec2 v_local;\nvarying float v_length;\nvoid main(){\n vec2 a=a_endpoints.xy,b=a_endpoints.zw,d=b-a;\n float len=length(d),pad=u_radius+1.0;\n vec2 dir=len>0.00001?d/len:vec2(1.0,0.0),normal=vec2(-dir.y,dir.x);\n v_local=vec2(mix(-pad,len+pad,a_corner.x),a_corner.y*pad);v_length=len;\n vec2 p=a+dir*v_local.x+normal*v_local.y;\n gl_Position=vec4(p.x/u_size.x*2.0-1.0,1.0-p.y/u_size.y*2.0,0.0,1.0);\n}\n";
+const MASK="precision highp float;\nvarying vec2 v_local;\nvarying float v_length;\nuniform float u_radius;\nvoid main(){\n float d=length(vec2(v_local.x-clamp(v_local.x,0.0,v_length),v_local.y));\n float a=clamp(u_radius+0.5-d,0.0,1.0)-clamp(0.5-u_radius-d,0.0,1.0);\n gl_FragColor=vec4(a);\n}\n";
+const COVER_VERTEX="precision highp float;\nattribute vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n";
+const COVER_FRAGMENT="precision highp float;\nuniform sampler2D u_mask;\nuniform vec2 u_size;\nuniform vec4 u_color;\nvoid main(){float a=texture2D(u_mask,gl_FragCoord.xy/u_size).a*u_color.a;gl_FragColor=vec4(u_color.rgb*a,a);}\n";
+// Flatten the original midpoint quadratic path, with a bound of 1/8 pixel
+// on each sub-chord's same-parameter deviation (before Float32 conversion).
+const CHORD_TOL=0.125;
+function subdivisions(ax,ay,bx,by,cx,cy){
+ return Math.max(1,Math.ceil(Math.sqrt(Math.hypot(ax-2*bx+cx,ay-2*by+cy)/(4*CHORD_TOL))));
+}
+function flattenPath(points,cx,cy,emit){
+ if(points.length<2)return;
+ let ax=cx+points[0].x,ay=cy+points[0].y;
+ for(let i=1;i<points.length-1;i++){
+  const bx=cx+points[i].x,by=cy+points[i].y,ex=cx+(points[i].x+points[i+1].x)*.5,ey=cy+(points[i].y+points[i+1].y)*.5;
+  const n=subdivisions(ax,ay,bx,by,ex,ey);let px=ax,py=ay;
+  for(let j=1;j<=n;j++){
+   const t=j/n,u=1-t,x=j===n?ex:u*u*ax+2*u*t*bx+t*t*ex,y=j===n?ey:u*u*ay+2*u*t*by+t*t*ey;
+   emit(px,py,x,y);px=x;py=y;
+  }
+  ax=ex;ay=ey;
+ }
+ const last=points[points.length-1];emit(ax,ay,cx+last.x,cy+last.y);
+}
+let segmentStorage=new Float32Array(4096);
+function geometryForPaths(paths,cx,cy,w,h,pad){
+ let used=0;const batches=[];
+ for(let i=0;i<paths.length;i++){
+  const start=used/4;let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  flattenPath(paths[i],cx,cy,(ax,ay,bx,by)=>{
+   if(!Number.isFinite(ax)||!Number.isFinite(ay)||!Number.isFinite(bx)||!Number.isFinite(by))throw Error('Nonfinite endpoint');
+   ax=Math.fround(ax);ay=Math.fround(ay);bx=Math.fround(bx);by=Math.fround(by);
+   // Conservative capsule-AABB rejection. Never join separate subpaths.
+   const l=Math.min(ax,bx),r=Math.max(ax,bx),t=Math.min(ay,by),b=Math.max(ay,by);
+   if(r+pad<0||l-pad>w||b+pad<0||t-pad>h)return;
+   if(used+4>segmentStorage.length){let next=new Float32Array(segmentStorage.length*2);next.set(segmentStorage);segmentStorage=next}
+   segmentStorage[used++]=ax;segmentStorage[used++]=ay;segmentStorage[used++]=bx;segmentStorage[used++]=by;
+   minX=Math.min(minX,l);minY=Math.min(minY,t);maxX=Math.max(maxX,r);maxY=Math.max(maxY,b);
+  });
+  batches.push({index:i,start,count:used/4-start,minX,minY,maxX,maxY});
+ }
+ return {segments:segmentStorage.subarray(0,used),batches};
+}
 
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.moveTo(cx + points[0].x, cy + points[0].y);
-
-      for (let i = 1; i < points.length - 1; i++) {
-        const mx = (points[i].x + points[i + 1].x) * 0.5;
-        const my = (points[i].y + points[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(cx + points[i].x, cy + points[i].y, cx + mx, cy + my);
-      }
-
-      const last = points[points.length - 1];
-      ctx.lineTo(cx + last.x, cy + last.y);
-      ctx.stroke();
-    }
+// OPT018 local experiment. CPU double-precision integration is unchanged.
+let gl=null,maskProgram,coverProgram,corners,segments,coverBuffer,tex,fb,ml,cl,inst,maxEquation,texW=0,texH=0,lost=false,lastError=0,stats={};
+function compile(type,src){const s=gl.createShader(type);if(!s)throw Error('Shader allocation');gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(e)}return s}
+function link(v,f){const vs=compile(gl.VERTEX_SHADER,v),fs=compile(gl.FRAGMENT_SHADER,f),p=gl.createProgram();if(!p)throw Error('Program allocation');gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+function locations(p,uniforms,attrs){const o={};for(const k of uniforms){o[k]=gl.getUniformLocation(p,'u_'+k);if(o[k]===null)throw Error('Missing uniform '+k)}for(const k of attrs){o[k]=gl.getAttribLocation(p,'a_'+k);if(o[k]<0)throw Error('Missing attribute '+k)}return o}
+function initialize(){
+ gl=canvas.getContext(API,{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)throw Error(API+' unavailable');
+ if(API==='webgl'){const ext=gl.getExtension('EXT_blend_minmax');inst=gl.getExtension('ANGLE_instanced_arrays');if(!ext||!inst)throw Error('WebGL1 MAX blend and instancing required');maxEquation=ext.MAX_EXT}else{inst=null;maxEquation=gl.MAX}
+ if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('Fragment highp required');
+ maskProgram=link(GEOMETRY,MASK);coverProgram=link(COVER_VERTEX,COVER_FRAGMENT);
+ ml=locations(maskProgram,['size','radius'],['corner','endpoints']);cl=locations(coverProgram,['mask','size','color'],['pos']);
+ corners=gl.createBuffer();segments=gl.createBuffer();coverBuffer=gl.createBuffer();tex=gl.createTexture();fb=gl.createFramebuffer();if(!corners||!segments||!coverBuffer||!tex||!fb)throw Error('Resource allocation');
+ gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,-1,1,-1,0,1,0,1,1,-1,1,1]),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ texW=texH=0;gl.disable(gl.DITHER);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);lastError=gl.getError();if(lastError)throw Error('GL init '+lastError);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{lost=false;try{initialize()}catch(e){lost=true;console.error(e)}});
+function allocate(w,h){if(w===texW&&h===texH)return;if(w>gl.getParameter(gl.MAX_TEXTURE_SIZE)||h>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('Mask exceeds max texture size');gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete mask framebuffer');gl.bindFramebuffer(gl.FRAMEBUFFER,null);texW=w;texH=h}
+function divisor(a,n){if(inst)inst.vertexAttribDivisorANGLE(a,n);else gl.vertexAttribDivisor(a,n)}
+function instances(n){if(inst)inst.drawArraysInstancedANGLE(gl.TRIANGLES,0,6,n);else gl.drawArraysInstanced(gl.TRIANGLES,0,6,n)}
+function color(s,a){let h=String(s).replace(/^#/,'');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Expected hex RGB');let v=parseInt(h,16);return [(v>>16)/255,((v>>8)&255)/255,(v&255)/255,a]}
+function gpuPaths(paths,cx,cy,w,h,lineColor,accentColor,lineWidth,lineAlpha,accentAlpha,accentNorm){
+ if(lost||!gl||gl.isContextLost())return;allocate(w,h);
+ const t0=performance.now(),g=geometryForPaths(paths,cx,cy,w,h,lineWidth*1.38*.5+3),t1=performance.now();
+ gl.bindBuffer(gl.ARRAY_BUFFER,segments);gl.bufferData(gl.ARRAY_BUFFER,g.segments,gl.DYNAMIC_DRAW);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ let draws=0,submitted=0,maskPixels=0;
+ function paint(b,col,radius){if(!b.count||col[3]===0)return;
+  const pad=radius+3,l=Math.max(0,Math.floor(b.minX-pad)),r=Math.min(w,Math.ceil(b.maxX+pad)),t=Math.max(0,Math.floor(b.minY-pad)),bot=Math.min(h,Math.ceil(b.maxY+pad));if(r<=l||bot<=t)return;
+  gl.scissor(l,h-bot,r-l,bot-t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.clear(gl.COLOR_BUFFER_BIT);gl.blendEquation(maxEquation);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(maskProgram);
+  gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.enableVertexAttribArray(ml.corner);gl.vertexAttribPointer(ml.corner,2,gl.FLOAT,false,0,0);divisor(ml.corner,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,segments);gl.enableVertexAttribArray(ml.endpoints);gl.vertexAttribPointer(ml.endpoints,4,gl.FLOAT,false,16,b.start*16);divisor(ml.endpoints,1);gl.uniform2f(ml.size,w,h);gl.uniform1f(ml.radius,radius);instances(b.count);divisor(ml.endpoints,0);gl.disableVertexAttribArray(ml.endpoints);gl.disableVertexAttribArray(ml.corner);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(coverProgram);gl.bindBuffer(gl.ARRAY_BUFFER,coverBuffer);gl.enableVertexAttribArray(cl.pos);gl.vertexAttribPointer(cl.pos,2,gl.FLOAT,false,0,0);divisor(cl.pos,0);gl.uniform1i(cl.mask,0);gl.uniform2f(cl.size,w,h);gl.uniform4fv(cl.color,col);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(cl.pos);draws+=2;submitted+=b.count;maskPixels+=(r-l)*(bot-t);
+ }
+ const line=color(lineColor,lineAlpha),accent=color(accentColor,accentAlpha);for(const b of g.batches)paint(b,line,lineWidth*.5);for(const b of g.batches)if(hash1(b.index*13.7+9.1)<accentNorm)paint(b,accent,lineWidth*1.38*.5);
+ gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);lastError=gl.getError();stats={drawCalls:draws,paths:paths.length,segments:g.segments.length/4,submittedSegments:submitted,meshUploadBytes:g.segments.byteLength,maskBytes:w*h*4,maskScissorPixels:maskPixels,tessellationMs:t1-t0,chordTolerancePx:CHORD_TOL,geometry:'CPU indexed integration / quadratic flatten / GPU instanced MAX coverage'};if(lastError)throw Error('OPT018 GL draw '+lastError);
+}
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:lost||gl.isContextLost(),error:lastError,stats});
+initialize();
 
     window.indexDraw = function(state, hostContext) {
       const w = canvas.width;
       const h = canvas.height;
       if (w < 1 || h < 1) return;
 
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      if(lost||!gl||gl.isContextLost())return;
 
       const cx = w * 0.5;
       const cy = h * 0.5;
@@ -588,7 +687,7 @@ window.indexResize = function(width, height) {
       const stepCount = Math.round(14 + pathLengthNorm * 56);
       const stepSize = radius * (0.015 + 0.018 * pathLengthNorm);
 
-      const poles = getPoles(radius, phase, mode, state);
+      const poles = preparePoleIndex(getPoles(radius, phase, mode, state), radius, state);
       const paths = [];
 
       for (let i = 0; i < density; i++) {
@@ -597,18 +696,7 @@ window.indexResize = function(width, height) {
         paths.push(path);
       }
 
-      for (let i = 0; i < paths.length; i++) {
-        drawPath(paths[i], cx, cy, lineColor, lineWidth, 0.82 * lineColorOpacity);
-      }
-
-      for (let i = 0; i < paths.length; i++) {
-        const h = hash1(i * 13.7 + 9.1);
-        if (h < accentNorm) {
-          drawPath(paths[i], cx, cy, accentColor, lineWidth * 1.38, accentColorOpacity);
-        }
-      }
-
-      ctx.globalAlpha = 1;
+      gpuPaths(paths,cx,cy,w,h,lineColor,accentColor,lineWidth,0.82*lineColorOpacity,accentColorOpacity,accentNorm);
     };
   
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

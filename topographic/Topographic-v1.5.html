@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-009
-Topographic v1.4
+Topographic v1.5
 
 Not like a pirate map, but if you look hard enough, maybe you'll find a treasure here too.
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Topographic v1.4</title>
+  <title>Topographic v1.5</title>
   <style>
     html, body {
       margin: 0;
@@ -44,11 +44,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-009",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "Topographic v1.4",
+  name: "Topographic v1.5",
   params: [
     { key: "mode",           label: "Terrain Mode",   min: 0,   max: 5,   step: 1, default: 0  },
     { key: "seed",           label: "Seed",           min: 0,   max: 100, step: 1, default: 13 },
@@ -74,7 +74,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "Topographic v1.4",
+  name: "Topographic v1.5",
   params: [
     { key: "mode",           label: "Terrain Mode",   min: 0,   max: 5,   step: 1, default: 0  },
     { key: "seed",           label: "Seed",           min: 0,   max: 100, step: 1, default: 13 },
@@ -98,7 +98,7 @@ window.SKETCH_TOOL = {
 };
 
 const canvas = document.getElementById('sketch-canvas');
-const ctx = canvas.getContext('2d', { alpha: true });
+// OPT014 experimental renderer; no Canvas2D context.
 
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function clamp01(v){ return clamp(v, 0, 1); }
@@ -145,78 +145,6 @@ function mixRgb(a,b,t){
   ];
 }
 
-function fieldValue(nx, ny, mode, seed, scale, rough, driftTime) {
-  let x = (nx - 0.5) * scale;
-  let y = (ny - 0.5) * scale;
-  const s = seed * 0.173;
-  const tt = driftTime;
-
-  let v = 0;
-
-  if (mode === 0) {
-    // Soft terrain / hills.
-    v = 0.52 * Math.sin(x * 1.65 + s + tt * 0.37)
-      + 0.42 * Math.cos(y * 1.92 - s * 0.7 + tt * 0.29)
-      + 0.30 * Math.sin((x + y) * 1.13 + s * 1.4 - tt * 0.21);
-  } else if (mode === 1) {
-    // Central ridge / fissure terrain.
-    const ridge = Math.abs((nx - 0.5) * 3.4 + 0.32 * Math.sin(y * 1.6 + s));
-    v = 0.88 * (1.0 - ridge)
-      + 0.32 * Math.sin(y * 2.4 + s + tt * 0.24)
-      - 0.24 * Math.cos(x * 2.2 - s);
-  } else if (mode === 2) {
-    // Basin rings.
-    const r = Math.sqrt(x*x + y*y);
-    v = 0.72 * Math.sin(r * 3.25 - s + tt * 0.46)
-      + 0.25 * Math.sin(x * 2.1 + s * 0.5)
-      + 0.21 * Math.cos(y * 2.3 - s * 0.4);
-  } else if (mode === 3) {
-    // Strata / folded layers.
-    v = 0.78 * Math.sin((y + 0.28 * Math.sin(x * 1.35 + s)) * 2.85 + tt * 0.32)
-      + 0.28 * Math.sin((x - y) * 1.6 - s);
-  } else if (mode === 4) {
-    // Peak field from deterministic hills.
-    v = -0.35;
-    for (let k = 0; k < 5; k++) {
-      const hx = (hash(seed + k * 19.17) - 0.5) * scale * 0.82;
-      const hy = (hash(seed + k * 31.31) - 0.5) * scale * 0.82;
-      const amp = lerp(0.45, 1.05, hash(seed + k * 47.73));
-      const wide = lerp(0.45, 1.35, hash(seed + k * 59.11));
-      const dx = x - hx + Math.sin(tt * 0.15 + k) * 0.12;
-      const dy = y - hy + Math.cos(tt * 0.13 + k) * 0.12;
-      v += amp * Math.exp(-(dx*dx + dy*dy) / wide);
-    }
-    v -= 0.28 * Math.sin(x * 0.9 + y * 0.7 + s);
-  } else {
-    // Folded topo / warped digital terrain.
-    v = 0.55 * Math.sin(x * 1.72 + Math.sin(y * 2.8 + s) * 1.15 + tt * 0.27)
-      + 0.48 * Math.sin(y * 1.86 + Math.sin(x * 2.4 - s) * 1.05 - tt * 0.19)
-      + 0.22 * Math.cos((x + y) * 2.5 + s);
-  }
-
-  const hi = Math.sin(x * 6.2 + s * 1.9 + tt * 0.31) * Math.cos(y * 5.8 - s * 1.2)
-           + 0.55 * Math.sin((x - y) * 7.4 + s * 2.6 - tt * 0.22);
-  v += rough * 0.32 * hi;
-
-  return Math.tanh(v * 0.92);
-}
-
-function edgePoint(edge, x0, y0, x1, y1, v0, v1, v2, v3, level) {
-  let ax, ay, bx, by, va, vb;
-  if (edge === 0) { ax = x0; ay = y0; bx = x1; by = y0; va = v0; vb = v1; }
-  else if (edge === 1) { ax = x1; ay = y0; bx = x1; by = y1; va = v1; vb = v2; }
-  else if (edge === 2) { ax = x0; ay = y1; bx = x1; by = y1; va = v3; vb = v2; }
-  else { ax = x0; ay = y0; bx = x0; by = y1; va = v0; vb = v3; }
-  const den = vb - va;
-  const t = Math.abs(den) < 1e-8 ? 0.5 : clamp01((level - va) / den);
-  return [lerp(ax, bx, t), lerp(ay, by, t)];
-}
-
-const cases = [
-  [], [[3,0]], [[0,1]], [[3,1]], [[1,2]], [[3,2],[0,1]], [[0,2]], [[3,2]],
-  [[2,3]], [[0,2]], [[0,3],[1,2]], [[1,2]], [[1,3]], [[0,1]], [[3,0]], []
-];
-
 window.indexResize = function(width, height){
   if (canvas.width !== width || canvas.height !== height) {
     canvas.width = width;
@@ -251,108 +179,63 @@ function updateDriftPhase(stateTime, driftTarget){
   return driftPhase;
 }
 
-window.indexDraw = function(state, hostContext){
-  const w = canvas.width;
-  const h = canvas.height;
-  if (w < 2 || h < 2) return;
-  ctx.clearRect(0,0,w,h);
-
-  const mode = Math.round(clamp(readVal(state, 'mode', 0), 0, 5));
-  const seed = readVal(state, 'seed', 13);
-  const levels = Math.round(clamp(readVal(state, 'levels', 18), 2, 40));
-  const scaleNorm = clamp01(readVal(state, 'scale', 42) / 100);
-  const rough = clamp01(readVal(state, 'ruggedness', 34) / 100);
-  const heightShift = clamp01(readVal(state, 'height_shift', 0) / 100);
-  const drift = clamp01(readVal(state, 'drift', 0) / 100);
-  const lineNorm = clamp01(readVal(state, 'line_width', 50) / 100);
-  const accent = clamp(readVal(state, 'accent', 5), 0, 10);
-  const accentNorm = accent / 10;
-  const rotation = readVal(state, 'rotation', 0) * Math.PI / 180;
-
-  const lineRgb = hexToRgb(readVal(state, 'line_color'));
-  const accentRgb = hexToRgb(readVal(state, 'accent_color'));
-  const lineColorOpacity = indexColorOpacity(hostContext, 'line_color');
-  const accentColorOpacity = indexColorOpacity(hostContext, 'accent_color');
-
-  const minSide = Math.min(w,h);
-  const aspect = w / Math.max(h, 1);
-  const target = Math.round(lerp(58, 148, scaleNorm * 0.25 + rough * 0.45 + levels / 80));
-  const cols = Math.max(48, Math.min(176, Math.floor(target * Math.sqrt(aspect))));
-  const rows = Math.max(48, Math.min(176, Math.floor(target / Math.sqrt(aspect))));
-  const dx = w / cols;
-  const dy = h / rows;
-  const fscale = lerp(1.1, 8.2, scaleNorm);
-  const stateTime = readVal(state, 'time', 0) || 0;
-  const driftTime = updateDriftPhase(stateTime, drift);
-
-  const cosR = Math.cos(rotation);
-  const sinR = Math.sin(rotation);
-  const vals = new Float32Array((cols + 1) * (rows + 1));
-
-  for (let y = 0; y <= rows; y++) {
-    const ny0 = y / rows;
-    for (let x = 0; x <= cols; x++) {
-      const nx0 = x / cols;
-      const px = nx0 - 0.5;
-      const py = ny0 - 0.5;
-      const rx = px * cosR - py * sinR + 0.5;
-      const ry = px * sinR + py * cosR + 0.5;
-      vals[y * (cols + 1) + x] = fieldValue(rx, ry, mode, seed, fscale, rough, driftTime);
-    }
-  }
-
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  for (let li = 0; li < levels; li++) {
-    const u = fract((li / levels) + heightShift);
-    const level = lerp(-0.96, 0.96, u);
-    // Accent controls only how many contour lines are highlighted.
-    // Highlighted lines always use the full accent color/opacity/width.
-    // 0 = none; 10 = all, with intermediate counts distributed evenly.
-    const accentCount = Math.round(levels * accentNorm);
-    const prevBucket = Math.floor((li * accentCount) / levels);
-    const nextBucket = Math.floor(((li + 1) * accentCount) / levels);
-    const isAccent = accentCount > 0 && nextBucket > prevBucket;
-
-    const rgb = isAccent ? accentRgb : lineRgb;
-    const colorOpacity = isAccent ? accentColorOpacity : lineColorOpacity;
-    const alpha = (isAccent ? 0.82 : 0.52) * colorOpacity;
-    const width = (isAccent ? 1.95 : 1.0) * lerp(0.35, minSide * 0.0065, lineNorm);
-
-    ctx.strokeStyle = rgba(rgb, alpha);
-    ctx.lineWidth = width;
-    ctx.beginPath();
-
-    for (let y = 0; y < rows; y++) {
-      const y0 = y * dy;
-      const y1 = (y + 1) * dy;
-      for (let x = 0; x < cols; x++) {
-        const x0 = x * dx;
-        const x1 = (x + 1) * dx;
-        const idx = y * (cols + 1) + x;
-        const v0 = vals[idx];
-        const v1 = vals[idx + 1];
-        const v3 = vals[idx + cols + 1];
-        const v2 = vals[idx + cols + 2];
-        let c = 0;
-        if (v0 > level) c |= 1;
-        if (v1 > level) c |= 2;
-        if (v2 > level) c |= 4;
-        if (v3 > level) c |= 8;
-        const segs = cases[c];
-        if (!segs.length) continue;
-        for (let s = 0; s < segs.length; s++) {
-          const p1 = edgePoint(segs[s][0], x0, y0, x1, y1, v0, v1, v2, v3, level);
-          const p2 = edgePoint(segs[s][1], x0, y0, x1, y1, v0, v1, v2, v3, level);
-          ctx.moveTo(p1[0], p1[1]);
-          ctx.lineTo(p2[0], p2[1]);
-        }
-      }
-    }
-    ctx.stroke();
-  }
+const API="webgl",VERTEX_SOURCE="attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.,1.);}",FRAGMENT_SOURCE="#extension GL_OES_standard_derivatives : require\nprecision highp float;\nprecision highp int;\nuniform vec2 u_size, u_rotation;\nuniform int u_mode, u_count;\nuniform float u_seed, u_scale, u_rough, u_phase, u_width;\nuniform vec4 u_hills[5]; // CPU: hx - driftX, hy - driftY, amp, wide\nuniform vec2 u_levels[40]; // inverse tanh threshold, accent flag in original draw order\nuniform vec4 u_line, u_accent; // straight RGB, host-adjusted stroke alpha\nfloat rawField(vec2 n){\n vec2 p=(n-0.5)*u_scale; float x=p.x,y=p.y,s=u_seed*0.173,tt=u_phase,v;\n if(u_mode==0){\n  v=0.52*sin(x*1.65+s+tt*0.37)+0.42*cos(y*1.92-s*0.7+tt*0.29)+0.30*sin((x+y)*1.13+s*1.4-tt*0.21);\n }else if(u_mode==1){\n  float ridge=abs((n.x-0.5)*3.4+0.32*sin(y*1.6+s));\n  v=0.88*(1.0-ridge)+0.32*sin(y*2.4+s+tt*0.24)-0.24*cos(x*2.2-s);\n }else if(u_mode==2){\n  v=0.72*sin(length(p)*3.25-s+tt*0.46)+0.25*sin(x*2.1+s*0.5)+0.21*cos(y*2.3-s*0.4);\n }else if(u_mode==3){\n  v=0.78*sin((y+0.28*sin(x*1.35+s))*2.85+tt*0.32)+0.28*sin((x-y)*1.6-s);\n }else if(u_mode==4){\n  v=-0.35;\n  for(int k=0;k<5;k++){vec4 h=u_hills[k];vec2 d=p-h.xy;v+=h.z*exp(-dot(d,d)/h.w);}\n  v-=0.28*sin(x*0.9+y*0.7+s);\n }else{\n  v=0.55*sin(x*1.72+sin(y*2.8+s)*1.15+tt*0.27)+0.48*sin(y*1.86+sin(x*2.4-s)*1.05-tt*0.19)+0.22*cos((x+y)*2.5+s);\n }\n float hi=sin(x*6.2+s*1.9+tt*0.31)*cos(y*5.8-s*1.2)+0.55*sin((x-y)*7.4+s*2.6-tt*0.22);\n return v+u_rough*0.32*hi;\n}\nvoid main(){\n vec2 p=vec2(gl_FragCoord.x/u_size.x,1.0-gl_FragCoord.y/u_size.y)-0.5;\n vec2 n=vec2(p.x*u_rotation.x-p.y*u_rotation.y,p.x*u_rotation.y+p.y*u_rotation.x)+0.5;\n float v=rawField(n);\n // Screen-space first-order distance, before any divergent control flow.\n float grad=max(length(vec2(dFdx(v),dFdy(v))),1e-8);\n vec4 outColor=vec4(0.0);\n for(int i=0;i<40;i++){\n  if(i>=u_count)break;\n  vec2 lev=u_levels[i];float halfWidth=0.5*u_width*mix(1.0,1.95,lev.y);\n  float delta=abs(v-lev.x);\n  if(delta>grad*(halfWidth+0.5))continue;\n  float dist=delta/grad;\n  // 1-pixel box approximation of stroke coverage, including subpixel widths.\n  float coverage=clamp(halfWidth+0.5-dist,0.0,1.0)-clamp(0.5-halfWidth-dist,0.0,1.0);\n  vec4 c=mix(u_line,u_accent,lev.y);float a=c.a*coverage;\n  outColor=vec4(c.rgb*a,a)+outColor*(1.0-a);\n }\n gl_FragColor=outColor;\n}\n";
+// OPT014 / continuous contour candidate. Original CPU parameter and drift semantics.
+let gl=null,program=null,buffer=null,loc=null,lost=false,lastError=0,stats={drawCalls:0};
+const levelData=new Float32Array(80),hillData=new Float32Array(20);
+function compile(type,src){const s=gl.createShader(type);if(!s)throw Error('Shader allocation');gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(e);}return s;}
+function initialize(){
+ gl=canvas.getContext(API,{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error('OPT014 '+API+' unavailable');
+ if(API==='webgl'&&!gl.getExtension('OES_standard_derivatives'))throw Error('OES_standard_derivatives required');
+ if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('highp required');
+ if(gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)<56)throw Error('56 fragment uniform vectors required');
+ const vs=compile(gl.VERTEX_SHADER,VERTEX_SOURCE),fs=compile(gl.FRAGMENT_SHADER,FRAGMENT_SOURCE);
+ program=gl.createProgram();if(!program)throw Error('Program allocation');gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);buffer=gl.createBuffer();if(!buffer)throw Error('Buffer allocation');gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(program,'a_pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ loc={};for(const k of ['size','rotation','mode','count','seed','scale','rough','phase','width','hills[0]','levels[0]','line','accent']){loc[k]=gl.getUniformLocation(program,'u_'+k);if(loc[k]===null)throw Error('Missing uniform '+k);}
+ gl.disable(gl.BLEND);gl.disable(gl.DITHER);lastError=gl.getError();if(lastError)throw Error('GL init error '+lastError);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;try{initialize();}catch(e){lost=true;console.error(e);}});
+function prepareLevels(levels,heightShift,accentNorm){
+ levelData.fill(0);const accentCount=Math.round(levels*accentNorm);
+ for(let li=0;li<levels;li++){
+  const u=fract(li/levels+heightShift),level=lerp(-0.96,0.96,u);
+  levelData[2*li]=Math.atanh(level)/0.92;
+  levelData[2*li+1]=accentCount>0&&Math.floor((li+1)*accentCount/levels)>Math.floor(li*accentCount/levels)?1:0;
+ }
+}
+function prepareHills(seed,scale,tt){
+ for(let k=0;k<5;k++){
+  const hx=(hash(seed+k*19.17)-0.5)*scale*0.82,hy=(hash(seed+k*31.31)-0.5)*scale*0.82;
+  hillData.set([hx-Math.sin(tt*0.15+k)*0.12,hy-Math.cos(tt*0.13+k)*0.12,lerp(0.45,1.05,hash(seed+k*47.73)),lerp(0.45,1.35,hash(seed+k*59.11))],4*k);
+ }
+}
+function setStroke(locName,rgb,alpha){gl.uniform4f(loc[locName],rgb[0]/255,rgb[1]/255,rgb[2]/255,alpha);}
+window.indexDraw = function(state,hostContext){
+ if(lost||!gl||gl.isContextLost())return;
+ const w=canvas.width,h=canvas.height;if(w<2||h<2)return;
+ const mode=Math.round(clamp(readVal(state,'mode',0),0,5));
+ const seed=readVal(state,'seed',13),levels=Math.round(clamp(readVal(state,'levels',18),2,40));
+ const scaleNorm=clamp01(readVal(state,'scale',42)/100),rough=clamp01(readVal(state,'ruggedness',34)/100);
+ const heightShift=clamp01(readVal(state,'height_shift',0)/100),drift=clamp01(readVal(state,'drift',0)/100);
+ const lineNorm=clamp01(readVal(state,'line_width',50)/100),accentNorm=clamp(readVal(state,'accent',5),0,10)/10;
+ const rotation=readVal(state,'rotation',0)*Math.PI/180;
+ const lineRgb=hexToRgb(readVal(state,'line_color')),accentRgb=hexToRgb(readVal(state,'accent_color'));
+ const fscale=lerp(1.1,8.2,scaleNorm),tt=updateDriftPhase(readVal(state,'time',0)||0,drift);
+ prepareLevels(levels,heightShift,accentNorm);if(mode===4)prepareHills(seed,fscale,tt);
+ gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(loc.size,w,h);gl.uniform2f(loc.rotation,Math.cos(rotation),Math.sin(rotation));
+ gl.uniform1i(loc.mode,mode);gl.uniform1i(loc.count,levels);gl.uniform1f(loc.seed,seed);gl.uniform1f(loc.scale,fscale);gl.uniform1f(loc.rough,rough);gl.uniform1f(loc.phase,tt);
+ gl.uniform1f(loc.width,lerp(0.35,Math.min(w,h)*0.0065,lineNorm));gl.uniform4fv(loc['hills[0]'],hillData);gl.uniform2fv(loc['levels[0]'],levelData);
+ setStroke('line',lineRgb,0.52*indexColorOpacity(hostContext,'line_color'));setStroke('accent',accentRgb,0.82*indexColorOpacity(hostContext,'accent_color'));
+ gl.drawArrays(gl.TRIANGLES,0,3);lastError=gl.getError();stats={drawCalls:1,meshUploadBytes:0,uniformArrayBytes:levelData.byteLength+hillData.byteLength,levels,mode};if(lastError)throw Error('OPT014 draw error '+lastError);
 };
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:lost||gl.isContextLost(),error:lastError,stats});
+window.OPT014_DRIFT_STATE=()=>({driftPhase,lastDriftStateTime,smoothedDrift});
+initialize();
 
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.
 window.sketchResize = function(width, height) { return window.indexResize(width, height); };

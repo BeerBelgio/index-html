@@ -2,6 +2,11 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
+## [0.26.0] — Candidate (Generator Optimization)
+- Integrates eleven owner-accepted optimized generator revisions (ten WebGL1 and one Canvas2D), preserving controls and the generator contract. No experimental alternatives, FX or compositor changes.
+- Benchmark 0.4.1: Current Revision Only. Excludes 220 superseded observations, retains 2,088 unchanged observations across 47 measured tools; eleven new revisions are not yet measured by the reference protocol. A/B evidence is separate. Historical releases remain available in Git.
+- Native qualification: Intel campaign and M5 50/50 blocks, plus Sticky Plants 8/8 confirmation rounds. Original intermittent cadence anomaly retained; cause unresolved. Legacy / NO_CREDIT, no MC02 enrollment. Post-deploy reference measurements pending.
+
 ## [0.25.0] — 2026-12-10 (Editorial Completion, Background Base & Dual FX)
 
 - Completed owner-reviewed English documentation for 58 tools (20 generators / 38 FX, 393 controls); preserved intentional blanks and personal generator copy. Public text now uses a separate revision-bound editorial layer with validation and fallback.

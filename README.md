@@ -6,7 +6,7 @@ An independently developed, source-available visual tool ecosystem by BeerBelgio
 - **Website:** https://beerbelgio.github.io/index-html/
 - **Playground:** https://beerbelgio.github.io/index-html/playground.html
 - **Repository:** https://github.com/BeerBelgio/index-html
-- **Current platform build:** `0.25.0` (Editorial Completion, Playground Background and Dual FX; INDEX Benchmark 0.4.0 FINAL unchanged). The generator contract v1.0 remains unchanged.
+- **Current platform build:** `0.26.0` (Generator Optimization; INDEX Benchmark 0.4.1 / Current Revision Only). The generator contract v1.0 remains unchanged.
 - **Benchmark:** https://beerbelgio.github.io/index-html/labs/benchmark/
 
 ## What INDEX is
@@ -17,7 +17,7 @@ INDEX Playground is a five-layer browser environment for loading catalog or loca
 
 ## Editorial catalogue
 
-The public homepage and tool pages use the owner-reviewed editorial layer in `data/editorial.json`, with stable tool IDs and exact creative revision bindings in `data/editorial-bindings.json`. The two frozen technical catalogues (`data/tools.json`, `data/fx.json`) remain the source for tool identity, downloads, Playground and Benchmark. Intentional blank notes are not displayed. See [editorial maintenance and validation](labs/editorial-review/INTEGRATION.md). Changes to wording do not create a new creative tool version.
+The public homepage and tool pages use the owner-reviewed editorial layer in `data/editorial.json`, with stable tool IDs and exact creative revision bindings in `data/editorial-bindings.json`. The two current technical catalogues (`data/tools.json`, `data/fx.json`) remain the source for tool identity, downloads, Playground and Benchmark. Intentional blank notes are not displayed. See [editorial maintenance and validation](labs/editorial-review/INTEGRATION.md). Changes to wording do not create a new creative tool version.
 
 ## Tool contract
 
@@ -39,13 +39,13 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 
 38 standalone effects adapted and exported by [zivavu](https://github.com/zivavu) from [OpenMosh](https://github.com/zivavu/OpenMosh), preserved under MIT with upstream notices. They have their own catalogue and can be previewed, downloaded individually and loaded into the Playground. Download All remains a generator-only bundle.
 
-## INDEX Benchmark — 0.4.0 FINAL
+## INDEX Benchmark — 0.4.1 / Current Revision Only
 
 <img src="labs/benchmark/wordmark.svg" alt="INDEX Benchmark" width="640">
 
 The [benchmark](labs/benchmark/) consolidates the earlier local Global and Serial FX laboratories into a static browser-local interface. Single, Paired FX, Standard, Global and Serial FX modes require no account or result submission service. Experimental A/B requires a separate trusted local installation. The public website has no automatic contribution or dataset write path.
 
-[Performance evidence and maintainer workflow](performance/README.md): 2,308 accepted compact records from Intel and Apple M5, 58 exact tool revisions, versioned derived summaries and explicit owner-only offline import. Both native matrices are accepted. Maintainer visual review on Intel and the 92-check integration gate passed, including a software-rendered Chromium smoke, persistent journal and isolated A/B initialization. The benchmark version is independent from the platform build. Reference evidence is unchanged.
+[Performance evidence and maintainer workflow](performance/README.md): 2,088 retained compact records from Intel and Apple M5, 47 measured current tool revisions and 11 awaiting new reference measurements, versioned derived summaries and explicit owner-only offline import. Both native matrices are accepted. Maintainer visual review on Intel and the 92-check integration gate passed, including a software-rendered Chromium smoke, persistent journal and isolated A/B initialization. The benchmark version is independent from the platform build. Reference evidence is unchanged.
 
 ## Project structure
 
@@ -80,7 +80,7 @@ For 0.25.0, the maintainer accepted the complete editorial inventory and reporte
 
 For 0.23.0, PRs #16–19 preserve original OpenMosh ancestry and the 20 generator modules. The consolidated Benchmark passed 92/92 CI checks (72 Node contract/data/UI checks and 20 real Chromium checks); the accepted Intel/M5 acquisitions are separate evidence. No new native matrix or A/B performance claim. Broad browser/GPU parity and Bridge FX compatibility remain unverified; CF-001 remains open. See [integration gate](https://github.com/BeerBelgio/index-html/actions/runs/46639400224).
 
-Platform build metadata is carried by the public page `index-html-build` meta tag and used by Download All. The generator catalogue retains its historical `project.releaseBuild` (`0.22.1`) byte-for-byte because that file is a pinned acquisition dependency; it identifies the reference catalogue snapshot, not the current website build.
+Platform build metadata is carried by the public page `index-html-build` meta tag and used by Download All. The generator catalogue now identifies the current platform (`project.releaseBuild` 0.26.0). Historical acquisition provenance remains immutable; current catalogue and module hashes are bound by the separate acquisition manifest.
 
 ## License and provenance
 
