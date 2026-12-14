@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-020
-Sticky Plants v1.0
+Sticky Plants v1.1
 
 They do seem like sticky plants, but they were actually a branching coral system.
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sticky Plants v1.0</title>
+  <title>Sticky Plants v1.1</title>
   <style>
     html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#111; }
     body { display:flex; align-items:center; justify-content:center; }
@@ -28,7 +28,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <canvas id="sketch-canvas"></canvas>
 <script>
 /*
-  Sticky Plants v1.0
+  Sticky Plants v1.1
   Original INDEX HTML implementation.
   Creative reference: PLAYGRND / Coral — sea-fan branching, ribbed coral structure.
   No third-party implementation code is incorporated here.
@@ -42,7 +42,7 @@ window.INDEX_TOOL = {
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "Sticky Plants v1.0",
+  name: "Sticky Plants v1.1",
   params: [
     { key: "mode", label: "Mode", min: 0, max: 4, step: 1, default: 4 },
     { key: "branches", label: "Branches", min: 2, max: 72, step: 1, default: 46 },
@@ -71,7 +71,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "Sticky Plants v1.0",
+  name: "Sticky Plants v1.1",
   params: [
     { key: "mode", label: "Mode", min: 0, max: 4, step: 1, default: 4 },
     { key: "branches", label: "Branches", min: 2, max: 72, step: 1, default: 46 },
@@ -122,6 +122,7 @@ window.indexResize=function(width,height){
   width=Math.max(1,Math.floor(width));
   height=Math.max(1,Math.floor(height));
   if(canvas.width!==width || canvas.height!==height){
+    optReleaseRaster();
     canvas.width=width;
     canvas.height=height;
   }
@@ -337,6 +338,76 @@ function coralRoot(mode,u,branches,seed,w,h,minSide,spacing,spread,asymmetry){
   }
 }
 
+// OPT-021: one geometry generation, bounded lazy curve/rib caches.
+const OPT_SEGMENT_LIMIT=12000;
+let optGeoKey=null,optSegments=null,optRibKey=null,optRibEpoch=0,optStats={};
+function optEqual(a,b){return !!a&&!!b&&a.length===b.length&&a.every((v,i)=>Object.is(v,b[i]));}
+function optCurve(seg,wobble,retain){
+  if(retain&&seg.optCurve){optStats.curveHits++;return seg.optCurve;}
+  optStats.curveBuilds++;
+  const pts=buildCurve(seg.x0,seg.y0,seg.x1,seg.y1,seg.seed,wobble);
+  if(retain)seg.optCurve=pts;
+  return pts;
+}
+function optRib(seg,pts,r,count,minSide,ribLength,wobble,retain){
+  if(retain){
+    if(seg.optRibEpoch!==optRibEpoch){seg.optRibEpoch=optRibEpoch;seg.optRibs=[];}
+    if(seg.optRibs[r]){optStats.ribHits++;return seg.optRibs[r];}
+  }
+  optStats.ribBuilds++;
+  const ru=(r+1)/(count+1);
+  const pt=pointAndTangent(pts,ru);
+  const nx=-pt.ty, ny=pt.tx;
+  const seed=seg.seed*13.1+r*7.7;
+  const side=hash01(seed)>0.5?1:-1;
+  const alt=(r%2===0?1:-1);
+  const len=minSide*(0.004+0.036*ribLength)*(0.65+0.55*hash01(seed*2.1));
+  const sway=(hash01(seed*5.8)-0.5)*0.18*wobble;
+  const signed=side*alt;
+  const tx=pt.x+nx*len*signed + pt.tx*len*sway;
+  const ty=pt.y+ny*len*signed + pt.ty*len*sway;
+  const rib=[pt.x,pt.y,tx,ty];
+  if(retain)seg.optRibs[r]=rib;
+  return rib;
+}
+window.INDEX_CACHE_DIAGNOSTICS=()=>({...optStats});
+
+// Private premultiplied Canvas2D snapshot. Promote only on the second
+// consecutive identical frame. Continuous automation never copies on a miss.
+const OPT_PIXEL_LIMIT=8388608;
+let optFrameKey=null,optRaster=null,optRasterCtx=null,optRasterValid=false;
+function optReleaseRaster(){
+  optFrameKey=null;optRasterValid=false;
+  if(optRaster){optRaster.width=1;optRaster.height=1;}
+  optRaster=null;optRasterCtx=null;
+}
+function optRasterUsable(w,h,branchColor,ribColor,frameKey){
+  return w*h<=OPT_PIXEL_LIMIT && typeof branchColor==='string' && /^#[0-9a-f]{6}$/i.test(branchColor)
+    && typeof ribColor==='string' && /^#[0-9a-f]{6}$/i.test(ribColor)
+    && frameKey.slice(0,-2).every(Number.isFinite)
+    && !(ctx.isContextLost&&ctx.isContextLost());
+}
+function optRestoreRaster(w,h){
+  if(!optRasterValid||!optRaster||optRaster.width!==w||optRaster.height!==h || (optRasterCtx.isContextLost&&optRasterCtx.isContextLost()))return false;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='copy';
+  try{ctx.drawImage(optRaster,0,0);}finally{ctx.globalCompositeOperation='source-over';}
+  optStats.frameAction='HIT';optStats.rasterPixels=w*h;return true;
+}
+function optSaveRaster(w,h){
+  try{
+    if(!optRaster){optRaster=document.createElement('canvas');optRasterCtx=optRaster.getContext('2d',{alpha:true});optRaster.addEventListener('contextlost',()=>{optRasterValid=false;});optRaster.addEventListener('contextrestored',()=>{optRasterValid=false;});}
+    if(!optRasterCtx)throw Error('Snapshot context unavailable');
+    if(optRaster.width!==w||optRaster.height!==h){optRaster.width=w;optRaster.height=h;}
+    if(optRasterCtx.isContextLost&&optRasterCtx.isContextLost())throw Error('Snapshot context lost');
+    optRasterCtx.setTransform(1,0,0,1,0,0);optRasterCtx.globalAlpha=1;optRasterCtx.globalCompositeOperation='copy';
+    optRasterCtx.drawImage(canvas,0,0);
+    optRasterValid=true;optStats.frameAction='PROMOTE';optStats.rasterPixels=w*h;
+  }catch(e){optReleaseRaster();optStats.frameAction='FALLBACK';}
+}
+canvas.addEventListener('contextlost',optReleaseRaster);
+canvas.addEventListener('contextrestored',optReleaseRaster);
+
 window.indexDraw = function(state, hostContext){
   const w=canvas.width,h=canvas.height;
   if(w<2||h<2) return;
@@ -358,6 +429,16 @@ window.indexDraw = function(state, hostContext){
   const branchColorOpacity=indexColorOpacity(hostContext,"branch_color");
   const ribColorOpacity=indexColorOpacity(hostContext,"rib_color");
 
+  const geoKey=[w,h,mode,branches,forking,spacing,spread,wobble,seedBase,asymmetry];
+  const geoHit=optEqual(optGeoKey,geoKey)&&optSegments!==null;
+  optStats={geometryHit:geoHit,curveHits:0,curveBuilds:0,ribHits:0,ribBuilds:0,segments:0,frameAction:'DRAW',rasterPixels:0};
+  const frameKey=[...geoKey,width,growth,ribDensity,ribLength,branchColorOpacity,ribColorOpacity,branchColor,ribColor];
+  const cacheable=optRasterUsable(w,h,branchColor,ribColor,frameKey);
+  const same=cacheable&&optEqual(optFrameKey,frameKey);
+  if(same&&optRestoreRaster(w,h))return;
+  optRasterValid=false;
+  if(!cacheable)optReleaseRaster();
+  else optFrameKey=frameKey;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.globalCompositeOperation="source-over";
   ctx.globalAlpha=1;
@@ -369,24 +450,32 @@ window.indexDraw = function(state, hostContext){
   const baseLength=minSide*(0.20+0.070*spacingWide)*densityComp*(1 + forking*0.18);
   const growthEase=growth*growth*(3-2*growth);
 
-  const allSegments=[];
-  for(let i=0;i<branches;i++){
-    const u=branches===1?0.5:i/(branches-1);
-    const seed=i+1.137+seedBase*17.31;
-    const root=coralRoot(mode,u,branches,seed,w,h,minSide,spacing,spread,asymmetry);
-    const angleJitter=(hash01(seed*7.9)-0.5)*0.40*asymmetry;
-    const length=baseLength*(0.88+0.22*hash01(seed*3.3));
-    const tree=generateTree(root.x,root.y,root.angle+angleJitter,length,seed,{
-      forking,
-      spread,
-      wobble,
-      asymmetry
-    });
-    for(const seg of tree) allSegments.push(seg);
-  }
+  let allSegments=optSegments;
+  if(!geoHit){
+    allSegments=[];
+    for(let i=0;i<branches;i++){
+      const u=branches===1?0.5:i/(branches-1);
+      const seed=i+1.137+seedBase*17.31;
+      const root=coralRoot(mode,u,branches,seed,w,h,minSide,spacing,spread,asymmetry);
+      const angleJitter=(hash01(seed*7.9)-0.5)*0.40*asymmetry;
+      const length=baseLength*(0.88+0.22*hash01(seed*3.3));
+      const tree=generateTree(root.x,root.y,root.angle+angleJitter,length,seed,{
+        forking,
+        spread,
+        wobble,
+        asymmetry
+      });
+      for(const seg of tree) allSegments.push(seg);
+    }
 
-  // Render order by depth so thicker trunk-like branches sit behind finer tips.
-  allSegments.sort((a,b)=>a.depth-b.depth);
+    // Render order by depth so thicker trunk-like branches sit behind finer tips.
+    allSegments.sort((a,b)=>a.depth-b.depth);
+    optGeoKey=geoKey;optSegments=allSegments;
+  }
+  const retain=allSegments.length<=OPT_SEGMENT_LIMIT;
+  optStats.segments=allSegments.length;optStats.retain=retain;
+  const ribKey=[ribDensity,ribLength];
+  if(!optEqual(optRibKey,ribKey)){optRibKey=ribKey;optRibEpoch++;}
 
   const depthWidths=[1.00,0.78,0.58,0.40];
   const depthAlpha=[0.98,0.92,0.84,0.72];
@@ -397,7 +486,7 @@ window.indexDraw = function(state, hostContext){
     const segGrow=clamp01((growthEase-segStart)/Math.max(0.04,1-segStart));
     if(segGrow<=0) continue;
 
-    const pts=buildCurve(seg.x0,seg.y0,seg.x1,seg.y1,seg.seed,wobble);
+    const pts=optCurve(seg,wobble,retain);
     const vis=partialCurve(pts,segGrow);
     const sw=width*depthWidths[Math.min(depthWidths.length-1,seg.depth)];
     drawPolyline(vis,sw,branchColor,depthAlpha[Math.min(depthAlpha.length-1,seg.depth)]*branchColorOpacity);
@@ -413,19 +502,10 @@ window.indexDraw = function(state, hostContext){
         for(let r=0;r<count;r++){
           const ru=(r+1)/(count+1);
           if(ru>segGrow) continue;
-          const pt=pointAndTangent(pts,ru);
-          const nx=-pt.ty, ny=pt.tx;
-          const seed=seg.seed*13.1+r*7.7;
-          const side=hash01(seed)>0.5?1:-1;
-          const alt=(r%2===0?1:-1);
-          const len=minSide*(0.004+0.036*ribLength)*(0.65+0.55*hash01(seed*2.1));
-          const sway=(hash01(seed*5.8)-0.5)*0.18*wobble;
-          const signed=side*alt;
-          const tx=pt.x+nx*len*signed + pt.tx*len*sway;
-          const ty=pt.y+ny*len*signed + pt.ty*len*sway;
+          const rib=optRib(seg,pts,r,count,minSide,ribLength,wobble,retain);
           ctx.beginPath();
-          ctx.moveTo(pt.x,pt.y);
-          ctx.lineTo(tx,ty);
+          ctx.moveTo(rib[0],rib[1]);
+          ctx.lineTo(rib[2],rib[3]);
           ctx.stroke();
         }
       }
@@ -433,6 +513,8 @@ window.indexDraw = function(state, hostContext){
   }
 
   ctx.globalAlpha=1;
+  if(same)optSaveRaster(w,h);
+  else optStats.frameAction=cacheable?'MISS':'BYPASS';
 };
 
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

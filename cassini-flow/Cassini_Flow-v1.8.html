@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-002
-Cassini Flow v1.7
+Cassini Flow v1.8
 
 Cassini-like shapes, two cores and a whole lot of membrane-like layers.
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cassini Flow v1.7</title>
+  <title>Cassini Flow v1.8</title>
   <style>
     html, body { margin: 0; background: #111; overflow: hidden; height: 100%; }
     body { display: flex; align-items: center; justify-content: center; }
@@ -32,11 +32,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-002",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
   schemaVersion: 1,
-  name: "Cassini Flow v1.7",
+  name: "Cassini Flow v1.8",
   params: [
     { key: "mode",           label: "Mode",           min: 0,   max: 5,   step: 1, default: 0  },
     { key: "seed",           label: "Seed",           min: 0,   max: 100, step: 1, default: 17 },
@@ -62,7 +62,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
   schemaVersion: 1,
-  name: "Cassini Flow v1.7",
+  name: "Cassini Flow v1.8",
   params: [
     { key: "mode",           label: "Mode",           min: 0,   max: 5,   step: 1, default: 0  },
     { key: "seed",           label: "Seed",           min: 0,   max: 100, step: 1, default: 17 },
@@ -86,8 +86,38 @@ window.SKETCH_TOOL = {
 };
 
 const canvas = document.getElementById('sketch-canvas');
-const ctx = canvas.getContext('2d', { alpha: true });
-
+// OPT-011: continuous Cassini field. No mesh, stencil or per-cell strokes.
+function createContinuousGPU(canvas){
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
+  if(!gl)throw Error('OPT011 requires webgl');
+  let program,buffer,pos,loc,lost=false,stats={};
+  function compile(kind,source){const sh=gl.createShader(kind);if(!sh)throw Error('Shader allocation');gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw Error(e);}return sh;}
+  function init(){
+    if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('Fragment highp required');
+    if(!gl.getExtension('OES_standard_derivatives'))throw Error('OES_standard_derivatives required');
+    if(gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)<46)throw Error('OPT011 requires at least 46 fragment uniform vectors');
+    const vs=compile(gl.VERTEX_SHADER,"attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.0,1.0);}");let fs;
+    try{fs=compile(gl.FRAGMENT_SHADER,"#extension GL_OES_standard_derivatives : require\nprecision highp float;\nuniform vec2 u_size, u_rotation;\nuniform int u_mode, u_slices;\nuniform float u_seed,u_scale,u_core,u_warp,u_phase;\nuniform vec4 u_slice,u_accent;\nuniform vec4 u_bands[36];\n// CPU owns ranking, level thresholds, state and drift integration.\nfloat safeAngle(float y,float x){\n  if(x==0.0){if(y==0.0)return 0.0;return y>0.0?1.5707963267948966:-1.5707963267948966;}\n  return atan(y,x);\n}\nfloat cassini(vec2 p){\n  float x=p.x*u_scale,y=p.y*u_scale,s=u_seed*0.173,tt=u_phase;\n  if(u_mode==1)y*=1.42;\n  else if(u_mode==2){x*=0.78;y*=1.12;}\n  else if(u_mode==3)x+=sin(y*1.25+s+tt*0.45)*0.24;\n  else if(u_mode==4)y+=sin(x*1.15-s+tt*0.38)*0.28;\n  else if(u_mode==5){float k=1.0+0.18*sin(safeAngle(y,x)*5.0+s+tt*0.35);x*=k;y*=k;}\n  float warp=u_warp*0.38;\n  if(warp>0.0001){\n    x+=warp*(0.55*sin(y*2.35+s+tt*0.60)+0.24*sin((x+y)*3.10-s*0.7-tt*0.42));\n    y+=warp*(0.55*cos(x*2.05-s*0.8-tt*0.51)+0.24*cos((x-y)*2.80+s*1.2+tt*0.33));\n  }\n  float d=max(0.025,0.10+(1.28-0.10)*u_core+0.10*u_warp*sin(tt*0.55+s));\n  vec2 a=vec2(-d,0.0),b=vec2(d,0.0);\n  if(u_mode==2){a.y=-d*0.36;b.y=d*0.36;}\n  else if(u_mode==4){a=vec2(0.0,-d);b=vec2(0.0,d);}\n  else if(u_mode==5){a.x=-d*0.84;b.x=d*0.84;a.y=sin(tt*0.25+s)*d*0.20;b.y=-a.y;}\n  float v=sqrt(max(0.0,length(vec2(x,y)-a)*length(vec2(x,y)-b)));\n  if(u_mode==3||u_mode==5)v+=u_warp*0.11*sin(safeAngle(y,x)*6.0+s+tt*0.31);\n  return v;\n}\nvec4 renderField(){\n  vec2 p=vec2(gl_FragCoord.x/u_size.x,1.0-gl_FragCoord.y/u_size.y)-0.5;\n  p=vec2(p.x*u_rotation.x-p.y*u_rotation.y,p.x*u_rotation.y+p.y*u_rotation.x);\n  float v=cassini(p);\n  // Approximate box footprint in scalar field space. Bands are disjoint;\n  // integrate their premultiplied colours, never double-blend shared edges.\n  float span=fwidth(v);\n  vec4 result=vec4(0.0);\n  for(int i=0;i<36;i++){\n    if(i>=u_slices)break;\n    vec4 band=u_bands[i];\n    float c=0.0;\n    if(span<=0.000001){\n      if(v>=band.x && (v<band.y || (i==u_slices-1 && v==band.y)))c=1.0;\n    }else{\n      c=clamp((min(v+0.5*span,band.y)-max(v-0.5*span,band.x))/span,0.0,1.0);\n    }\n    result+=c*mix(u_slice,u_accent,band.z);\n  }\n  return clamp(result,0.0,1.0);\n}\nvoid main(){gl_FragColor=renderField();}\n");program=gl.createProgram();if(!program)throw Error('Program allocation');gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}finally{gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
+    loc={};for(const k of ['size','rotation','mode','slices','seed','scale','core','warp','phase','slice','accent','bands[0]']){loc[k]=gl.getUniformLocation(program,'u_'+k);if(loc[k]===null)throw Error('Missing uniform '+k);}
+    pos=gl.getAttribLocation(program,'a_pos');if(pos<0)throw Error('Missing position');
+    buffer=gl.createBuffer();if(!buffer)throw Error('Buffer allocation');gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    if(gl.getError()!==gl.NO_ERROR)throw Error('GPU initialization failed');
+  }
+  init();canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
+  canvas.addEventListener('webglcontextrestored',()=>{lost=true;init();lost=false;});
+  const api={available:()=>!lost&&!gl.isContextLost(),draw(p){
+    if(!this.available())return;
+    gl.viewport(0,0,canvas.width,canvas.height);for(const cap of [gl.BLEND,gl.DEPTH_TEST,gl.STENCIL_TEST,gl.CULL_FACE,gl.SCISSOR_TEST,gl.DITHER])gl.disable(cap);gl.colorMask(true,true,true,true);
+    gl.useProgram(program);gl.uniform2f(loc.size,canvas.width,canvas.height);gl.uniform2f(loc.rotation,p.cosR,p.sinR);gl.uniform1i(loc.mode,p.mode);gl.uniform1i(loc.slices,p.slices);
+    for(const k of ['seed','scale','core','warp','phase'])gl.uniform1f(loc[k],p[k]);
+    gl.uniform4fv(loc.slice,p.slice);gl.uniform4fv(loc.accent,p.accent);gl.uniform4fv(loc['bands[0]'],p.bands);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(pos);
+    stats={drawCalls:1,meshUploadBytes:0,bandUniformBytes:p.bands.byteLength,slices:p.slices};
+  }};
+  window.INDEX_GPU_DIAGNOSTICS=()=>{const debug=gl.getExtension('WEBGL_debug_renderer_info');return {renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),version:gl.getParameter(gl.VERSION),shadingLanguage:gl.getParameter(gl.SHADING_LANGUAGE_VERSION),maxFragmentUniformVectors:gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS),contextAttributes:gl.getContextAttributes(),contextLost:gl.isContextLost(),error:gl.getError(),stats:{...stats}};};
+  return api;
+}
+const ctx = createContinuousGPU(canvas);
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 function clamp01(v){ return clamp(v, 0, 1); }
 function lerp(a, b, t){ return a + (b - a) * t; }
@@ -145,111 +175,12 @@ function indexColorOpacity(hostContext, key){
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 1;
 }
 
-function cassiniValue(nx, ny, mode, seed, fscale, coreNorm, warpNorm, driftTime) {
-  let x = (nx - 0.5) * fscale;
-  let y = (ny - 0.5) * fscale;
-  const s = seed * 0.173;
-  const tt = driftTime;
-
-  if (mode === 1) {
-    y *= 1.42;
-  } else if (mode === 2) {
-    x *= 0.78;
-    y *= 1.12;
-  } else if (mode === 3) {
-    x += Math.sin(y * 1.25 + s + tt * 0.45) * 0.24;
-  } else if (mode === 4) {
-    y += Math.sin(x * 1.15 - s + tt * 0.38) * 0.28;
-  } else if (mode === 5) {
-    const r = Math.sqrt(x*x + y*y) || 1e-4;
-    const a = Math.atan2(y, x);
-    const k = 1.0 + 0.18 * Math.sin(a * 5.0 + s + tt * 0.35);
-    x *= k;
-    y *= k;
-  }
-
-  const warp = warpNorm * 0.38;
-  if (warp > 0.0001) {
-    x += warp * (
-      0.55 * Math.sin(y * 2.35 + s + tt * 0.60) +
-      0.24 * Math.sin((x + y) * 3.10 - s * 0.7 - tt * 0.42)
-    );
-    y += warp * (
-      0.55 * Math.cos(x * 2.05 - s * 0.8 - tt * 0.51) +
-      0.24 * Math.cos((x - y) * 2.80 + s * 1.2 + tt * 0.33)
-    );
-  }
-
-  const dBase = lerp(0.10, 1.28, coreNorm);
-  const dPulse = 0.10 * warpNorm * Math.sin(tt * 0.55 + s);
-  const d = Math.max(0.025, dBase + dPulse);
-  let ax = -d;
-  let ay = 0;
-  let bx = d;
-  let by = 0;
-
-  if (mode === 2) {
-    ay = -d * 0.36;
-    by = d * 0.36;
-  } else if (mode === 4) {
-    ax = 0;
-    bx = 0;
-    ay = -d;
-    by = d;
-  } else if (mode === 5) {
-    ax = -d * 0.84;
-    bx = d * 0.84;
-    ay = Math.sin(tt * 0.25 + s) * d * 0.20;
-    by = -ay;
-  }
-
-  const r1 = Math.sqrt((x - ax)*(x - ax) + (y - ay)*(y - ay));
-  const r2 = Math.sqrt((x - bx)*(x - bx) + (y - by)*(y - by));
-  let v = Math.sqrt(Math.max(0, r1 * r2));
-
-  if (mode === 3 || mode === 5) {
-    const a = Math.atan2(y, x);
-    v += warpNorm * 0.11 * Math.sin(a * 6.0 + s + tt * 0.31);
-  }
-  return v;
-}
-
 function levelAt(i, slices, coreNorm, scaleNorm) {
   const t = i / Math.max(1, slices);
   const minLevel = lerp(0.035, 0.17, coreNorm * 0.6);
   const maxLevel = lerp(1.10, 3.10, scaleNorm * 0.55 + 0.45);
   const curve = Math.pow(t, lerp(1.65, 0.76, coreNorm));
   return lerp(minLevel, maxLevel, curve);
-}
-
-function clipPoly(poly, threshold, keepAbove) {
-  if (!poly.length) return [];
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    const ain = keepAbove ? a.v >= threshold : a.v <= threshold;
-    const bin = keepAbove ? b.v >= threshold : b.v <= threshold;
-
-    if (ain && bin) {
-      out.push(b);
-    } else if (ain && !bin) {
-      const t = (threshold - a.v) / ((b.v - a.v) || 1e-6);
-      out.push({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), v: threshold });
-    } else if (!ain && bin) {
-      const t = (threshold - a.v) / ((b.v - a.v) || 1e-6);
-      out.push({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), v: threshold });
-      out.push(b);
-    }
-  }
-  return out;
-}
-
-function appendPoly(poly) {
-  if (poly.length < 3) return;
-  ctx.moveTo(poly[0].x, poly[0].y);
-  for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i].x, poly[i].y);
-  ctx.closePath();
 }
 
 function accentRanks(slices, seed) {
@@ -268,12 +199,11 @@ window.indexResize = function(width, height){
   }
 };
 
+const bandUniforms=new Float32Array(144);
 window.indexDraw = function(state, hostContext){
   const w = canvas.width;
   const h = canvas.height;
-  if (w < 2 || h < 2) return;
-  ctx.clearRect(0, 0, w, h);
-  ctx.imageSmoothingEnabled = true;
+  if (w < 2 || h < 2 || !ctx.available()) return;
 
 
   const mode = Math.round(clamp(readVal(state, 'mode'), 0, 5));
@@ -292,83 +222,16 @@ window.indexDraw = function(state, hostContext){
   const sliceColorOpacity = indexColorOpacity(hostContext, 'slice_color');
   const accentColorOpacity = indexColorOpacity(hostContext, 'accent_color');
 
-  const minSide = Math.min(w,h);
-  const aspect = w / Math.max(h, 1);
-  const target = Math.round(lerp(88, 198, scaleNorm * 0.22 + warpNorm * 0.43 + slices / 80));
-  const cols = Math.max(72, Math.min(240, Math.floor(target * Math.sqrt(aspect))));
-  const rows = Math.max(72, Math.min(240, Math.floor(target / Math.sqrt(aspect))));
-  const dx = w / cols;
-  const dy = h / rows;
-  const fscale = lerp(1.35, 6.85, scaleNorm);
-  const driftTime = advanceDrift(Math.max(0, readVal(state, 'time', 0)), drift);
-  const seamWidth = Math.max(0.55, Math.min(dx, dy) * 0.18);
-
-  const cosR = Math.cos(rotation);
-  const sinR = Math.sin(rotation);
-  const vals = new Float32Array((cols + 1) * (rows + 1));
-
-  for (let y = 0; y <= rows; y++) {
-    const ny0 = y / rows;
-    for (let x = 0; x <= cols; x++) {
-      const nx0 = x / cols;
-      const px = nx0 - 0.5;
-      const py = ny0 - 0.5;
-      const rx = px * cosR - py * sinR + 0.5;
-      const ry = px * sinR + py * cosR + 0.5;
-      vals[y * (cols + 1) + x] = cassiniValue(rx, ry, mode, seed, fscale, coreNorm, warpNorm, driftTime);
-    }
+  const fscale=lerp(1.35,6.85,scaleNorm);
+  const driftTime=advanceDrift(Math.max(0,readVal(state,'time',0)),drift);
+  const ranks=accentRanks(slices,seed),accentCount=Math.floor(accentNorm*slices+0.00001);
+  bandUniforms.fill(0);
+  for(let i=0;i<slices;i++){
+    const lo=levelAt(i,slices,coreNorm,scaleNorm),hi=lerp(lo,levelAt(i+1,slices,coreNorm,scaleNorm),sliceWidth);
+    bandUniforms[i*4]=lo;bandUniforms[i*4+1]=hi;bandUniforms[i*4+2]=ranks[i]<accentCount?1:0;
   }
-
-  const ranks = accentRanks(slices, seed);
-  const accentCount = Math.floor(accentNorm * slices + 0.00001);
-
-  for (let li = slices - 1; li >= 0; li--) {
-    const low = levelAt(li, slices, coreNorm, scaleNorm);
-    const next = levelAt(li + 1, slices, coreNorm, scaleNorm);
-    const high = lerp(low, next, sliceWidth);
-    const isAccent = accentCount > 0 && ranks[li] < accentCount;
-    const rgb = isAccent ? accentRgb : sliceRgb;
-    const colorOpacity = isAccent ? accentColorOpacity : sliceColorOpacity;
-
-    ctx.fillStyle = rgba(rgb, colorOpacity);
-    ctx.strokeStyle = rgba(rgb, colorOpacity);
-    ctx.lineWidth = seamWidth;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-
-    for (let y = 0; y < rows; y++) {
-      const y0 = y * dy;
-      const y1 = (y + 1) * dy;
-      for (let x = 0; x < cols; x++) {
-        const x0 = x * dx;
-        const x1 = (x + 1) * dx;
-        const idx = y * (cols + 1) + x;
-        const v0 = vals[idx];
-        const v1 = vals[idx + 1];
-        const v2 = vals[idx + cols + 2];
-        const v3 = vals[idx + cols + 1];
-        const minV = Math.min(v0, v1, v2, v3);
-        const maxV = Math.max(v0, v1, v2, v3);
-        if (high < minV || low > maxV) continue;
-
-        const basePoly = [
-          { x: x0, y: y0, v: v0 },
-          { x: x1, y: y0, v: v1 },
-          { x: x1, y: y1, v: v2 },
-          { x: x0, y: y1, v: v3 }
-        ];
-        let poly = clipPoly(basePoly, low, true);
-        poly = clipPoly(poly, high, false);
-        appendPoly(poly);
-      }
-    }
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  // Accent is applied only to the filled slices.
-  // No extra central dots are drawn, so low accent values do not create undeformed points.
+  const premul=(rgb,a)=>[rgb[0]*a/255,rgb[1]*a/255,rgb[2]*a/255,a];
+  ctx.draw({mode,seed,slices,scale:fscale,core:coreNorm,warp:warpNorm,phase:driftTime,cosR:Math.cos(rotation),sinR:Math.sin(rotation),slice:premul(sliceRgb,sliceColorOpacity),accent:premul(accentRgb,accentColorOpacity),bands:bandUniforms});
 };
 
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

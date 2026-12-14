@@ -1,6 +1,6 @@
 <!--
 INDEX HTML — IDX-008
-Scatter Front v1.7
+Scatter Front v1.8
 
 A flow of particles in basic shapes, ready to be unleashed.
 
@@ -17,7 +17,7 @@ Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://be
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Scatter Front v1.7</title>
+  <title>Scatter Front v1.8</title>
   <style>
     html, body { margin: 0; background: #111; overflow: hidden; height: 100%; }
     body { display: flex; align-items: center; justify-content: center; }
@@ -33,11 +33,11 @@ window.INDEX_TOOL = {
   role: "generator",
   toolId: "IDX-008",
   capabilities: {
-    requires: { renderer: "canvas2d", visualInput: "none", audioInput: "none" },
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
     supports: { colorOpacity: true }
   },
       schemaVersion: 1,
-      name: "Scatter Front v1.7",
+      name: "Scatter Front v1.8",
       params: [
         { key: "progress",        label: "Progress",       min: 0, max: 100, step: 1, default: 42  },
         { key: "direction",       label: "Direction",      min: 0, max: 9,   step: 1, default: 5   },
@@ -63,7 +63,7 @@ window.INDEX_TOOL = {
 // Sketch-compatible literal manifest — generated mirror; do not edit independently.
 window.SKETCH_TOOL = {
       schemaVersion: 1,
-      name: "Scatter Front v1.7",
+      name: "Scatter Front v1.8",
       params: [
         { key: "progress",        label: "Progress",       min: 0, max: 100, step: 1, default: 42  },
         { key: "direction",       label: "Direction",      min: 0, max: 9,   step: 1, default: 5   },
@@ -87,7 +87,7 @@ window.SKETCH_TOOL = {
     };
 
     const canvas = document.getElementById("sketch-canvas");
-    const ctx = canvas.getContext("2d", { alpha: true });
+
 
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
     function fract(v) { return v - Math.floor(v); }
@@ -186,6 +186,57 @@ function readVal(obj, key, fallback){
       return [0, dy >= 0 ? 1 : -1];
     }
 
+// Hashes are evaluated in the original JavaScript Number precision, not GLSL.
+const sfFactors=[1.37,2.19,11.73,3.7,4.1,5.3,6.1,4.9,7.2,8.7,12.4,6.13,9.3];
+let sfHashes=new Float64Array(0),sfCached=0;
+function sfPrepare(n){
+  // Keep the cache bounded even for extreme aspect ratios.
+  const target=Math.min(n,262144);
+  if(target<=sfCached)return;
+  const size=Math.min(262144,Math.max(target,Math.max(1024,sfCached*2)));
+  const next=new Float64Array(size*sfFactors.length);next.set(sfHashes);
+  for(let i=sfCached;i<size;i++)for(let j=0;j<sfFactors.length;j++)next[i*sfFactors.length+j]=hash((i+1)*sfFactors[j]);
+  sfHashes=next;sfCached=size;
+}
+function sfHash(id,k){return id<=sfCached?sfHashes[(id-1)*sfFactors.length+k]:hash(id*sfFactors[k]);}
+
+const API="webgl";
+const VERT="precision highp float;\nattribute vec2 corner;\nattribute vec3 particle;\nattribute vec4 color;\nuniform vec2 size;\nvarying vec2 offsetPx;\nvarying float radiusPx;\nvarying vec4 rgba;\nvoid main(){\n  offsetPx=corner*(particle.z+0.75);\n  radiusPx=particle.z;\n  rgba=color;\n  vec2 p=particle.xy+offsetPx;\n  gl_Position=vec4(p.x/size.x*2.0-1.0,1.0-p.y/size.y*2.0,0.0,1.0);\n}\n";
+const FRAG="precision highp float;\nvarying vec2 offsetPx;\nvarying float radiusPx;\nvarying vec4 rgba;\nvoid main(){\n  // Analytic approximation of pixel coverage; no per-particle opacity stacking.\n  float coverage=clamp(radiusPx+0.5-length(offsetPx),0.0,1.0);\n  float a=coverage*rgba.a;\n  gl_FragColor=vec4(rgba.rgb*a,a);\n}\n";
+const gl=canvas.getContext(API,{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true,depth:false,stencil:false});
+if(!gl)throw Error('OPT019 WebGL context unavailable');
+let sfLost=false,sfProgram,sfQuad,sfBuffer,sfLoc,sfExt,sfStats={},sfData=new Float32Array(0),sfCount=0;
+function sfCompile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+function sfInit(){
+  sfExt=API==='webgl'?gl.getExtension('ANGLE_instanced_arrays'):null;
+  if(API==='webgl'&&!sfExt)throw Error('ANGLE_instanced_arrays unavailable');
+  if(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision===0)throw Error('highp unavailable');
+  const v=sfCompile(gl.VERTEX_SHADER,VERT),f=sfCompile(gl.FRAGMENT_SHADER,FRAG);sfProgram=gl.createProgram();gl.attachShader(sfProgram,v);gl.attachShader(sfProgram,f);gl.linkProgram(sfProgram);if(!gl.getProgramParameter(sfProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(sfProgram));gl.deleteShader(v);gl.deleteShader(f);
+  sfLoc={corner:gl.getAttribLocation(sfProgram,'corner'),particle:gl.getAttribLocation(sfProgram,'particle'),color:gl.getAttribLocation(sfProgram,'color'),size:gl.getUniformLocation(sfProgram,'size')};
+  sfQuad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,sfQuad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,-1,1,1,-1,1]),gl.STATIC_DRAW);sfBuffer=gl.createBuffer();
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();sfLost=true;});
+canvas.addEventListener('webglcontextrestored',()=>{sfInit();sfLost=false;});sfInit();
+function sfBegin(n){sfCount=0;if(sfData.length<n*7)sfData=new Float32Array(n*7);}
+function sfParticle(x,y,r,rgb,a){
+  if(a<=0||x+r+0.75<0||y+r+0.75<0||x-r-0.75>canvas.width||y-r-0.75>canvas.height)return;
+  let i=sfCount++*7;sfData[i]=x;sfData[i+1]=y;sfData[i+2]=r;sfData[i+3]=rgb[0]/255;sfData[i+4]=rgb[1]/255;sfData[i+5]=rgb[2]/255;sfData[i+6]=a;
+}
+function sfDiv(loc,n){if(sfExt)sfExt.vertexAttribDivisorANGLE(loc,n);else gl.vertexAttribDivisor(loc,n);}
+function sfRender(w,h){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);gl.disable(gl.DITHER);gl.colorMask(true,true,true,true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(sfProgram);gl.uniform2f(sfLoc.size,w,h);
+  if(sfCount){
+    gl.bindBuffer(gl.ARRAY_BUFFER,sfQuad);gl.enableVertexAttribArray(sfLoc.corner);gl.vertexAttribPointer(sfLoc.corner,2,gl.FLOAT,false,0,0);sfDiv(sfLoc.corner,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,sfBuffer);gl.bufferData(gl.ARRAY_BUFFER,sfData.subarray(0,sfCount*7),gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(sfLoc.particle);gl.vertexAttribPointer(sfLoc.particle,3,gl.FLOAT,false,28,0);sfDiv(sfLoc.particle,1);
+    gl.enableVertexAttribArray(sfLoc.color);gl.vertexAttribPointer(sfLoc.color,4,gl.FLOAT,false,28,12);sfDiv(sfLoc.color,1);
+    if(sfExt)sfExt.drawArraysInstancedANGLE(gl.TRIANGLES,0,6,sfCount);else gl.drawArraysInstanced(gl.TRIANGLES,0,6,sfCount);
+    sfDiv(sfLoc.particle,0);sfDiv(sfLoc.color,0);
+  }
+  sfStats={particles:sfCount,drawCalls:sfCount?1:0,uploadBytes:sfCount*28,cacheBytes:sfHashes.byteLength};
+}
+window.INDEX_GPU_DIAGNOSTICS=()=>({version:gl.getParameter(gl.VERSION),contextLost:sfLost||gl.isContextLost(),error:gl.getError(),stats:sfStats});
+
     window.indexDraw = function(state, hostContext){
       const w = canvas.width;
       const h = canvas.height;
@@ -215,32 +266,29 @@ function readVal(obj, key, fallback){
       const accentColorOpacity = indexColorOpacity(hostContext, "accent_color");
 
       // Reset drawing state explicitly each frame while preserving transparency.
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+      if(sfLost||gl.isContextLost())return;
 
       const maxCount = Math.floor(600 + 16600 * amount);
       const cols = Math.max(18, Math.floor(Math.sqrt(maxCount * (w / Math.max(h, 1)))));
       const rows = Math.max(18, Math.floor(maxCount / cols));
+      sfPrepare(cols*rows);
       const baseR = Math.max(0.32, minSide * 0.00308 * particleSize);
       const beats = t * (bpm / 60);
       const frontWidth = edgeWidth;
       const tailWidth = edgeWidth * (0.30 + 2.90 * trail + 1.65 * grain * trail);
 
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      sfBegin(cols*rows);
 
       for (let iy = 0; iy < rows; iy++) {
         for (let ix = 0; ix < cols; ix++) {
           const id = ix + iy * cols + 1;
           const jitterPos = 0.12 + 1.45 * grain;
-          const jx = (hash(id * 1.37) - 0.5) * jitterPos;
-          const jy = (hash(id * 2.19) - 0.5) * jitterPos;
+          const jx = (sfHash(id, 0) - 0.5) * jitterPos;
+          const jy = (sfHash(id, 1) - 0.5) * jitterPos;
           const nx = (ix + 0.5 + jx) / cols;
           const ny = (iy + 0.5 + jy) / rows;
           const m = metric(nx, ny, direction);
-          const grainWarp = (hash(id * 11.73) - 0.5) * grain * edgeWidth * 2.40;
+          const grainWarp = (sfHash(id, 2) - 0.5) * grain * edgeWidth * 2.40;
           const dist = m - progress + grainWarp;
 
           let alpha = 0;
@@ -259,29 +307,27 @@ function readVal(obj, key, fallback){
 
           const dir = directionVector(direction, nx, ny);
           const motionSpeed = 0.55 + bpm / 55;
-          const swirlX = Math.sin(beats * (0.75 + 0.55 * hash(id * 3.7)) * motionSpeed + hash(id * 4.1) * 6.283);
-          const swirlY = Math.cos(beats * (0.65 + 0.50 * hash(id * 5.3)) * motionSpeed + hash(id * 6.1) * 6.283);
+          const swirlX = Math.sin(beats * (0.75 + 0.55 * sfHash(id, 3)) * motionSpeed + sfHash(id, 4) * 6.283);
+          const swirlY = Math.cos(beats * (0.65 + 0.50 * sfHash(id, 5)) * motionSpeed + sfHash(id, 6) * 6.283);
           const active = Math.max(front, dust);
-          const scatterPx = minSide * scatter * active * (0.010 + 0.260 * hash(id * 4.9)) * (1.00 + 1.30 * grain);
-          const turbPx = minSide * turbulence * active * (0.014 + 0.120 * hash(id * 7.2)) * (1.00 + 1.55 * grain);
+          const scatterPx = minSide * scatter * active * (0.010 + 0.260 * sfHash(id, 7)) * (1.00 + 1.30 * grain);
+          const turbPx = minSide * turbulence * active * (0.014 + 0.120 * sfHash(id, 8)) * (1.00 + 1.55 * grain);
 
           const x = nx * w + dir[0] * scatterPx + swirlX * turbPx;
           const y = ny * h + dir[1] * scatterPx + swirlY * turbPx;
 
-          const grainAlpha = 0.925 + 0.15 * hash(id * 8.7);
-          const grainPulse = 1.00 + grain * 0.35 * (hash(id * 12.4) - 0.5);
+          const grainAlpha = 0.925 + 0.15 * sfHash(id, 9);
+          const grainPulse = 1.00 + grain * 0.35 * (sfHash(id, 10) - 0.5);
           const baseLocalAlpha = clamp01(alpha * grainAlpha * grainPulse);
-          const colorMix = clamp01(front * 0.58 + grain * 0.95 * hash(id * 6.13));
+          const colorMix = clamp01(front * 0.58 + grain * 0.95 * sfHash(id, 11));
           const mixed = mixRgbWithOpacity(particleRgb, accentRgb, colorMix, particleColorOpacity, accentColorOpacity);
           const localAlpha = baseLocalAlpha * mixed.alphaScale;
-          const r = baseR * (0.975 + 0.05 * hash(id * 9.3));
+          const r = baseR * (0.975 + 0.05 * sfHash(id, 12));
 
-          ctx.fillStyle = rgba(mixed.rgb, localAlpha);
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          sfParticle(x,y,r,mixed.rgb,localAlpha);
         }
       }
+      sfRender(w,h);
     };
   
 // Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.

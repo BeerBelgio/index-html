@@ -94,8 +94,8 @@
     },
     {
       "toolId": "IDX-002",
-      "version": "v1.7",
-      "fileSha256": "4f598439b97db800672d6d172552f62f0beb070354c717f17c7381200dd6baa2",
+      "version": "v1.8",
+      "fileSha256": "fad6078866418996ebeb1ddd1896c63d42e088b61fb523c1646ad35e684dc2c1",
       "copy": {
         "short": "Cassini-like shapes, two cores and a whole lot of membrane-like layers.",
         "about": "Builds filled orbital slices from Cassini-oval / lemniscate-like fields. It creates something between nested loops, stretched orbits and more unstable warped orbital structures.",
@@ -598,8 +598,8 @@
     },
     {
       "toolId": "IDX-008",
-      "version": "v1.7",
-      "fileSha256": "293b47f87d9cfca6071eb7dc0f3e4eea7f93db8fbab161b34638107ca3ce8fe4",
+      "version": "v1.8",
+      "fileSha256": "d52e25b5fe3fa8d5b9a8da76bb1a7266016df1d526a224f1e3e3b89a8f365db1",
       "copy": {
         "short": "A flow of particles in basic shapes, ready to be unleashed.",
         "about": "Generates a dense moving particle front with directional progression, independently scalable particles, scatter, turbulence, trailing dust and grain.",
@@ -688,8 +688,8 @@
     },
     {
       "toolId": "IDX-009",
-      "version": "v1.4",
-      "fileSha256": "9ca8c84d55bb9fe824c96501df0c7812d51e492fa4f7e757963cd4e30bb23d32",
+      "version": "v1.5",
+      "fileSha256": "42e20768fe0d64c38b9431024635f14988f4c93a740cebb3f60ab85d093686e8",
       "copy": {
         "short": "Not like a pirate map, but if you look hard enough, maybe you'll find a treasure here too.",
         "about": "Generates animated topographic contour lines from a procedural scalar field. Several field families can produce soft terrain, ridges, rings, waves and warped contours. Slide Height Shift slowly to make contours appear and disappear, or keep the terrain still and change only the highlighted levels. The lines can work as a fine transparent overlay.",
@@ -776,8 +776,8 @@
     },
     {
       "toolId": "IDX-010",
-      "version": "v1.11",
-      "fileSha256": "3e1180aba7cb7c3dbe81b11d7de9aa513f6a99a2f290bb92e5cf4278715a96b7",
+      "version": "v1.12",
+      "fileSha256": "c29bf7321efea4375ce578aa7a0319a81968e218be69476ce81e29b7c398cbf4",
       "copy": {
         "short": "High-school fluid dynamics, but fun.",
         "about": "Uses the Topographic procedural field as a filled-mask engine: ranked contour bands are progressively activated, with independent BG opacity and color.",
@@ -946,8 +946,8 @@
     },
     {
       "toolId": "IDX-012",
-      "version": "v1.0",
-      "fileSha256": "1bf1796ab829b404f7f71bfac646cce3010902f6f428c0fd5024b78d44ac6ee1",
+      "version": "v1.1",
+      "fileSha256": "976eba85967e16f83cdc4fb5499ec027e3d3db36319832be8f0c8d3112bb2977",
       "copy": {
         "short": "\"Flowers are blooming everywhere\"",
         "about": "Generates a layered radial system of dashed trajectories that behaves like a synthetic flowerish shape.",
@@ -1046,8 +1046,8 @@
     },
     {
       "toolId": "IDX-013",
-      "version": "v1.0",
-      "fileSha256": "0f922ae0e30b415fc1b99a0f559ee72c2a1684631a4eb70a7650576f35a2f869",
+      "version": "v1.1",
+      "fileSha256": "cadbc3cee8a27a6406a2ebd2efb3e8478f9f69ac577234927c865a22a8e987e6",
       "copy": {
         "short": "A [syn] approach to Joy Division",
         "about": "Generates a repeated interlocking line field built from synchronized rows. Row count, spacing, tooth geometry and stagger define the base system, while bipolar Warp and Ripple engines can reinforce, counter or aggressively cross-couple through three vector modes.",
@@ -1148,8 +1148,8 @@
     },
     {
       "toolId": "IDX-014",
-      "version": "v1.0",
-      "fileSha256": "6e2e1e017075bdb0062837b41a8c4d8dad17594918a3ed7278dfa55cc887f592",
+      "version": "v1.1",
+      "fileSha256": "697dbe4664a5a266cc8351b1e0c91b951c06eaaf05db6e7802ae17c3bcee1535",
       "copy": {
         "short": "Angel hair is a type of pasta. I loved it as a child.",
         "about": "Generates a colony of line filaments traced through a multi-scale vector field. Four structural modes reorganize the whole system, while Bundle groups strands into shared cohorts and Curl, Twist and DNA Maker push them from smooth streams toward dense fibrous or rope-like forms.",
@@ -1450,8 +1450,8 @@
     },
     {
       "toolId": "IDX-017",
-      "version": "v1.0",
-      "fileSha256": "08423e3852d11a2e309306b042f47a6e304abb42af44e4e11112f1d0d9fcced6",
+      "version": "v1.1",
+      "fileSha256": "8dbf573b638261cb2091e0175779a544062fa7880e67f09bc15e272adfee3e9f",
       "copy": {
         "short": "I've loved them for as long as I can remember; there's something sloth-like and peaceful about them.",
         "about": "Generates a bounded population of morphing zero-gravity blobs. Viscosity and Wandering shape their motion; Merge moves same-color families from separation toward shared liquid masses; Turbulence warps the field; up to three controllable color groups interact and create mixed-color zones only where different blobs genuinely overlap.",
@@ -1544,8 +1544,8 @@
     },
     {
       "toolId": "IDX-018",
-      "version": "v1.0",
-      "fileSha256": "01aa0a0d6cb38d5c509b28ba32ce257f333f079ab72ef5750b78ffec06df12fc",
+      "version": "v1.1",
+      "fileSha256": "f5b3ac34c55788a85ca4bd43c00d0db3aef9c5b275e299e4ece531002fa4afb4",
       "copy": {
         "short": "Imagine seeing an electrostatic energy field in a couple of colors, maybe across a couple of materials too.",
         "about": "Generates a field of animated trajectories driven by four structural modes. Lines respond to vector flow, local wave warp and attract/repel poles; increasing Pole Count disperses those deformation centres across the canvas and weakens their individual pull, while Spread lets paths peel away from the shared field.",
@@ -1644,8 +1644,8 @@
     },
     {
       "toolId": "IDX-019",
-      "version": "v1.0",
-      "fileSha256": "d0d9524178c43fab50a4d1847ac65451429fff1e94ab8e522783e4d078d39b07",
+      "version": "v1.1",
+      "fileSha256": "f70d661c615ae492cc69449821d3ec2d0c5c140f2b110805dc414de2a3133516",
       "copy": {
         "short": "The first time I tried it, it just looked like Homer Simpson's two lonely hairs.",
         "about": "Builds a repeated family from one source curve then transforms each copy through spacing, displacement, phase offset, scale, rotation, warp and travelling propagation.",
@@ -1738,8 +1738,8 @@
     },
     {
       "toolId": "IDX-020",
-      "version": "v1.0",
-      "fileSha256": "34aaeb19f3e9012802e7829b925b15e3c5e04f6e817734010f63ff878bc8a91a",
+      "version": "v1.1",
+      "fileSha256": "6741000487876c1bab371eaa6b8253d63590e05a912dd3971fd9fa6dd9425937",
       "copy": {
         "short": "They do seem like sticky plants, but they were actually a branching coral system.",
         "about": "Generates a family of coral-like line structures that branch, fork and build ribbed fan patterns across the canvas. The system can grow inward from each edge or appear at random in-canvas origins, shifting between tidy formations and more irregular, asymmetrical growth.",

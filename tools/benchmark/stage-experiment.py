@@ -11,34 +11,6 @@ def read(root,name):
  parts=PurePosixPath(name).parts;check(parts and not name.startswith('/') and '..' not in parts,'Unsafe path')
  for k in parts:p=p/k;check(not p.is_symlink(),'Symlink not supported')
  check(p.is_file(),'Missing '+name);return p.read_bytes()
-def reverse_bg_html(data):
- new="<script src=\"assets/js/playground-background.js?v=bg001\"></script>\n<script src=\"assets/js/playground.js?v=bg001\"></script>".encode('utf-8');old="<script src=\"assets/js/playground.js?v=fx-int03\"></script>".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
- data=data.replace(new,old,1)
- new=" <div class=\"pg-bg-row\"><span class=\"pg-bg-label\">BACKGROUND</span><button type=\"button\" class=\"pg-bg-toggle\" id=\"pg-bg-toggle\" aria-label=\"Background\" aria-pressed=\"false\" aria-expanded=\"false\" aria-controls=\"pg-bg-controls\">OFF</button><div class=\"pg-bg-controls\" id=\"pg-bg-controls\" hidden><label for=\"pg-bg-color\" class=\"pg-micro\">COLOR</label><input id=\"pg-bg-color\" type=\"color\" value=\"#000000\"><output id=\"pg-bg-value\" for=\"pg-bg-color\">#000000</output></div><span class=\"pg-bg-hint\">BASE / OUTSIDE THE 5 LAYERS</span></div>\n <div class=\"pg-layer-grid\" id=\"pg-layers\" aria-label=\"Five independent visual layers\"></div>".encode('utf-8');old=" <div class=\"pg-layer-grid\" id=\"pg-layers\" aria-label=\"Five independent visual layers\"></div>".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
- data=data.replace(new,old,1)
- new="<link rel=\"stylesheet\" href=\"assets/css/playground.css?v=fx-int03\">\n<link rel=\"stylesheet\" href=\"assets/css/playground-bg.css?v=bg001\">".encode('utf-8');old="<link rel=\"stylesheet\" href=\"assets/css/playground.css?v=fx-int03\">".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_html)')
- data=data.replace(new,old,1)
- return data
-def reverse_bg_host(data):
- new="gpuLab.render(background.stack(layers),canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});".encode('utf-8');old="gpuLab.render(layers,canvasW,canvasH,{running,time:clock,frameId:gpuFrameId});".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
- data=data.replace(new,old,1)
- new="ctx.clearRect(0,0,canvasW,canvasH);\n background.fill(ctx,canvasW,canvasH);\n for(const l of layers)".encode('utf-8');old="ctx.clearRect(0,0,canvasW,canvasH);\n for(const l of layers)".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
- data=data.replace(new,old,1)
- new="function placeholder(){const any=background.enabled||visibleReady();".encode('utf-8');old="function placeholder(){const any=visibleReady();".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
- data=data.replace(new,old,1)
- new="if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);if(background.enabled&&!running)paint();}".encode('utf-8');old="if(message.startsWith('WebGL2 context restored:')){info(message);log('GPU '+message);}".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
- data=data.replace(new,old,1)
- new="const stagedImports=new Map();\nconst background=window.IndexPlaygroundBackground.create({toggle:$('pg-bg-toggle'),picker:$('pg-bg-color'),controls:$('pg-bg-controls'),output:$('pg-bg-value'),onChange:()=>{dirty=true;placeholder();if(!running||!visibleReady())paint();}});".encode('utf-8');old="const stagedImports=new Map();".encode('utf-8')
- check(data.count(new)==1,'Unexpected BG delta (reverse_bg_host)')
- data=data.replace(new,old,1)
- return data
 def stage(source,dest,tool_id,variant):
  check(not dest.exists() and not dest.is_symlink() and source!=dest and source not in dest.parents,'Fresh destination outside source required')
  def git(*args):return subprocess.check_output(['git','-C',str(source),*args])
@@ -54,49 +26,20 @@ def stage(source,dest,tool_id,variant):
  check(relay not in serial['files'] and relay not in pin['files'],'Unexpected active DES relay pin')
  # Match IndexGlobalProtocol.canonical over the files map (not the JSON file bytes).
  check(sha(json.dumps(pins['files'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf-8'))==serial['globalPinSha256'],'Serial/global provenance mismatch')
- excluded=('tool.html','assets/js/tool-page.js','index.html','about.html','README.md','CHANGELOG.md','docs/ROADMAP.md',relay)
- for manifest in ({k:v for k,v in pins['files'].items() if k not in excluded},serial['files'],pin['files']):
-  for name,digest in manifest.items():
-   actual=read(source,name)
-   if name=='playground.html' and sha(actual)!=digest and 'labs/benchmark/site-nav.css' in pin['files']:
-    # Only the exact navigation-only delta may differ from the historical Playground shell.
-    # Restore only the exact live dual-FX entrypoint and stylesheet delta.
-    dual_script=b'<script src="assets/js/playground-dual-fx.js?v=dual002"></script>'
-    dual_css=b'<link rel="stylesheet" href="assets/css/playground-dual-fx.css?v=dual002">\n'
-    if dual_script in actual or dual_css in actual:
-     check(actual.count(dual_script)==1 and actual.count(dual_css)==1,'Unexpected dual-FX shell delta')
-     actual=actual.replace(dual_script,b'<script src="assets/js/playground.js?v=bg001"></script>',1).replace(dual_css,b'',1)
-    if b'id="pg-bg-toggle"' in actual:actual=reverse_bg_html(actual)
-    link=b'<a href="playground.html" aria-current="page">PLAYGROUND</a><a href="labs/benchmark/">BENCHMARK</a>'
-    css=b'<link rel="stylesheet" href="labs/benchmark/site-nav.css">\n'
-    check(actual.count(link)==1 and actual.count(css)==1,'Unexpected Playground navigation delta')
-    restored=actual.replace(link,b'<a href="playground.html" aria-current="page">PLAYGROUND</a>',1).replace(css,b'',1)
-    # The platform version is not a creative or acquisition change; reverse only the exact meta delta.
-    old_meta=b'name="index-html-build" content="0.22.1"'
-    current_meta=re.findall(rb'name="index-html-build" content="[0-9]+\.[0-9]+\.[0-9]+"',restored)
-    check(len(current_meta)==1,'Unexpected Playground build metadata')
-    restored=restored.replace(current_meta[0],old_meta,1)
-    check(sha(restored)==digest,'Pin mismatch '+name)
-   elif name=='assets/js/playground.js' and sha(actual)!=digest:
-    check(sha(reverse_bg_host(actual))==digest,'Pin mismatch '+name)
-   elif name=='assets/js/home-page.js' and sha(actual)!=digest:
-    # Reverse only the three exact presentation adapter edits. The acquisition pin is unchanged.
-    edits=(
-     (b'  let heroPreview = null;\n  let editorial = {view: t => t};',b'  let heroPreview = null;'),
-     (b"\x24{escapeHtml(editorial.view(tool).copy?.short || '')}",b"\x24{escapeHtml(tool.copy?.short || '')}"),
-     (b'      const data = await window.IndexCatalogues.load();\n      editorial = await window.IndexEditorial.load(data.tools);',b'      const data = await window.IndexCatalogues.load();'),
-    )
-    restored=actual
-    for new,old in edits:
-     check(restored.count(new)==1,'Unexpected homepage editorial delta')
-     restored=restored.replace(new,old,1)
-    check(sha(restored)==digest,'Pin mismatch '+name)
-   elif name=='assets/js/download-all.js' and sha(actual)!=digest:
-    # Reverse exactly the site-build packaging adapter, not arbitrary executable changes.
-    adapter="    // Site build metadata is independent of the byte-pinned reference catalogue.\n    const platformBuild = globalThis.document?.querySelector('meta[name=\"index-html-build\"]')?.content;\n    if (/^\\d+\\.\\d+\\.\\d+$/.test(platformBuild || '')) catalogue.project = {...catalogue.project, releaseBuild: platformBuild};\n"
-    adapter=adapter.encode('utf-8');check(actual.count(adapter)==1 and sha(actual.replace(adapter,b'',1))==digest,'Pin mismatch '+name)
-   else:check(sha(actual)==digest,'Pin mismatch '+name)
- tools=[t for cat in ('data/tools.json','data/fx.json') for t in json.loads(read(source,cat))['tools']];t=next((x for x in tools if x['toolId']==tool_id),None);check(t,'Unknown tool ID');original=t['file'];old=sha(read(source,original));check(old==pins['files'][original],'Original revision mismatch')
+ current=json.loads(read(source,'labs/benchmark/acquisition.json'))
+ check(current['schema']=='index-current-acquisition/1' and current['baseline']==pins['baseline'],'Current acquisition pin mismatch')
+ check(current['historicalGlobalPinSha256']==sha(read(source,'labs/global-performance/provenance.json')) and current['historicalSerialPinSha256']==sha(read(source,'labs/serial-fx/provenance.json')),'Historical provenance mismatch')
+ check(pin['files'].get('labs/benchmark/acquisition.json')==sha(read(source,'labs/benchmark/acquisition.json')),'Unpinned current acquisition')
+ for manifest in (current['files'],serial['files'],pin['files']):
+  for name,digest in manifest.items():check(sha(read(source,name))==digest,'Pin mismatch '+name)
+ # Require exact active acquisition dependencies and unchanged historical measurement kernels.
+ cats=[json.loads(read(source,cat))['tools'] for cat in ('data/tools.json','data/fx.json')]
+ kernels={'assets/js/playground-webgl2-lab.js','assets/js/playground-import-preflight.js','assets/js/index-numeric-controls.js','assets/js/index-fx-preview.js','labs/fx-qa-core.js','labs/fx-benchmark-core.js','labs/global-performance/fixture.png'}
+ kernels.update(k for k in pins['files'] if k.startswith('labs/global-performance/') and not k.endswith('/provenance.json'))
+ expected={'data/tools.json','data/fx.json'}|kernels|{t['file'] for cat in cats for t in cat}
+ check(set(current['files'])==expected and all(current['files'][k]==pins['files'][k] for k in kernels),'Unreviewed acquisition dependencies')
+ identities=json.loads(read(source,'performance/current-tools.json'))['tools'];expected_ids=[{'id':t['toolId'],'version':t['version'],'sha256':current['files'][t['file']]} for cat in cats for t in cat];check(identities==expected_ids,'Current tool identities mismatch')
+ tools=[t for cat in ('data/tools.json','data/fx.json') for t in json.loads(read(source,cat))['tools']];t=next((x for x in tools if x['toolId']==tool_id),None);check(t,'Unknown tool ID');original=t['file'];old=sha(read(source,original));check(old==current['files'][original],'Original revision mismatch')
  if variant is None:b=read(source,original)+b'\n<!-- INDEX Benchmark identity probe: no intended behavior change -->\n'
  else:check(variant.suffix.lower()=='.html' and variant.is_file() and not variant.is_symlink(),'Trusted regular HTML required');b=variant.read_bytes()
  h=sha(b);check(h!=old,'Variant identical to original');version=t['version']

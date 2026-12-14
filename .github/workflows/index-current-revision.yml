@@ -1,0 +1,60 @@
+name: INDEX Current Revision gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: index-current-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  current-revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate offline gates
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          for f in labs/benchmark/*.js; do node --check "$f"; done
+          for f in tools/benchmark/*.test.cjs; do node "$f"; done
+          node tests/editorial-integration.test.cjs
+          node tests/preflight-compatibility.mjs
+          node tests/index-fx-catalogue.mjs
+          test ! -e labs/benchmark/variant.json
+          test ! -e .github/workflows/signal-des-growth.yml
+          git diff --exit-code
+      - name: Isolated current A/B staging
+        run: python3 tools/benchmark/stage-experiment.py --source "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/index-ab" --tool openmosh-grain --identity-probe
+      - name: Chromium integration (software only)
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8779 --bind 127.0.0.1 >"$RUNNER_TEMP/index-http.log" 2>&1 &
+          main=$!
+          python3 -m http.server 8781 --bind 127.0.0.1 --directory "$RUNNER_TEMP/index-ab" >"$RUNNER_TEMP/index-ab-http.log" 2>&1 &
+          ab=$!
+          trap 'kill "$main" "$ab" 2>/dev/null || true' EXIT
+          sleep 1
+          if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
+          for fixture in benchmark-integration index-generator-library-smoke playground-background playground-dual-fx; do
+            node tests/run-browser-smoke.mjs "http://127.0.0.1:8779/tests/$fixture.html" "$RUNNER_TEMP/index-$fixture.html" "$browser"
+          done
+          node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab.html" "$browser"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-current-revision-gate
+          path: |
+            ${{ runner.temp }}/index-*.html
+            ${{ runner.temp }}/index-*.log
+          retention-days: 7

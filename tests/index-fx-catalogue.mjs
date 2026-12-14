@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const generators=JSON.parse(fs.readFileSync('data/tools.json','utf8')), fx=JSON.parse(fs.readFileSync('data/fx.json','utf8'));
 assert.equal(generators.tools.length,20);assert.equal(fx.tools.length,38);
-assert.equal(generators.project.releaseBuild,'0.22.1');
+assert.equal(generators.project.releaseBuild,'0.26.0');
 for(const field of ['slug','toolId'])assert.equal(new Set([...generators.tools,...fx.tools].map(t=>t[field])).size,58);
 let history=0,multipass=0;
 for(const t of fx.tools){
@@ -17,5 +17,5 @@ for(const t of fx.tools){
 }
 assert.equal(history,5);assert.equal(multipass,1);
 const source=fx.project.sourceCommit;
-assert.equal(execFileSync('git',['diff','--name-only',source,'HEAD','--','openmosh-fx','data/tools.json',...generators.tools.map(t=>t.file)],{encoding:'utf8'}).trim(),'');
-console.log('PASS 20+38 catalogue identity, technical metadata, licenses, and unchanged upstream/generator files');
+assert.equal(execFileSync('git',['diff','--name-only',source,'HEAD','--','openmosh-fx'],{encoding:'utf8'}).trim(),'');
+const pin=JSON.parse(fs.readFileSync('labs/benchmark/acquisition.json'));const {createHash}=await import('node:crypto');for(const t of [...generators.tools,...fx.tools])assert.equal(createHash('sha256').update(fs.readFileSync(t.file)).digest('hex'),pin.files[t.file]);console.log('PASS 20+38 catalogue identity, technical metadata, licenses, unchanged upstream FX and current pinned generator files');

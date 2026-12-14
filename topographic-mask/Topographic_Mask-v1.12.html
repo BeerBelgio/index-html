@@ -1,0 +1,279 @@
+<!--
+INDEX HTML — IDX-010
+Topographic Mask v1.12
+
+High-school fluid dynamics, but fun.
+
+Creative code for visual systems.
+Created by BeerBelgio
+https://beerbelgio.github.io/
+
+License: PolyForm Noncommercial 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://beerbelgio.github.io/
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topographic Mask v1.12</title>
+  <style>
+    html, body { margin: 0; background: #111; overflow: hidden; height: 100%; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { display: block; background: transparent; }
+  </style>
+</head>
+<body>
+<canvas id="sketch-canvas"></canvas>
+<script>
+// INDEX native contract v1.0 RC — canonical manifest; Sketch mirror generated from this source.
+window.INDEX_TOOL = {
+  role: "generator",
+  toolId: "IDX-010",
+  capabilities: {
+    requires: { renderer: "webgl1", visualInput: "none", audioInput: "none" },
+    supports: { colorOpacity: true }
+  },
+  schemaVersion: 1,
+  name: "Topographic Mask v1.12",
+  params: [
+    { key: "mode",         label: "Mode",         min: 0,   max: 5,   step: 1, default: 0  },
+    { key: "seed",         label: "Seed",         min: 0,   max: 100, step: 1, default: 13 },
+    { key: "levels",       label: "Levels",       min: 2,   max: 40,  step: 1, default: 18 },
+    { key: "scale",        label: "Scale",        min: 0,   max: 100, step: 1, default: 42 },
+    { key: "ruggedness",   label: "Warp",         min: 0,   max: 100, step: 1, default: 34 },
+    { key: "height_shift", label: "Band Shift",   min: 0,   max: 100, step: 1, default: 0  },
+    { key: "drift",        label: "Drift",        min: 0,   max: 100, step: 1, default: 18 },
+    { key: "mask_fill",    label: "Mask Fill",    min: 0,   max: 100, step: 1, default: 34 },
+    { key: "bg_opacity",  label: "BG Opacity",  min: 0,   max: 100, step: 1, default: 100 }
+  ],
+  colors: [
+    { key: "fill_color", label: "Fill Color", default: "#EC6B2D" },
+    { key: "bg_color",   label: "BG Color",   default: "#1C1713" }
+  ],
+  audio: ["mode", "seed", "levels", "scale", "ruggedness", "height_shift", "drift", "mask_fill"]
+};
+
+// Sketch-compatible literal manifest — generated mirror; do not edit independently.
+window.SKETCH_TOOL = {
+  schemaVersion: 1,
+  name: "Topographic Mask v1.12",
+  params: [
+    { key: "mode",         label: "Mode",         min: 0,   max: 5,   step: 1, default: 0  },
+    { key: "seed",         label: "Seed",         min: 0,   max: 100, step: 1, default: 13 },
+    { key: "levels",       label: "Levels",       min: 2,   max: 40,  step: 1, default: 18 },
+    { key: "scale",        label: "Scale",        min: 0,   max: 100, step: 1, default: 42 },
+    { key: "ruggedness",   label: "Warp",         min: 0,   max: 100, step: 1, default: 34 },
+    { key: "height_shift", label: "Band Shift",   min: 0,   max: 100, step: 1, default: 0  },
+    { key: "drift",        label: "Drift",        min: 0,   max: 100, step: 1, default: 18 },
+    { key: "mask_fill",    label: "Mask Fill",    min: 0,   max: 100, step: 1, default: 34 },
+    { key: "bg_opacity",  label: "BG Opacity",  min: 0,   max: 100, step: 1, default: 100 }
+  ],
+  colors: [
+    { key: "fill_color", label: "Fill Color", default: "#EC6B2D" },
+    { key: "bg_color",   label: "BG Color",   default: "#1C1713" }
+  ],
+  audio: ["mode", "seed", "levels", "scale", "ruggedness", "height_shift", "drift", "mask_fill"]
+};
+
+const canvas = document.getElementById('sketch-canvas');
+// OPT-010 / Full GPU. One full-screen triangle; no geometry mesh or stencil.
+function createContinuousGPU(canvas){
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
+  if(!gl)throw Error('OPT010 requires webgl');
+  let program,buffer,texture,pos,loc,lost=false,stats={},lastTable='';
+  const table=new Uint8Array(160);
+  function compile(kind,source){const s=gl.createShader(kind);if(!s)throw Error('Shader allocation');gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(e);}return s;}
+  function init(){
+    if(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision===0)throw Error('Fragment highp required');
+    if(!gl.getExtension('OES_standard_derivatives'))throw Error('OES_standard_derivatives required');
+    const vs=compile(gl.VERTEX_SHADER,"attribute vec2 a_pos; void main(){gl_Position=vec4(a_pos,0.0,1.0);}");
+    let fs;
+    try{fs=compile(gl.FRAGMENT_SHADER,"#extension GL_OES_standard_derivatives : require\nprecision highp float;\nuniform vec2 u_size;\nuniform int u_mode;\nuniform float u_seed,u_scale,u_rough,u_phase,u_shift,u_levels,u_active;\nuniform vec4 u_inside,u_outside;\nuniform sampler2D u_bands;\nfloat fieldValue(float nx, float ny, int mode, float seed, float scale, float rough, float driftTime) {\n  float x = (nx - 0.5) * scale;\n  float y = (ny - 0.5) * scale;\n  float s = seed * 0.173;\n  float tt = driftTime;\n  float v = 0.0;\n\n  if (mode == 0) {\n    v = 0.52 * sin(x * 1.65 + s + tt * 0.37)\n      + 0.42 * cos(y * 1.92 - s * 0.7 + tt * 0.29)\n      + 0.30 * sin((x + y) * 1.13 + s * 1.4 - tt * 0.21);\n  } else if (mode == 1) {\n    float ridge = abs((nx - 0.5) * 3.4 + 0.32 * sin(y * 1.6 + s));\n    v = 0.88 * (1.0 - ridge)\n      + 0.32 * sin(y * 2.4 + s + tt * 0.24)\n      - 0.24 * cos(x * 2.2 - s);\n  } else if (mode == 2) {\n    float r = sqrt(x*x + y*y);\n    v = 0.72 * sin(r * 3.25 - s + tt * 0.46)\n      + 0.25 * sin(x * 2.1 + s * 0.5)\n      + 0.21 * cos(y * 2.3 - s * 0.4);\n  } else if (mode == 3) {\n    v = 0.78 * sin((y + 0.28 * sin(x * 1.35 + s)) * 2.85 + tt * 0.32)\n      + 0.28 * sin((x - y) * 1.6 - s);\n  } else if (mode == 4) {\n    float px = x + 0.65 * sin(y * 1.3 + s + tt * 0.18);\n    float py = y + 0.55 * cos(x * 1.1 - s * 0.4 - tt * 0.23);\n    v = 0.58 * sin(px * 1.55)\n      + 0.48 * cos(py * 1.66)\n      + 0.25 * sin((px * 0.7 + py * 1.1) * 2.0 + s);\n  } else {\n    float r = sqrt(x*x + y*y);\n    float a = (x == 0.0 && y == 0.0 ? 0.0 : atan(y, x));\n    v = 0.55 * sin(r * 2.2 + tt * 0.38)\n      + 0.36 * cos(a * 5.0 - s)\n      + 0.25 * sin((x - y) * 1.75 + s * 0.8);\n  }\n\n  float detail = rough * (\n    0.22 * sin(x * 3.7 - y * 2.2 + s * 1.4 + tt * 0.51)\n    + 0.18 * cos(y * 4.1 + x * 1.7 - s * 0.9 - tt * 0.34)\n    + 0.12 * sin((x + y) * 5.0 + s * 1.9)\n  );\n  return clamp(v + detail, -1.2, 1.2);\n}\n\n// R: active (0 or 255), G: number of active bands strictly before this one (0..40).\nvec2 band(float q){\n  float b=mod(q,u_levels);\n  vec4 t=texture2D(u_bands,vec2((b+0.5)/40.0,0.5));\n  return vec2(t.r,floor(t.g*255.0+0.5));\n}\nfloat integral(float q){\n  float k=floor(q); vec2 b=band(k);\n  return floor(k/u_levels)*u_active+b.y+fract(q)*b.x;\n}\nvoid main(){\n  vec2 p=vec2(gl_FragCoord.x/u_size.x,1.0-gl_FragCoord.y/u_size.y);\n  float q=(clamp((fieldValue(p.x,p.y,u_mode,u_seed,u_scale,u_rough,u_phase)+1.2)/2.4,0.0,1.0)+u_shift)*u_levels;\n  // Estimate pixel footprint in band space. Integrate the periodic binary mask\n  // over that footprint: handles adjacent active bands without internal seams.\n  float span=fwidth(q);\n  float coverage;\n  if(u_active<=0.0) coverage=0.0;\n  else if(u_active>=u_levels) coverage=1.0;\n  else if(span<0.00001){\n    coverage=band(floor(q)).x;\n    // Closed interval semantics for clamped plateaus exactly on a band edge.\n    if(abs(q-floor(q+0.5))<0.00001) coverage=max(coverage,band(floor(q+0.5)-1.0).x);\n  }else coverage=clamp((integral(q+0.5*span)-integral(q-0.5*span))/span,0.0,1.0);\n  gl_FragColor=mix(u_outside,u_inside,coverage);\n}\n");program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}finally{gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
+    loc={};for(const key of ['size','mode','seed','scale','rough','phase','shift','levels','active','inside','outside','bands']){loc[key]=gl.getUniformLocation(program,'u_'+key);if(loc[key]===null)throw Error('Missing uniform '+key);}
+    pos=gl.getAttribLocation(program,'a_pos');if(pos<0)throw Error('Missing position');
+    buffer=gl.createBuffer();texture=gl.createTexture();if(!buffer||!texture)throw Error('Resource allocation');
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,40,1,0,gl.RGBA,gl.UNSIGNED_BYTE,table);
+    lastTable='';if(gl.getError()!==gl.NO_ERROR)throw Error('GPU initialization failed');
+  }
+  init();canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
+  canvas.addEventListener('webglcontextrestored',()=>{lost=true;init();lost=false;});
+  const premul=(rgb,a)=>[rgb[0]*a/255,rgb[1]*a/255,rgb[2]*a/255,a];
+  const api={available:()=>!lost&&!gl.isContextLost(),draw(p){
+    if(!this.available())return;
+    gl.viewport(0,0,canvas.width,canvas.height);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.disable(gl.STENCIL_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.DITHER);gl.colorMask(true,true,true,true);
+    gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+    const key=p.levels+'|'+p.seed+'|'+p.active;
+    let uploaded=0;
+    if(key!==lastTable){const ranks=bandRanks(p.levels,p.seed);let count=0;table.fill(0);for(let i=0;i<p.levels;i++){const active=ranks[i]<p.active;table[i*4]=active?255:0;table[i*4+1]=count;table[i*4+3]=255;if(active)count++;}gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,40,1,gl.RGBA,gl.UNSIGNED_BYTE,table);lastTable=key;uploaded=table.byteLength;}
+    const bg=premul(p.bgRgb,p.split&&p.bgAlpha<=0.000001?0:p.bgAlpha),fg=premul(p.fillRgb,p.split&&p.fillAlpha<=0.000001?0:p.fillAlpha);
+    const inside=p.split?fg:fg.map((v,i)=>v+bg[i]*(1-fg[3]));
+    gl.uniform2f(loc.size,canvas.width,canvas.height);gl.uniform1i(loc.mode,p.mode);gl.uniform1i(loc.bands,0);
+    for(const k of ['seed','scale','rough','phase','shift','levels','active'])gl.uniform1f(loc[k],p[k]);
+    gl.uniform4fv(loc.inside,inside);gl.uniform4fv(loc.outside,bg);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(pos);
+    stats={drawCalls:1,meshUploadBytes:0,bandUploadBytes:uploaded,activeBands:p.active,levels:p.levels};
+  }};
+  window.INDEX_GPU_DIAGNOSTICS=()=>{const debug=gl.getExtension('WEBGL_debug_renderer_info');return {renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),version:gl.getParameter(gl.VERSION),shadingLanguage:gl.getParameter(gl.SHADING_LANGUAGE_VERSION),samples:gl.getParameter(gl.SAMPLES),contextAttributes:gl.getContextAttributes(),contextLost:gl.isContextLost(),error:gl.getError(),stats:{...stats}};};
+  return api;
+}
+const ctx=createContinuousGPU(canvas);
+
+let driftPhase = 0;
+let lastStateTime = null;
+let smoothedDrift = 0;
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function clamp01(v){ return clamp(v,0,1); }
+function lerp(a,b,t){ return a + (b-a) * t; }
+function fract(v){ return v - Math.floor(v); }
+const toolDefaults = Object.create(null);
+for (const item of window.INDEX_TOOL.params.concat(window.INDEX_TOOL.colors)) {
+  toolDefaults[item.key] = item.default;
+}
+function readVal(obj, key, fallback){
+  if (Object.prototype.hasOwnProperty.call(toolDefaults, key)) fallback = toolDefaults[key];
+  const value = (obj && Object.prototype.hasOwnProperty.call(obj, key)) ? obj[key] : undefined;
+  if (value === undefined || value === null) return fallback;
+  if (typeof fallback === 'number') {
+    if (typeof value !== 'number' && typeof value !== 'string') return fallback;
+    if (typeof value === 'string' && value.trim() === '') return fallback;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : fallback;
+  }
+  if (typeof fallback === 'string' && fallback.charAt(0) === '#') {
+    return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  }
+  return value;
+}
+function hexToRgb(hex){
+  const h = typeof hex === 'string' && hex.charAt(0) === '#' ? hex.slice(1) : '';
+  if (h.length !== 6) return [255,255,255];
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function rgba(rgb,a){ return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'; }
+function indexColorOpacity(hostContext, key){
+  if (!hostContext || !hostContext.colorOpacity) return 1;
+  const value = Number(hostContext.colorOpacity[key]);
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 1;
+}
+
+function hash01(n) { return fract(Math.sin(n * 12.9898 + 78.233) * 43758.5453123); }
+
+
+function advanceDriftPhase(stateTime, targetDrift) {
+  const t = Number.isFinite(stateTime) ? stateTime : 0;
+  if (lastStateTime === null || t < lastStateTime || t - lastStateTime > 0.5) {
+    lastStateTime = t;
+    smoothedDrift = targetDrift;
+    return driftPhase;
+  }
+
+  const dt = clamp(t - lastStateTime, 0, 0.1);
+  lastStateTime = t;
+
+  // Drift changes speed, never absolute phase: no jumps when mapped/modulated.
+  const smoothing = 1 - Math.exp(-dt * 10.0);
+  smoothedDrift = lerp(smoothedDrift, targetDrift, smoothing);
+  driftPhase += dt * smoothedDrift * 2.4;
+  return driftPhase;
+}
+
+function bandRanks(levels, seed) {
+  const items = [];
+  for (let i = 0; i < levels; i++) items.push({ i, k: hash01(seed * 17.13 + (i + 1) * 9.27) });
+  items.sort((a, b) => a.k - b.k);
+  const rank = new Array(levels);
+  for (let r = 0; r < items.length; r++) rank[items[r].i] = r;
+  return rank;
+}
+
+window.indexResize = function(width, height){
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+};
+
+window.indexDraw = function(state, hostContext){
+  const w = canvas.width;
+  const h = canvas.height;
+  if (w < 2 || h < 2 || !ctx.available()) return;
+
+  const mode = Math.round(clamp(readVal(state, 'mode', 0), 0, 5));
+  const seed = readVal(state, 'seed', 13);
+  const levels = Math.round(clamp(readVal(state, 'levels', 18), 2, 40));
+  const scaleNorm = clamp01(readVal(state, 'scale', 42) / 100);
+  const rough = clamp01(readVal(state, 'ruggedness', 34) / 100);
+  const heightShift = clamp01(readVal(state, 'height_shift', 0) / 100);
+  const drift = clamp01(readVal(state, 'drift', 18) / 100);
+  const maskFill = clamp01(readVal(state, 'mask_fill', 34) / 100);
+  const fillRgb = hexToRgb(readVal(state, 'fill_color', '#EC6B2D'));
+  const bgRgb = hexToRgb(readVal(state, 'bg_color', '#1C1713'));
+  const fillColorOpacity = indexColorOpacity(hostContext, 'fill_color');
+  const bgColorOpacity = indexColorOpacity(hostContext, 'bg_color');
+  const bgOpacity = clamp01(readVal(state, 'bg_opacity', 100) / 100) * bgColorOpacity;
+
+  const fscale=lerp(1.1,8.2,scaleNorm);
+  const phase=advanceDriftPhase(readVal(state,'time',0)||0,drift);
+  const active=Math.floor(maskFill*levels+0.00001);
+  const split=!!(hostContext&&hostContext.colorOpacity)&&(fillColorOpacity<0.999999||bgColorOpacity<0.999999);
+  ctx.draw({mode,seed,levels,scale:fscale,rough,phase,shift:heightShift,active,fillRgb,bgRgb,fillAlpha:fillColorOpacity,bgAlpha:bgOpacity,split});
+};
+
+// Sketch adapter (generator): delegates all rendering to INDEX-native entrypoints.
+window.sketchResize = function(width, height) { return window.indexResize(width, height); };
+window.sketchDraw = function(state, hostContext) { return window.indexDraw(state, hostContext); };
+
+</script>
+<script>
+(function localPreview(){
+  if (window.parent !== window) return;
+  const manifest = window.INDEX_TOOL;
+  const state = { time: 0 };
+  for (const p of manifest.params) state[p.key] = p.default;
+  for (const c of manifest.colors) state[c.key] = c.default;
+
+  function fit() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    window.indexResize(
+      Math.max(1, Math.floor(width * dpr)),
+      Math.max(1, Math.floor(height * dpr))
+    );
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  let last = performance.now();
+  function tick(now){
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    state.time += dt;
+    state.height_shift = (state.height_shift + dt * 4.0) % 100;
+    try { window.indexDraw(state); } catch(e) { console.error('[sketch] draw threw:', e); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
+
+<!--
+INDEX HTML
+Creative code for visual systems.
+
+BeerBelgio
+https://beerbelgio.github.io/
+
+Fun is a serious thing.
+-->

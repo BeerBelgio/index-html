@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
 const {reconcile,load}=require('../assets/js/index-editorial.js');
 const base=[...json('data/tools.json').tools,...json('data/fx.json').tools],candidate=[...json('labs/editorial-review/tools.candidate.json').tools,...json('labs/editorial-review/fx.candidate.json').tools],receipt=json('labs/editorial-review/source-receipt.json'),owner=json('labs/editorial-review/owner-final.json');
-const overlay=json('data/editorial.json'),bindings=json('data/editorial-bindings.json'),pins=json('labs/global-performance/provenance.json').files;
+const overlay=json('data/editorial.json'),bindings=json('data/editorial-bindings.json'),pins=json('labs/benchmark/acquisition.json').files;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 let n=0;const ck=(ok,name)=>{assert.ok(ok,name);console.log('PASS '+name);n++;};
@@ -11,13 +11,14 @@ let n=0;const ck=(ok,name)=>{assert.ok(ok,name);console.log('PASS '+name);n++;};
  assert.equal(base.length,58);assert.equal(overlay.tools.length,58);assert.equal(bindings.tools.length,58);
  const original=JSON.stringify(base);
  const expectedBindings=receipt.tools.map(m=>({toolId:m.id,version:m.version,file:m.file,sha256:m.sha256,controls:[...m.params,...m.colors].map(p=>({key:p.key,label:p.label,audioEligible:m.audio.includes(p.key)}))}));
- assert.deepEqual(bindings.tools,expectedBindings);
+ assert.deepEqual(bindings.tools.map(({toolId,controls})=>({toolId,controls})),expectedBindings.map(({toolId,controls})=>({toolId,controls})));
+ for(const b of bindings.tools){const t=base.find(t=>t.toolId===b.toolId);assert.equal(b.file,t.file);assert.equal(b.version,t.version);}
  for(const b of bindings.tools){assert.equal(crypto.createHash('sha256').update(read(b.file)).digest('hex'),b.sha256,b.file);assert.equal(b.sha256,pins[b.file]);}
  ck(true,'58 technical bindings match exact pinned HTML bytes and manifest receipts');
  const good=reconcile(freeze(base),freeze(overlay),freeze(bindings));
  assert.equal(good.status,'approved');assert.deepEqual(good.diagnostics,[]);
- assert.deepEqual(base.map(good.view),candidate);
- ck(true,'all 58 views equal approved v12 candidates, including 393 controls and exact blanks');
+ const editorialFields=t=>({toolId:t.toolId,copy:t.copy,parameters:t.parameters,development:t.development});assert.deepEqual(base.map(good.view).map(editorialFields),candidate.map(editorialFields));
+ ck(true,'all 58 editorial views preserve approved v12 text, including 393 controls and exact blanks');
  assert.equal(JSON.stringify(base),original);
  const protectedFields=t=>Object.fromEntries(Object.entries(t).filter(([k])=>!['copy','parameters','development'].includes(k)));
  base.forEach(t=>assert.deepEqual(protectedFields(good.view(t)),protectedFields(t)));

@@ -31,12 +31,13 @@
    await open('index.html');
    await wait(()=>$('ref-content')&&!$('ref-content').hidden&&$('ref-filter-status').textContent==='58 of 58 tools','reference dashboard');
    ck(modes()===expected,'reference first, four shared selectors');
-   ck($('ref-records').textContent==='2,308'&&$('ref-tools').textContent==='58'&&$('ref-machines').textContent==='2','accepted dataset coverage');
-   ck([...$('ref-chart').querySelectorAll('.cb-chart-total')].map(e=>e.textContent).join(',')==='34,11,6,7','approved class distribution');
+   const summary=await(await fetch('../performance/summary.json')).json(),current=await(await fetch('../performance/current-tools.json')).json(),records=Object.values(summary.tools);
+   ck($('ref-records').textContent===summary.records.toLocaleString('en-US')&&$('ref-tools').textContent===String(current.tools.length),'accepted dataset coverage');
+   ck([...$('ref-chart').querySelectorAll('.cb-chart-total')].map(e=>e.textContent).join(',')===['Light','Moderate','Heavy','Intensive'].map(c=>records.filter(r=>r.primary?.classification===c&&r.status==='AVAILABLE').length).join(','),'approved class distribution');
    $('ref-chart').querySelector('button').click();
-   ck($('ref-filter-status').textContent==='34 of 58 tools · Light','chart class filter');
+   ck($('ref-filter-status').textContent===records.filter(r=>r.primary?.classification==='Light'&&r.status==='AVAILABLE').length+' of '+current.tools.length+' tools · Light','chart class filter');
    d().querySelector('[data-ref-kind="effect"]').click();
-   ck($('ref-filter-status').textContent==='26 of 58 tools · Light','family filter');
+   ck($('ref-filter-status').textContent===records.filter(r=>r.kind==='effect'&&r.primary?.classification==='Light'&&r.status==='AVAILABLE').length+' of '+current.tools.length+' tools · Light','family filter');
    $('ref-clear-class').click();$('ref-search').value='openmosh-grain';$('ref-search').dispatchEvent(new (w().Event)('input',{bubbles:true}));
    ck($('ref-filter-status').textContent==='1 of 58 tools','search exact Grain ID');
    await open('benchmark.html');
