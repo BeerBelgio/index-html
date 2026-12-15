@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="index-html-build" content="0.26.0">
+<meta name="index-html-build" content="0.27.0">
+<meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://beerbelgio.github.io/index-html/playground.html"><meta name="description" content="Test standalone visual HTML tools locally in INDEX Playground.">
 <title>INDEX HTML — Playground</title>
   <meta property="og:type" content="website" />
@@ -79,6 +80,15 @@
 </style>
 <link rel="stylesheet" href="labs/benchmark/site-nav.css">
 </head><body>
+<script src="assets/tracking/vendor/typescript.js"></script>
+<script src="assets/tracking/sources.js"></script>
+<script src="assets/tracking/source-loader.js"></script>
+<script src="assets/tracking/analysis.js"></script>
+<script src="assets/tracking/gpu-simple.js"></script>
+<script src="assets/tracking/adaptive.js"></script>
+<script src="assets/tracking/sensitivity.js"></script>
+<script src="assets/tracking/host.js"></script>
+
 <header class="home-header shell pg-header">
 <a class="home-brand about-header-brand" href="./" aria-label="INDEX HTML home"><span class="home-brand-compact"><img src="assets/branding/favicon.svg" alt="" aria-hidden="true"></span></a>
 <nav class="home-nav" aria-label="Main navigation"><a href="./#tools">TOOLS</a><a href="playground.html" aria-current="page">PLAYGROUND</a><a href="labs/benchmark/">BENCHMARK</a><a href="about.html">ABOUT</a></nav>
@@ -156,7 +166,7 @@
   <div class="pg-diagnostics-body">
     <div id="pg-compat-guidance" class="pg-compat-guidance" hidden>
       <strong id="pg-compat-tool">UNSUPPORTED IMPORT</strong>
-      <p>Read the <a href="https://github.com/BeerBelgio/index-html/blob/main/docs/labs/FX-WEBGL2-PROVISIONAL-API.md" target="_blank" rel="noopener">compatibility documentation</a> or contact <a href="about.html#privacy">BeerBelgio</a>.</p>
+      <p>Read the <a href="docs/ADVANCED-FX-ENGINE.md" target="_blank" rel="noopener">compatibility documentation</a> or contact <a href="about.html#privacy">BeerBelgio</a>.</p>
     </div>
     <p class="pg-perf-note">Renderer performance is estimated from completed composite frames, layer JavaScript drawing and composition cost. GPU execution and bitmap transfers are not fully measured; background tabs may throttle FPS.</p>
     <details class="pg-event-log-details" id="pg-event-log-details">
@@ -224,10 +234,10 @@
   dialog.showModal();
 })();
 </script>
-<script src="assets/js/playground-webgl2-lab.js?v=fx-webgl2-bitmapflip-01"></script>
-<script src="assets/js/index-catalogues.js?v=fx-int01"></script>
+<script src="assets/js/playground-webgl2-afe-i2.js?v=afe-i2"></script>
+<script src="assets/js/index-catalogues-afe-i2.js?v=afe-i2"></script>
 <script src="assets/js/index-numeric-controls.js?v=fx-int01"></script>
-<script src="assets/js/playground-import-preflight.js?v=fx-int01"></script>
+<script src="assets/js/playground-import-preflight-afe-i2.js?v=afe-i2"></script>
 <script src="assets/js/playground-background.js?v=bg001"></script>
-<script src="assets/js/playground-dual-fx.js?v=dual002"></script>
+<script src="assets/js/playground-dual-fx-afe-i2.js?v=afe-rc2"></script>
 </body></html>

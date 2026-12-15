@@ -17,5 +17,5 @@ for(const t of fx.tools){
 }
 assert.equal(history,5);assert.equal(multipass,1);
 const source=fx.project.sourceCommit;
-assert.equal(execFileSync('git',['diff','--name-only',source,'HEAD','--','openmosh-fx'],{encoding:'utf8'}).trim(),'');
+assert.equal(execFileSync('git',['diff','--name-only',source,'HEAD','--',...fx.tools.map(t=>t.file),'openmosh-fx/LICENSE.md'],{encoding:'utf8'}).trim(),'');
 const pin=JSON.parse(fs.readFileSync('labs/benchmark/acquisition.json'));const {createHash}=await import('node:crypto');for(const t of [...generators.tools,...fx.tools])assert.equal(createHash('sha256').update(fs.readFileSync(t.file)).digest('hex'),pin.files[t.file]);console.log('PASS 20+38 catalogue identity, technical metadata, licenses, unchanged upstream FX and current pinned generator files');

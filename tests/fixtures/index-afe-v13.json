@@ -1,0 +1,360 @@
+{
+  "source": "index-html_content-inventory_v13.xlsx",
+  "sha256": "94896f592a3c50f5ccd669a38085eb66ea001e729d5f1c673153f46595912908",
+  "scope": "4 new FX; 31 controls; all prior entries unchanged",
+  "tools": [
+    {
+      "toolId": "openmosh-ink-fade",
+      "name": "Ink Fade",
+      "version": "v1.0",
+      "internalVersion": "v1.0-afe-lab",
+      "file": "openmosh-fx/Ink_Fade-v1.0-afe-lab.html",
+      "downloadName": "Ink_Fade-v1.0.html",
+      "conceptTags": [
+        "fx",
+        "multipass"
+      ],
+      "copy": {
+        "short": "Dissolve the layer below from the edges in a soft, ink-stained fade.",
+        "about": "Let the layer below disappear from the outside in, as if wet ink were eating into its edges. The image itself guides the shape of the fade: brightness, colour and texture can pull the boundary into the picture, with a dark wet rim left behind.",
+        "implementation": "Three WebGL2 passes: separable blur on half-resolution RGBA16F targets, followed by a full-resolution alpha resolve using a content-guided edge field, noise and staining. Detail sets the blur radius; Flow drives a private clock."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "behaviour": null,
+          "explanation": "The fade generally advances inward from the edges.",
+          "mapping": null,
+          "label": "Amount"
+        },
+        {
+          "key": "softness",
+          "behaviour": "Widens the transition between visible and faded areas.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Softness"
+        },
+        {
+          "key": "reach",
+          "behaviour": "Lets the image guide the fade deeper into the frame.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Reach"
+        },
+        {
+          "key": "tone",
+          "behaviour": "Biases the fade toward dark regions at negative values or bright regions at positive values.",
+          "explanation": "Zero removes this brightness preference.",
+          "mapping": null,
+          "label": "Tone"
+        },
+        {
+          "key": "colorPull",
+          "behaviour": "Makes regions close to Color fade earlier.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Color pull"
+        },
+        {
+          "key": "detail",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null,
+          "label": "Detail"
+        },
+        {
+          "key": "grain",
+          "behaviour": "Adds irregularity and noise to the advancing boundary.",
+          "explanation": "Also introduces a small distortion around the wet rim.",
+          "mapping": null,
+          "label": "Grain"
+        },
+        {
+          "key": "stain",
+          "behaviour": "Darkens the remaining image near the wet edge.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Stain"
+        },
+        {
+          "key": "flow",
+          "behaviour": "Sets the rate of the moving noise field.",
+          "explanation": "Zero returns the private clock to its resting phase.",
+          "mapping": null,
+          "label": "Flow"
+        },
+        {
+          "key": "color",
+          "behaviour": "Chooses the colour that Color pull favours.",
+          "explanation": "Does not directly colour the wet rim.",
+          "mapping": null,
+          "label": "Color"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Adapted for INDEX from OpenMosh's Ink Fade effect. The original effect logic is retained with INDEX-specific rendering and lifecycle adaptations.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/7117aff5683bc74c870cc6c34b1f9cd7e2c80780/src/lib/effects/catalog/ink-fade.ts"
+        }
+      ],
+      "controlCount": 10,
+      "numericRows": 9
+    },
+    {
+      "toolId": "openmosh-motion-mask",
+      "name": "Motion Mask",
+      "version": "v1.0",
+      "internalVersion": "v1.0-afe05-lab",
+      "file": "openmosh-fx/Motion_Mask-v1.0-afe05-lab.html",
+      "downloadName": "Motion_Mask-v1.0.html",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "copy": {
+        "short": "Create a simple mask based on the below layer's movements",
+        "about": "Separate moving material from the parts of the layer below that stay still. The mask compares the current image with a persistent history, so movement can leave a soft trace or become a sharply cut silhouette. Use Still to bring back the quiet areas, or Output Mask to see the moving regions in white.",
+        "implementation": "Seven WebGL2 passes: private full-resolution RGBA8 persistence, half-resolution RGB difference, separable erosion and blur on five RGBA16F targets, then a full-resolution mask resolve."
+      },
+      "parameters": [
+        {
+          "key": "threshold",
+          "behaviour": "Sets the minimum motion difference needed to reveal a region.",
+          "explanation": "Higher values reject weaker changes.",
+          "mapping": null,
+          "label": "Threshold"
+        },
+        {
+          "key": "persistence",
+          "behaviour": "Sets how strongly the previous history is retained.",
+          "explanation": "Higher values make the reference adapt more slowly; at 1 it holds the previous reference.",
+          "mapping": null,
+          "label": "Persistence"
+        },
+        {
+          "key": "erode",
+          "behaviour": "Shrinks detected motion regions before the final mask is applied.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Erode"
+        },
+        {
+          "key": "blur",
+          "behaviour": "Softens the motion field before thresholding.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Blur"
+        },
+        {
+          "key": "still",
+          "behaviour": "Restores the still parts of the source as the value increases.",
+          "explanation": "At zero the areas outside the mask disappear.",
+          "mapping": null,
+          "label": "Still"
+        },
+        {
+          "key": "showMask",
+          "behaviour": "Replaces the moving image regions with white.",
+          "explanation": "Still can retain part of the underlying source even in this view.",
+          "mapping": null,
+          "label": "Output Mask"
+        },
+        {
+          "key": "hardCutoff",
+          "behaviour": "Switches between a hard threshold and motion-weighted visibility.",
+          "explanation": "The threshold still applies when Hard Cutoff is off.",
+          "mapping": null,
+          "label": "Hard Cutoff"
+        }
+      ],
+      "development": {
+        "limitations": null
+      },
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Adapted for INDEX from OpenMosh's Motion Mask effect. The original effect logic is retained with INDEX-specific rendering and lifecycle adaptations.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/7117aff5683bc74c870cc6c34b1f9cd7e2c80780/src/lib/effects/catalog/motion-mask.ts"
+        }
+      ],
+      "controlCount": 7,
+      "numericRows": 7
+    },
+    {
+      "toolId": "openmosh-datamosh",
+      "name": "Datamosh",
+      "version": "v1.0",
+      "internalVersion": "v1.0-afe06-lab",
+      "file": "openmosh-fx/Datamosh-v1.0-afe06-lab.html",
+      "downloadName": "Datamosh-v1.0.html",
+      "conceptTags": [
+        "fx",
+        "history"
+      ],
+      "copy": {
+        "short": "Let one frame leak into the next in drifting, broken blocks.",
+        "about": "Rebuild the picture from its own recent past, carrying old image material along the motion of the new frame. Push Mosh and Smear for longer, more broken trails; let fresh keyframes bring the picture back, or carry the distortion through cuts.",
+        "implementation": "Five WebGL2 passes: block motion estimation and reconstruction in luma/chroma space, four private histories (three RGBA8 and one RGBA16F), atomic history commit and full-resolution RGBA8 resolve."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "behaviour": "Controls how strongly reconstruction discards fresh image information.",
+          "explanation": "Higher values retain more corruption and reduce correction of block errors.",
+          "mapping": "Use a rising envelope to build corruption between keyframes.",
+          "label": "Mosh"
+        },
+        {
+          "key": "smear",
+          "behaviour": "Scales the displacement of old image material along estimated motion vectors.",
+          "explanation": "Zero removes vector displacement, but not the other reconstruction artefacts.",
+          "mapping": "Try short Smear accents against a steady Mosh setting.",
+          "label": "Smear"
+        },
+        {
+          "key": "bloom",
+          "behaviour": "Lets strong motion vectors persist instead of quickly averaging them away.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Bloom"
+        },
+        {
+          "key": "cuts",
+          "behaviour": "Keeps the previous reconstructed image through detected scene cuts.",
+          "explanation": "Off allows detected cuts to restore the current picture.",
+          "mapping": null,
+          "label": "Mosh through cuts"
+        },
+        {
+          "key": "speed",
+          "behaviour": "Sets the rate of fresh keyframes per second.",
+          "explanation": "Zero disables periodic keyframes; the clock is free-running, not beat-synchronised.",
+          "mapping": null,
+          "label": "Keyframes / s"
+        }
+      ],
+      "development": {
+        "limitations": "Simulates compression artefacts; does not encode or modify an actual video bitstream. Keyframes / s is a free-running clock, not beat sync. History is memory-intensive; the host retains its 128 MiB budget."
+      },
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Adapted for INDEX from OpenMosh's Datamosh effect. The original effect logic is retained with INDEX-specific rendering and lifecycle adaptations.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/7117aff5683bc74c870cc6c34b1f9cd7e2c80780/src/lib/effects/catalog/datamosh.ts"
+        }
+      ],
+      "controlCount": 5,
+      "numericRows": 5
+    },
+    {
+      "toolId": "openmosh-tracking",
+      "name": "Tracking",
+      "version": "v1.3",
+      "internalVersion": "v1.3-afe07f-lab",
+      "file": "openmosh-fx/Tracking-v1.3-afe07f-lab.html",
+      "downloadName": "Tracking-v1.3.html",
+      "conceptTags": [
+        "fx",
+        "tracking"
+      ],
+      "copy": {
+        "short": "Turn moving details into a field of tracked boxes, labels and colour.",
+        "about": "Draw a live HUD over details, bright regions or movement in the picture. Boxes follow detected targets and can carry coordinates, IDs or telemetry; their interiors can also become small windows of altered colour. Raise Sensitivity to pick up weaker features, or keep the field sparse and selective.",
+        "implementation": "OpenMosh-derived CPU saliency and tracking, INDEX sensitivity mapping, bounded retirement and reacquisition, fixed-at-acquisition box geometry, GPU rendering and a compact label atlas."
+      },
+      "parameters": [
+        {
+          "key": "count",
+          "behaviour": "Sets the maximum number of tracked targets.",
+          "explanation": "The actual number depends on valid candidates in the image.",
+          "mapping": null,
+          "label": "Targets"
+        },
+        {
+          "key": "follow",
+          "behaviour": "Chooses the source of detection: Detail, Light or Motion.",
+          "explanation": "Motion does not fall back to static features.",
+          "mapping": null,
+          "label": "Follows"
+        },
+        {
+          "key": "sensitivity",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null,
+          "label": "Sensitivity"
+        },
+        {
+          "key": "size",
+          "behaviour": "Sets the scale of the target boxes.",
+          "explanation": "Box geometry is fixed at acquisition until a target retires.",
+          "mapping": null,
+          "label": "Box Size"
+        },
+        {
+          "key": "fill",
+          "behaviour": "Selects a plain HUD or a colour treatment inside the boxes.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Fill"
+        },
+        {
+          "key": "thickness",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null,
+          "label": "Line Width"
+        },
+        {
+          "key": "labels",
+          "behaviour": "Chooses coordinates, IDs, telemetry or no text.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Labels"
+        },
+        {
+          "key": "textSize",
+          "behaviour": "Sets the size of the target labels.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Text Size"
+        },
+        {
+          "key": "color",
+          "behaviour": "Sets the HUD colour used for the tracking display.",
+          "explanation": null,
+          "mapping": null,
+          "label": "Color"
+        }
+      ],
+      "development": {
+        "limitations": "Up to 48 valid targets; the actual count depends on the image and detection mode. This is visual feature tracking, not object recognition. Full context-loss recovery is not yet qualified. No independent colour-opacity control."
+      },
+      "lineage": [
+        {
+          "relation": "ported-by",
+          "project": "OpenMosh",
+          "author": "OpenMosh",
+          "sourceLicence": "MIT",
+          "publicText": "Copyright (c) 2026 OpenMosh — Adapted for INDEX from OpenMosh's Tracking effect. The original effect logic is retained with INDEX-specific rendering and lifecycle adaptations.",
+          "projectUrl": "https://github.com/zivavu/OpenMosh/blob/7117aff5683bc74c870cc6c34b1f9cd7e2c80780/src/lib/effects/catalog/tracking.ts"
+        }
+      ],
+      "controlCount": 9,
+      "numericRows": 8
+    }
+  ]
+}

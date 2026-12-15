@@ -192,7 +192,7 @@
   function renderEditorial(tool) {
     document.title = `INDEX HTML - ${tool.name}`;
     els.name.textContent = tool.name;
-    els.version.textContent = tool.version || '';
+    els.version.textContent = tool.publicVersion || tool.version || '';
     els.shortCopy.textContent = tool.copy?.short || '';
     els.description.textContent = tool.copy?.about || '';
 
@@ -206,7 +206,7 @@
     for (const tag of tool.conceptTags || []) els.meta.appendChild(pill(tag));
 
     els.download.href = tool.file;
-    els.download.setAttribute('download', tool.file.split('/').pop());
+    els.download.setAttribute('download', tool.publicDownloadName || tool.file.split('/').pop());
 
     renderParameters(tool.parameters || []);
     renderLineage(tool.lineage || [],tool);
@@ -714,7 +714,7 @@
       if(token!==runtime.loadToken)return;
       runtime.fxRenderer=renderer;renderer.select(m);
       runtime.manifest=m;runtime.state=applyRequestedState(stateFromManifest(m),m,runtime.requestedState);
-      if(!runtime.standaloneMode){renderControls(m);els.fxHistory.hidden=!m.effect.history;}
+      if(!runtime.standaloneMode){renderControls(m);els.fxHistory.hidden=!(m.effect.history||m.effect.passHistory||m.effect.chainHistory||m.effect.clockBindings||m.effect.tracking);}
       window.IndexFXPreview.copyCanvas(renderer.draw(runtime.state,0,false),els.fxCanvas);
       els.fxCanvas.hidden=false;updateStandaloneHref();startRenderLoop();
     }catch(error){if(token===runtime.loadToken){disposeFX();setFatal('FX preview failed: '+error.message);}}

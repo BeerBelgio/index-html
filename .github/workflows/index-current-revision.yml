@@ -30,6 +30,8 @@ jobs:
           node tests/editorial-integration.test.cjs
           node tests/preflight-compatibility.mjs
           node tests/index-fx-catalogue.mjs
+          node tests/index-afe-static.test.cjs
+          node tests/index-afe-editorial.test.cjs
           test ! -e labs/benchmark/variant.json
           test ! -e .github/workflows/signal-des-growth.yml
           git diff --exit-code
@@ -45,7 +47,7 @@ jobs:
           trap 'kill "$main" "$ab" 2>/dev/null || true' EXIT
           sleep 1
           if command -v google-chrome >/dev/null; then browser=google-chrome; else browser=chromium; fi
-          for fixture in benchmark-integration index-generator-library-smoke playground-background playground-dual-fx; do
+          for fixture in benchmark-integration index-generator-library-smoke playground-background playground-dual-fx index-afe-integration; do
             node tests/run-browser-smoke.mjs "http://127.0.0.1:8779/tests/$fixture.html" "$RUNNER_TEMP/index-$fixture.html" "$browser"
           done
           node tests/run-browser-smoke.mjs http://127.0.0.1:8781/tests/benchmark-integration.html "$RUNNER_TEMP/index-ab.html" "$browser"

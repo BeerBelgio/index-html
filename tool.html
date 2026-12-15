@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <meta name="index-html-build" content="0.26.0" />
+  <meta name="index-html-build" content="0.27.0" />
+<meta name="robots" content="noindex,nofollow">
   <title>INDEX HTML - Tool</title>
   <meta name="description" content="Explore standalone visual generators and creative coding tools from INDEX HTML." />
   <meta property="og:type" content="website" />
@@ -28,7 +29,7 @@
   <link rel="stylesheet" href="assets/css/tool-performance.css?v=benchmark04" />
 <link rel="stylesheet" href="labs/benchmark/site-nav.css">
 </head>
-<body>
+<body><script>if(new URLSearchParams(location.search).get('view')==='standalone')document.getElementById('afe-local-notice').hidden=true;</script>
   <div id="standard-page">
     <p id="editorial-notice" role="status" hidden style="margin:12px auto;max-width:72rem;padding:0 16px;font-size:0.9rem"></p>
     <header class="site-header">
@@ -161,13 +162,21 @@
   </div>
 
   <div id="fatal-error" class="fatal-error" hidden></div>
-  <script src="assets/js/index-catalogues.js?v=fx-int01"></script>
-  <script src="assets/js/index-editorial.js?v=20261210-v12"></script>
+  <script src="assets/js/index-catalogues-afe-i2.js?v=afe-rc1"></script>
+  <script src="assets/js/index-editorial.js?v=20261215-v13"></script>
   <script src="assets/js/index-numeric-controls.js?v=fx-int01"></script>
-  <script src="assets/js/playground-import-preflight.js?v=fx-int01"></script>
-  <script src="assets/js/playground-webgl2-lab.js?v=fx-webgl2-bitmapflip-01"></script>
-  <script src="assets/js/index-fx-preview.js?v=fx-int02"></script>
-  <script src="assets/js/tool-performance.js?v=benchmark04-m5"></script>
-  <script src="assets/js/tool-page.js?v=editorial-v12"></script>
+  <script src="assets/js/playground-import-preflight-afe-i2.js?v=afe-rc1"></script>
+  <script src="assets/js/playground-webgl2-afe-i2.js?v=afe-rc1"></script>
+  <script src="assets/tracking/vendor/typescript.js"></script>
+<script src="assets/tracking/sources.js"></script>
+<script src="assets/tracking/source-loader.js"></script>
+<script src="assets/tracking/analysis.js"></script>
+<script src="assets/tracking/gpu-simple.js"></script>
+<script src="assets/tracking/adaptive.js"></script>
+<script src="assets/tracking/sensitivity.js"></script>
+<script src="assets/tracking/host.js"></script>
+<script src="assets/js/index-fx-preview-afe.js?v=afe-rc1"></script>
+  <script src="assets/js/tool-performance-afe.js?v=afe-rc1"></script>
+  <script src="assets/js/tool-page.js?v=editorial-v13"></script>
 </body>
 </html>

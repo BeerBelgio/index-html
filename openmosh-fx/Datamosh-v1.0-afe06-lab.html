@@ -1,0 +1,159 @@
+<!doctype html><meta charset="utf-8"><title>Datamosh · INDEX AFE-06 LAB</title>
+<!-- Copyright (c) 2026 OpenMosh. MIT license.
+MIT License
+
+Copyright (c) 2026 OpenMosh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<script>
+window.INDEX_TOOL = {
+  "schemaVersion": 1,
+  "role": "effect",
+  "name": "Datamosh",
+  "version": "v1.0-afe06-lab",
+  "author": "OpenMosh",
+  "capabilities": {
+    "requires": {
+      "renderer": "fragment-webgl2",
+      "visualInput": "lower-composite",
+      "audioInput": "none",
+      "originalInput": "instance-input",
+      "advancedPasses": "scaled-targets",
+      "composition": "replace",
+      "chainHistory": "three-rgba8-one-hdr",
+      "clockBindings": "rate-affine"
+    }
+  },
+  "params": [
+    {
+      "key": "amount",
+      "label": "Mosh",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.6,
+      "type": "range"
+    },
+    {
+      "key": "smear",
+      "label": "Smear",
+      "min": 0,
+      "max": 3,
+      "step": 0.05,
+      "default": 1,
+      "type": "range"
+    },
+    {
+      "key": "bloom",
+      "label": "Bloom",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 0,
+      "type": "checkbox"
+    },
+    {
+      "key": "cuts",
+      "label": "Mosh through cuts",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1,
+      "type": "checkbox"
+    },
+    {
+      "key": "speed",
+      "label": "Keyframes / s",
+      "min": 0,
+      "max": 4,
+      "step": 0.05,
+      "default": 0,
+      "type": "range"
+    }
+  ],
+  "colors": [],
+  "audio": [
+    "amount",
+    "smear",
+    "speed"
+  ],
+  "effect": {
+    "apiVersion": 2,
+    "type": "fragment-webgl2",
+    "moduleId": "openmosh-datamosh",
+    "moduleVersion": "1.0-afe06-lab",
+    "history": false,
+    "originalInput": true,
+    "advancedPasses": true,
+    "composition": "replace",
+    "passes": [
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define u_time uTime\n#define u_original uOriginal\n#define u_feedback uPassHistory\n#define u_delta uDelta\n#define u_resolution (uResolution * (720.0 / min(uResolution.x,uResolution.y)))\n\nuniform float u_amount;\nuniform float u_bloom;\nuniform float u_smear;\nuniform float u_cuts;\nuniform sampler2D u_original;\nuniform sampler2D u_feedback;\nconst float BLOCK = 16.0;\nconst float SEARCH = 24.0;\nconst ivec2 SCENE_PX = ivec2(2, 0);\nconst ivec2 CLOCK_PX = ivec2(3, 0);\nconst float MARKER = 173.0 / 255.0;\nfloat luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nfloat frameScale() { return float(textureSize(u_texture, 0).y) / u_resolution.y; }\nint blockPx() { return max(4, int(floor(BLOCK * frameScale() + 0.5))); }\nivec2 blockCount() { return max(textureSize(u_texture, 0) / blockPx(), ivec2(1)); }\nivec2 blockOf(ivec2 p) { return min(p / blockPx(), blockCount() - 1); }\nivec2 anchorOf(ivec2 block) { return block * blockPx(); }\nvec2 decodeVec(vec2 enc) { return (floor(enc * 255.0 + 0.5) - 128.0) * 0.25; }\nvec2 encodeVec(vec2 v) { return (clamp(floor(v * 4.0 + 0.5), -128.0, 127.0) + 128.0) / 255.0; }\nivec2 clampPx(ivec2 p) { return clamp(p, ivec2(0), textureSize(u_texture, 0) - 1); }\nvoid main() {\n  if (min(textureSize(uInput,0).x,textureSize(uInput,0).y)<4) { outColor=texelFetch(uInput,ivec2(gl_FragCoord.xy),0); return; }\n  ivec2 p = ivec2(gl_FragCoord.xy);\n  vec3 c = texelFetch(u_original, p, 0).rgb;\n  float chroma = (p.x & 1) == 0\n    ? dot(c, vec3(-0.168736, -0.331264, 0.5)) + 0.5\n    : dot(c, vec3(0.5, -0.418688, -0.081312)) + 0.5;\n  vec4 before = texelFetch(u_feedback, p, 0);\n  outColor = vec4(luma(c), chroma, before.r, before.g);\n}\n"
+      },
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define u_time uTime\n#define u_original uOriginal\n#define u_feedback uPassHistory\n#define u_delta uDelta\n#define u_resolution (uResolution * (720.0 / min(uResolution.x,uResolution.y)))\n\nuniform float u_amount;\nuniform float u_bloom;\nuniform float u_smear;\nuniform float u_cuts;\nuniform sampler2D u_original;\nuniform sampler2D u_feedback;\nconst float BLOCK = 16.0;\nconst float SEARCH = 24.0;\nconst ivec2 SCENE_PX = ivec2(2, 0);\nconst ivec2 CLOCK_PX = ivec2(3, 0);\nconst float MARKER = 173.0 / 255.0;\nfloat luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nfloat frameScale() { return float(textureSize(u_texture, 0).y) / u_resolution.y; }\nint blockPx() { return max(4, int(floor(BLOCK * frameScale() + 0.5))); }\nivec2 blockCount() { return max(textureSize(u_texture, 0) / blockPx(), ivec2(1)); }\nivec2 blockOf(ivec2 p) { return min(p / blockPx(), blockCount() - 1); }\nivec2 anchorOf(ivec2 block) { return block * blockPx(); }\nvec2 decodeVec(vec2 enc) { return (floor(enc * 255.0 + 0.5) - 128.0) * 0.25; }\nvec2 encodeVec(vec2 v) { return (clamp(floor(v * 4.0 + 0.5), -128.0, 127.0) + 128.0) / 255.0; }\nivec2 clampPx(ivec2 p) { return clamp(p, ivec2(0), textureSize(u_texture, 0) - 1); }\nivec2 origin;\nfloat span;\nfloat sad(vec2 v) {\n  float s = 0.0;\n  for (int j = 0; j < 4; j++)\n    for (int i = 0; i < 4; i++) {\n      ivec2 q = origin + ivec2((vec2(i, j) + 0.5) * span);\n      float now = texelFetch(u_texture, clampPx(q), 0).r;\n      float before = texelFetch(u_texture, clampPx(ivec2(floor(vec2(q) + v * frameScale() + 0.5))), 0).b;\n      s += abs(now - before);\n    }\n  return s / 16.0;\n}\nvoid consider(vec2 v, inout vec2 best, inout float bestCost) {\n  float c = sad(v) + 0.012 * length(v) / SEARCH;\n  if (c < bestCost) { bestCost = c; best = v; }\n}\nvec2 lastVector(ivec2 block) {\n  return decodeVec(texelFetch(u_feedback, anchorOf(clamp(block, ivec2(0), blockCount() - 1)), 0).rg);\n}\nvoid main() {\n  if (min(textureSize(uInput,0).x,textureSize(uInput,0).y)<4) { outColor=texelFetch(uInput,ivec2(gl_FragCoord.xy),0); return; }\n  ivec2 p = ivec2(gl_FragCoord.xy);\n  vec4 frames = texelFetch(u_texture, p, 0);\n  ivec2 block = blockOf(p);\n  if (p != anchorOf(block)) {\n    outColor = vec4(0.5, 0.5, frames.ba);\n    return;\n  }\n  origin = p;\n  span = float(blockPx()) / 4.0;\n  vec2 best = vec2(0.0);\n  float bestCost = sad(best);\n  consider(lastVector(block), best, bestCost);\n  consider(lastVector(block + ivec2(1, 0)), best, bestCost);\n  consider(lastVector(block - ivec2(1, 0)), best, bestCost);\n  consider(lastVector(block + ivec2(0, 1)), best, bestCost);\n  consider(lastVector(block - ivec2(0, 1)), best, bestCost);\n  float step = SEARCH / 3.0;\n  for (int j = -3; j <= 3; j++)\n    for (int i = -3; i <= 3; i++) consider(vec2(i, j) * step, best, bestCost);\n  float finest = max(0.25, 1.0 / frameScale());\n  for (int level = 0; level < 6; level++) {\n    step *= 0.5;\n    if (step < finest) break;\n    vec2 centre = best;\n    for (int j = -1; j <= 1; j++)\n      for (int i = -1; i <= 1; i++)\n        if (i != 0 || j != 0) consider(centre + vec2(i, j) * step, best, bestCost);\n  }\n  outColor = vec4(encodeVec(best), frames.ba);\n}\n"
+      },
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define u_time uTime\n#define u_original uOriginal\n#define u_feedback uPassHistory\n#define u_delta uDelta\n#define u_resolution (uResolution * (720.0 / min(uResolution.x,uResolution.y)))\n\nuniform float u_amount;\nuniform float u_bloom;\nuniform float u_smear;\nuniform float u_cuts;\nuniform sampler2D u_original;\nuniform sampler2D u_feedback;\nconst float BLOCK = 16.0;\nconst float SEARCH = 24.0;\nconst ivec2 SCENE_PX = ivec2(2, 0);\nconst ivec2 CLOCK_PX = ivec2(3, 0);\nconst float MARKER = 173.0 / 255.0;\nfloat luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nfloat frameScale() { return float(textureSize(u_texture, 0).y) / u_resolution.y; }\nint blockPx() { return max(4, int(floor(BLOCK * frameScale() + 0.5))); }\nivec2 blockCount() { return max(textureSize(u_texture, 0) / blockPx(), ivec2(1)); }\nivec2 blockOf(ivec2 p) { return min(p / blockPx(), blockCount() - 1); }\nivec2 anchorOf(ivec2 block) { return block * blockPx(); }\nvec2 decodeVec(vec2 enc) { return (floor(enc * 255.0 + 0.5) - 128.0) * 0.25; }\nvec2 encodeVec(vec2 v) { return (clamp(floor(v * 4.0 + 0.5), -128.0, 127.0) + 128.0) / 255.0; }\nivec2 clampPx(ivec2 p) { return clamp(p, ivec2(0), textureSize(u_texture, 0) - 1); }\nfloat zeroMotionDiff(ivec2 q) {\n  return abs(luma(texelFetch(u_original, q, 0).rgb) - texelFetch(u_texture, q, 0).b);\n}\nfloat median9(float v[9]) {\n  for (int i = 0; i < 5; i++)\n    for (int j = i + 1; j < 9; j++)\n      if (v[j] < v[i]) { float t = v[i]; v[i] = v[j]; v[j] = t; }\n  return v[4];\n}\nvec2 medianVector(ivec2 block) {\n  float xs[9];\n  float ys[9];\n  for (int j = -1; j <= 1; j++)\n    for (int i = -1; i <= 1; i++) {\n      ivec2 b = clamp(block + ivec2(i, j), ivec2(0), blockCount() - 1);\n      vec2 v = decodeVec(texelFetch(u_texture, anchorOf(b), 0).rg);\n      xs[(j + 1) * 3 + i + 1] = v.x;\n      ys[(j + 1) * 3 + i + 1] = v.y;\n    }\n  return vec2(median9(xs), median9(ys));\n}\nvoid main() {\n  if (min(textureSize(uInput,0).x,textureSize(uInput,0).y)<4) { outColor=texelFetch(uInput,ivec2(gl_FragCoord.xy),0); return; }\n  ivec2 p = ivec2(gl_FragCoord.xy);\n  vec4 here = texelFetch(u_texture, p, 0);\n  ivec2 block = blockOf(p);\n  ivec2 anchor = anchorOf(block);\n  bool valid = abs(texelFetch(u_feedback, CLOCK_PX, 0).g - MARKER) < 0.002;\n  bool wasCut = texelFetch(u_feedback, SCENE_PX, 0).g > 0.5;\n  if (p == anchor) {\n    vec2 raw = medianVector(block);\n    vec2 held = decodeVec(texelFetch(u_feedback, p, 0).rg);\n    vec2 v = u_bloom > 0.5\n      ? (dot(raw, raw) > dot(held, held) * 0.98 ? raw : held * 0.99)\n      : mix(raw, held, 0.35);\n    if (!valid || wasCut) v = vec2(0.0);\n    outColor = vec4(encodeVec(v), here.ba);\n  } else if (p == anchor + ivec2(1, 0)) {\n    vec2 raw = decodeVec(texelFetch(u_texture, anchor, 0).rg) * frameScale();\n    float span = float(blockPx()) / 4.0;\n    float s = 0.0;\n    for (int j = 0; j < 4; j++)\n      for (int i = 0; i < 4; i++) {\n        ivec2 q = anchor + ivec2((vec2(i, j) + 0.5) * span);\n        float now = luma(texelFetch(u_original, clampPx(q), 0).rgb);\n        float before = texelFetch(u_texture, clampPx(ivec2(floor(vec2(q) + raw + 0.5))), 0).b;\n        s += abs(now - before);\n      }\n    outColor = vec4(clamp(s / 16.0 * 4.0, 0.0, 1.0), 0.0, here.ba);\n  } else if (p == SCENE_PX) {\n    ivec2 size = textureSize(u_texture, 0);\n    float total = 0.0;\n    for (int j = 0; j < 6; j++)\n      for (int i = 0; i < 8; i++)\n        total += zeroMotionDiff(ivec2((vec2(i, j) + 0.5) / vec2(8.0, 6.0) * vec2(size)));\n    float mean = total / 48.0;\n    float before = texelFetch(u_feedback, p, 0).r;\n    bool cut = valid && mean > 0.06 && mean > before * 3.0 + 0.02;\n    outColor = vec4(mean, cut ? 1.0 : 0.0, here.ba);\n  } else if (p == CLOCK_PX) {\n    float frame = valid ? mod(floor(texelFetch(u_feedback, p, 0).r * 255.0 + 0.5), 240.0) + 1.0 : 0.0;\n    outColor = vec4(frame / 255.0, MARKER, here.ba);\n  } else {\n    outColor = vec4(0.0, 0.0, here.ba);\n  }\n}\n"
+      },
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define u_time uTime\n#define u_original uOriginal\n#define u_feedback uPassHistory\n#define u_delta uDelta\n#define u_resolution (uResolution * (720.0 / min(uResolution.x,uResolution.y)))\n\nuniform float u_amount;\nuniform float u_bloom;\nuniform float u_smear;\nuniform float u_cuts;\nuniform sampler2D u_original;\nuniform sampler2D u_feedback;\nconst float BLOCK = 16.0;\nconst float SEARCH = 24.0;\nconst ivec2 SCENE_PX = ivec2(2, 0);\nconst ivec2 CLOCK_PX = ivec2(3, 0);\nconst float MARKER = 173.0 / 255.0;\nfloat luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nfloat frameScale() { return float(textureSize(u_texture, 0).y) / u_resolution.y; }\nint blockPx() { return max(4, int(floor(BLOCK * frameScale() + 0.5))); }\nivec2 blockCount() { return max(textureSize(u_texture, 0) / blockPx(), ivec2(1)); }\nivec2 blockOf(ivec2 p) { return min(p / blockPx(), blockCount() - 1); }\nivec2 anchorOf(ivec2 block) { return block * blockPx(); }\nvec2 decodeVec(vec2 enc) { return (floor(enc * 255.0 + 0.5) - 128.0) * 0.25; }\nvec2 encodeVec(vec2 v) { return (clamp(floor(v * 4.0 + 0.5), -128.0, 127.0) + 128.0) / 255.0; }\nivec2 clampPx(ivec2 p) { return clamp(p, ivec2(0), textureSize(u_texture, 0) - 1); }\nuniform float u_delta;\nfloat hash2(vec2 p, float seed) {\n  vec3 p3 = fract(vec3(p.xyx) * 0.1031 + seed * 0.1373);\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.x + p3.y) * p3.z);\n}\nfloat vnoise(vec2 p, float seed) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash2(i, seed), hash2(i + vec2(1, 0), seed), u.x),\n             mix(hash2(i + vec2(0, 1), seed), hash2(i + vec2(1, 1), seed), u.x), u.y);\n}\nivec2 clampBlock(ivec2 b) { return clamp(b, ivec2(0), blockCount() - 1); }\nvec4 bsplineWeights(float t) {\n  float t2 = t * t;\n  float t3 = t2 * t;\n  return vec4(1.0 - 3.0 * t + 3.0 * t2 - t3, 4.0 - 6.0 * t2 + 3.0 * t3,\n              1.0 + 3.0 * t + 3.0 * t2 - 3.0 * t3, t3) / 6.0;\n}\nvec2 blockField(ivec2 p, int side) {\n  vec2 g = (vec2(p) + 0.5) / float(blockPx()) - 0.5;\n  ivec2 i = ivec2(floor(g));\n  vec4 wx = bsplineWeights(fract(g.x));\n  vec4 wy = bsplineWeights(fract(g.y));\n  vec2 sum = vec2(0.0);\n  for (int y = 0; y < 4; y++)\n    for (int x = 0; x < 4; x++) {\n      vec4 t = texelFetch(u_texture, anchorOf(clampBlock(i + ivec2(x - 1, y - 1))) + ivec2(side, 0), 0);\n      sum += (side == 0 ? decodeVec(t.rg) : t.rg) * wx[x] * wy[y];\n    }\n  return sum;\n}\nvec3 history(vec2 at) {\n  ivec2 size = textureSize(u_feedback, 0);\n  vec2 g = clamp(at, vec2(0.0), vec2(size - 1));\n  ivec2 i = ivec2(floor(g));\n  vec2 f = fract(g);\n  ivec2 j = min(i + 1, size - 1);\n  vec3 a = texelFetch(u_feedback, i, 0).rgb;\n  vec3 b = texelFetch(u_feedback, ivec2(j.x, i.y), 0).rgb;\n  vec3 c = texelFetch(u_feedback, ivec2(i.x, j.y), 0).rgb;\n  vec3 d = texelFetch(u_feedback, j, 0).rgb;\n  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat frameAt(ivec2 q, int channel) { return texelFetch(u_texture, clampPx(q), 0)[channel]; }\nint planeColumn(int x, int parity) {\n  int last = textureSize(u_texture, 0).x - 1;\n  if (x < parity) return parity;\n  if (x > last) return last - ((last - parity) & 1);\n  return x;\n}\nfloat planeSample(ivec2 q, int parity, bool before) {\n  if (before) return texelFetch(u_texture, clampPx(q), 0).a - 0.5;\n  vec3 c = texelFetch(u_original, clampPx(q), 0).rgb;\n  return parity == 0 ? dot(c, vec3(-0.168736, -0.331264, 0.5)) : dot(c, vec3(0.5, -0.418688, -0.081312));\n}\nfloat chromaAt(vec2 at, int parity, bool before) {\n  float gx = (at.x - float(parity)) * 0.5;\n  int cx = int(floor(gx)) * 2 + parity;\n  int x0 = planeColumn(cx, parity);\n  int x1 = planeColumn(cx + 2, parity);\n  int cy = int(floor(at.y));\n  float fx = fract(gx);\n  float fy = fract(at.y);\n  float top = mix(planeSample(ivec2(x0, cy), parity, before), planeSample(ivec2(x1, cy), parity, before), fx);\n  float bottom = mix(planeSample(ivec2(x0, cy + 1), parity, before), planeSample(ivec2(x1, cy + 1), parity, before), fx);\n  return mix(top, bottom, fy);\n}\nvec3 previousYcc(vec2 at) {\n  ivec2 i = ivec2(floor(at));\n  vec2 f = fract(at);\n  float y = mix(mix(frameAt(i, 2), frameAt(i + ivec2(1, 0), 2), f.x),\n                mix(frameAt(i + ivec2(0, 1), 2), frameAt(i + ivec2(1, 1), 2), f.x), f.y);\n  return vec3(y, chromaAt(at, 0, true), chromaAt(at, 1, true));\n}\nvec3 currentYcc(ivec2 p) {\n  vec2 at = vec2(p);\n  return vec3(luma(texelFetch(u_original, p, 0).rgb), chromaAt(at, 0, false), chromaAt(at, 1, false));\n}\nvec3 toYcc(vec3 c) {\n  return vec3(luma(c), dot(c, vec3(-0.168736, -0.331264, 0.5)), dot(c, vec3(0.5, -0.418688, -0.081312)));\n}\nvec3 toRgb(vec3 y) {\n  return vec3(y.x + 1.402 * y.z, y.x - 0.344136 * y.y - 0.714136 * y.z, y.x + 1.772 * y.y);\n}\nvoid main() {\n  if (min(textureSize(uInput,0).x,textureSize(uInput,0).y)<4) { outColor=texelFetch(uOriginal,ivec2(gl_FragCoord.xy),0); return; }\n  ivec2 p = ivec2(gl_FragCoord.xy);\n  vec4 cur = texelFetch(u_original, p, 0);\n  vec4 scene = texelFetch(u_texture, SCENE_PX, 0);\n  uint frame = uint(floor(texelFetch(u_texture, CLOCK_PX, 0).r * 255.0 + 0.5));\n  bool valid = frame > 0u;\n  bool keyframe = u_delta > 0.0 && floor(u_time) != floor(u_time - u_delta);\n  bool cut = scene.g > 0.5;\n  if (!valid || keyframe || (cut && u_cuts < 0.5)) {\n    outColor = cur;\n    return;\n  }\n  if (cut) {\n    outColor = vec4(texelFetch(u_feedback, p, 0).rgb, cur.a);\n    return;\n  }\n  vec2 from = vec2(p) + blockField(p, 0).xy * frameScale() * u_smear;\n  vec3 predicted = history(from);\n  vec3 res = currentYcc(p) - previousYcc(clamp(from, vec2(0.0), vec2(textureSize(u_texture, 0) - 1)));\n  float q = mix(255.0, 7.0, mix(0.2, 0.7, u_amount));\n  res = floor(res * q + 0.5) / q;\n  float e = float(frame - 1u) / 8.0;\n  vec2 np = vec2(p) / (float(blockPx()) * 3.0);\n  float n = mix(vnoise(np, mod(floor(e), 30.0)), vnoise(np, mod(floor(e) + 1.0, 30.0)), smoothstep(0.0, 1.0, fract(e)));\n  float lost = mix(0.12, 0.78, u_amount);\n  float kept = smoothstep(lost - 0.1, lost + 0.1, n);\n  res *= kept * vec3(1.0, vec2(1.0 + 0.2 * u_amount));\n  vec3 moshed = clamp(toRgb(toYcc(predicted) + res), 0.0, 1.0);\n  float err = blockField(p, 1).r / 4.0;\n  float threshold = mix(0.08, 0.45, u_amount);\n  float heal = smoothstep(threshold * 0.6, threshold * 1.4, err);\n  outColor = vec4(mix(moshed, cur.rgb, heal), cur.a);\n}\n"
+      },
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nin vec2 vUV;\nout vec4 outColor;\nvoid main(){outColor=texelFetch(uInput,ivec2(gl_FragCoord.xy),0);}\n"
+      }
+    ],
+    "provenance": {
+      "author": "OpenMosh",
+      "source": "zivavu/OpenMosh@7117aff5683bc74c870cc6c34b1f9cd7e2c80780 src/lib/effects/catalog/datamosh.ts blob 636c2bca0984083d99fa1ecd3255c324e39edf3d",
+      "adaptation": "GLSL excerpt transcribed from pinned source; native texel coordinates; explicit four histories, RGBA8 resolve, logical 720 short side, local free-rate clock, tiny-surface guard; INDEX lifecycle and normal replacement.",
+      "license": "MIT",
+      "notice": "Copyright (c) 2026 OpenMosh; MIT license in DATAMOSH/LICENSE.txt"
+    },
+    "chainHistory": "three-rgba8-one-hdr",
+    "clockBindings": {
+      "rateParam": "speed",
+      "restsAtZeroRate": false,
+      "derived": []
+    }
+  }
+};
+</script>
+<p>Local experimental port; use AFE-06 Playground.</p>

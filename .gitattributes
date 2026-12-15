@@ -5,3 +5,7 @@
 *.json text eol=lf
 *.css text eol=lf
 *.js text eol=lf
+
+# Preserve exact upstream TypeScript notices (original CRLF).
+assets/tracking/vendor/LICENSE.txt -text -whitespace
+assets/tracking/vendor/ThirdPartyNoticeText.txt -text -whitespace

@@ -1,6 +1,6 @@
 {
   "schema": "index-editorial/1",
-  "revision": "2026-12-10-owner-v12",
+  "revision": "2026-12-15-v13-owner-approved",
   "tools": [
     {
       "toolId": "IDX-001",
@@ -3262,6 +3262,252 @@
       ],
       "development": {
         "limitations": "No history or physical fluid model. Speed is nonlinear in the exported adapter, so doubling Speed quadruples the time scale. "
+      }
+    },
+    {
+      "toolId": "openmosh-ink-fade",
+      "version": "v1.0-afe-lab",
+      "fileSha256": "4ba3130215cbca635ed6452f3e81d84d845567ba20ac3eb198c8a33e909689f3",
+      "copy": {
+        "short": "Dissolve the layer below from the edges in a soft, ink-stained fade.",
+        "about": "Let the layer below disappear from the outside in, as if wet ink were eating into its edges. The image itself guides the shape of the fade: brightness, colour and texture can pull the boundary into the picture, with a dark wet rim left behind.",
+        "implementation": "Three WebGL2 passes: separable blur on half-resolution RGBA16F targets, followed by a full-resolution alpha resolve using a content-guided edge field, noise and staining. Detail sets the blur radius; Flow drives a private clock."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "behaviour": null,
+          "explanation": "The fade generally advances inward from the edges.",
+          "mapping": null
+        },
+        {
+          "key": "softness",
+          "behaviour": "Widens the transition between visible and faded areas.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "reach",
+          "behaviour": "Lets the image guide the fade deeper into the frame.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "tone",
+          "behaviour": "Biases the fade toward dark regions at negative values or bright regions at positive values.",
+          "explanation": "Zero removes this brightness preference.",
+          "mapping": null
+        },
+        {
+          "key": "colorPull",
+          "behaviour": "Makes regions close to Color fade earlier.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "detail",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "grain",
+          "behaviour": "Adds irregularity and noise to the advancing boundary.",
+          "explanation": "Also introduces a small distortion around the wet rim.",
+          "mapping": null
+        },
+        {
+          "key": "stain",
+          "behaviour": "Darkens the remaining image near the wet edge.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "flow",
+          "behaviour": "Sets the rate of the moving noise field.",
+          "explanation": "Zero returns the private clock to its resting phase.",
+          "mapping": null
+        },
+        {
+          "key": "color",
+          "behaviour": "Chooses the colour that Color pull favours.",
+          "explanation": "Does not directly colour the wet rim.",
+          "mapping": null
+        }
+      ],
+      "development": {
+        "limitations": null
+      }
+    },
+    {
+      "toolId": "openmosh-motion-mask",
+      "version": "v1.0-afe05-lab",
+      "fileSha256": "3e06230687f227de52eae3b9f723207b2d598d5132edc858568bcc917c82f884",
+      "copy": {
+        "short": "Create a simple mask based on the below layer's movements",
+        "about": "Separate moving material from the parts of the layer below that stay still. The mask compares the current image with a persistent history, so movement can leave a soft trace or become a sharply cut silhouette. Use Still to bring back the quiet areas, or Output Mask to see the moving regions in white.",
+        "implementation": "Seven WebGL2 passes: private full-resolution RGBA8 persistence, half-resolution RGB difference, separable erosion and blur on five RGBA16F targets, then a full-resolution mask resolve."
+      },
+      "parameters": [
+        {
+          "key": "threshold",
+          "behaviour": "Sets the minimum motion difference needed to reveal a region.",
+          "explanation": "Higher values reject weaker changes.",
+          "mapping": null
+        },
+        {
+          "key": "persistence",
+          "behaviour": "Sets how strongly the previous history is retained.",
+          "explanation": "Higher values make the reference adapt more slowly; at 1 it holds the previous reference.",
+          "mapping": null
+        },
+        {
+          "key": "erode",
+          "behaviour": "Shrinks detected motion regions before the final mask is applied.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "blur",
+          "behaviour": "Softens the motion field before thresholding.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "still",
+          "behaviour": "Restores the still parts of the source as the value increases.",
+          "explanation": "At zero the areas outside the mask disappear.",
+          "mapping": null
+        },
+        {
+          "key": "showMask",
+          "behaviour": "Replaces the moving image regions with white.",
+          "explanation": "Still can retain part of the underlying source even in this view.",
+          "mapping": null
+        },
+        {
+          "key": "hardCutoff",
+          "behaviour": "Switches between a hard threshold and motion-weighted visibility.",
+          "explanation": "The threshold still applies when Hard Cutoff is off.",
+          "mapping": null
+        }
+      ],
+      "development": {
+        "limitations": null
+      }
+    },
+    {
+      "toolId": "openmosh-datamosh",
+      "version": "v1.0-afe06-lab",
+      "fileSha256": "170f3f930dbba7fb0352c5f9a6ee5cae48d040b32b853f68e75092605132d27b",
+      "copy": {
+        "short": "Let one frame leak into the next in drifting, broken blocks.",
+        "about": "Rebuild the picture from its own recent past, carrying old image material along the motion of the new frame. Push Mosh and Smear for longer, more broken trails; let fresh keyframes bring the picture back, or carry the distortion through cuts.",
+        "implementation": "Five WebGL2 passes: block motion estimation and reconstruction in luma/chroma space, four private histories (three RGBA8 and one RGBA16F), atomic history commit and full-resolution RGBA8 resolve."
+      },
+      "parameters": [
+        {
+          "key": "amount",
+          "behaviour": "Controls how strongly reconstruction discards fresh image information.",
+          "explanation": "Higher values retain more corruption and reduce correction of block errors.",
+          "mapping": "Use a rising envelope to build corruption between keyframes."
+        },
+        {
+          "key": "smear",
+          "behaviour": "Scales the displacement of old image material along estimated motion vectors.",
+          "explanation": "Zero removes vector displacement, but not the other reconstruction artefacts.",
+          "mapping": "Try short Smear accents against a steady Mosh setting."
+        },
+        {
+          "key": "bloom",
+          "behaviour": "Lets strong motion vectors persist instead of quickly averaging them away.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "cuts",
+          "behaviour": "Keeps the previous reconstructed image through detected scene cuts.",
+          "explanation": "Off allows detected cuts to restore the current picture.",
+          "mapping": null
+        },
+        {
+          "key": "speed",
+          "behaviour": "Sets the rate of fresh keyframes per second.",
+          "explanation": "Zero disables periodic keyframes; the clock is free-running, not beat-synchronised.",
+          "mapping": null
+        }
+      ],
+      "development": {
+        "limitations": "Simulates compression artefacts; does not encode or modify an actual video bitstream. Keyframes / s is a free-running clock, not beat sync. History is memory-intensive; the host retains its 128 MiB budget."
+      }
+    },
+    {
+      "toolId": "openmosh-tracking",
+      "version": "v1.3-afe07f-lab",
+      "fileSha256": "3777b26df9659ab803218e5d758580f4a31bbda8064e3c2bedaa75a3578b6f66",
+      "copy": {
+        "short": "Turn moving details into a field of tracked boxes, labels and colour.",
+        "about": "Draw a live HUD over details, bright regions or movement in the picture. Boxes follow detected targets and can carry coordinates, IDs or telemetry; their interiors can also become small windows of altered colour. Raise Sensitivity to pick up weaker features, or keep the field sparse and selective.",
+        "implementation": "OpenMosh-derived CPU saliency and tracking, INDEX sensitivity mapping, bounded retirement and reacquisition, fixed-at-acquisition box geometry, GPU rendering and a compact label atlas."
+      },
+      "parameters": [
+        {
+          "key": "count",
+          "behaviour": "Sets the maximum number of tracked targets.",
+          "explanation": "The actual number depends on valid candidates in the image.",
+          "mapping": null
+        },
+        {
+          "key": "follow",
+          "behaviour": "Chooses the source of detection: Detail, Light or Motion.",
+          "explanation": "Motion does not fall back to static features.",
+          "mapping": null
+        },
+        {
+          "key": "sensitivity",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "size",
+          "behaviour": "Sets the scale of the target boxes.",
+          "explanation": "Box geometry is fixed at acquisition until a target retires.",
+          "mapping": null
+        },
+        {
+          "key": "fill",
+          "behaviour": "Selects a plain HUD or a colour treatment inside the boxes.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "thickness",
+          "behaviour": null,
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "labels",
+          "behaviour": "Chooses coordinates, IDs, telemetry or no text.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "textSize",
+          "behaviour": "Sets the size of the target labels.",
+          "explanation": null,
+          "mapping": null
+        },
+        {
+          "key": "color",
+          "behaviour": "Sets the HUD colour used for the tracking display.",
+          "explanation": null,
+          "mapping": null
+        }
+      ],
+      "development": {
+        "limitations": "Up to 48 valid targets; the actual count depends on the image and detection mode. This is visual feature tracking, not object recognition. Full context-loss recovery is not yet qualified. No independent colour-opacity control."
       }
     }
   ]

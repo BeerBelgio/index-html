@@ -1,0 +1,13 @@
+{
+  "schema": "MC01_ATTRIBUTION_V1",
+  "repository_id": 1383674086,
+  "pull_request": 34,
+  "mandate_ref": "DES-INDEX-0.27.0-AFE-INTEGRATION-20261215",
+  "executor_role": "OWNER_DELEGATED",
+  "executors": [
+    "Echo"
+  ],
+  "collaboration": "NONE_DECLARED",
+  "acceptance": "OWNER_AUTHENTICATED_MERGE",
+  "scope": "EXACT_PR_HEAD"
+}
