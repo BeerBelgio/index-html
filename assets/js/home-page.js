@@ -554,7 +554,7 @@
       <div class="tool-card-copy">
         <div class="tool-card-meta">
           <div class="tool-card-tags"><span class="tool-card-tag tool-category">${tool.toolType === "effect" ? "FX" : "GENERATOR"}</span>${tags}</div>
-          <span class="tool-card-version">${escapeHtml(tool.version || '')}</span>
+          <span class="tool-card-version">${escapeHtml(tool.publicVersion || tool.version || '')}</span>
         </div>
         <h3>${escapeHtml(tool.name)}</h3>
         <p>${escapeHtml(editorial.view(tool).copy?.short || '')}</p>

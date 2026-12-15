@@ -131,9 +131,9 @@ This is same-owner project lineage rather than a third-party dependency or licen
 Source: https://github.com/zivavu/OpenMosh  
 Source licence: MIT
 
-Included code, not only a reference: the effects in `openmosh-fx/` are OpenMosh's shaders, exported unchanged apart from a header that adapts them to the INDEX FX host. They stay under OpenMosh's MIT licence (`openmosh-fx/LICENSE.md`), not this repository's PolyForm Noncommercial licence, and each file carries the notice in its first comment and `effect.provenance`.
+Included code, not only a reference: the original 38 effects in `openmosh-fx/` are OpenMosh's shaders, exported unchanged apart from a header that adapts them to the INDEX FX host. The four additional INDEX adaptations are described in the Advanced FX Engine section below. They stay under OpenMosh's MIT licence (`openmosh-fx/LICENSE.md`), not this repository's PolyForm Noncommercial licence, and each file carries the notice in its first comment and `effect.provenance`.
 
-Some of those effects were ported to OpenMosh from X-PostProcessing-Library (MIT) and Vidvox ISF-Files (MIT); their files carry those notices too. The OpenMosh effects are listed in the separate `data/fx.json` catalogue; the generator audit statement above does not cover these FX.
+Some of those effects were ported to OpenMosh from X-PostProcessing-Library (MIT) and Vidvox ISF-Files (MIT); their files carry those notices too. The original 38 OpenMosh effects are listed in the pinned `data/fx.json` Benchmark catalogue; the creative catalogue is `data/fx-afe-i2.json`; the generator audit statement above does not cover these FX.
 
 
 ## Internal lineage
@@ -145,3 +145,8 @@ Some of those effects were ported to OpenMosh from X-PostProcessing-Library (MIT
 ## Trademarks and project names
 
 Project names, repository names, product names and cultural references are used for identification, compatibility, attribution or descriptive context only. No affiliation with or endorsement by the referenced authors, repositories, products, artists or Sketch is implied.
+
+
+## Advanced FX Engine — four INDEX adaptations
+
+Ink Fade, Motion Mask, Datamosh and Tracking are INDEX adaptations of OpenMosh, pinned to commit `7117aff5683bc74c870cc6c34b1f9cd7e2c80780`. They are not unchanged shader exports. Their original HTML notices and manifest provenance are retained; MIT licence: `openmosh-fx/LICENSE.md` and `assets/tracking/upstream/LICENSE`. The original TypeScript source closure and the locally bundled TypeScript 5.8.3 compiler are included for the qualified Tracking runtime; compiler licence and notices: `assets/tracking/vendor/LICENSE.txt` and `assets/tracking/vendor/ThirdPartyNoticeText.txt` (Apache-2.0). No remote package resolution.

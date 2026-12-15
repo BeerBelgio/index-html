@@ -1,12 +1,12 @@
 # INDEX HTML
 
 **CREATIVE CODE FOR VISUAL SYSTEMS**  
-An independently developed, source-available visual tool ecosystem by BeerBelgio: 20 original HTML generators and 38 OpenMosh effects, a five-layer Playground and a browser-local Benchmark.
+An independently developed, source-available visual tool ecosystem by BeerBelgio: 20 original HTML generators and 42 OpenMosh-derived effects, a five-layer Playground and a browser-local Benchmark.
 
 - **Website:** https://beerbelgio.github.io/index-html/
 - **Playground:** https://beerbelgio.github.io/index-html/playground.html
 - **Repository:** https://github.com/BeerBelgio/index-html
-- **Current platform build:** `0.26.0` (Generator Optimization; INDEX Benchmark 0.4.2 / Current Revision Only & Partial Import). The generator contract v1.0 remains unchanged.
+- **Current platform build:** `0.27.0` (Advanced FX Engine; INDEX Benchmark 0.4.2 remains unchanged). The generator contract v1.0 remains unchanged.
 - **Benchmark:** https://beerbelgio.github.io/index-html/labs/benchmark/
 
 ## What INDEX is
@@ -17,13 +17,17 @@ INDEX Playground is a five-layer browser environment for loading catalog or loca
 
 ## Editorial catalogue
 
-The public homepage and tool pages use the owner-reviewed editorial layer in `data/editorial.json`, with stable tool IDs and exact creative revision bindings in `data/editorial-bindings.json`. The two current technical catalogues (`data/tools.json`, `data/fx.json`) remain the source for tool identity, downloads, Playground and Benchmark. Intentional blank notes are not displayed. See [editorial maintenance and validation](labs/editorial-review/INTEGRATION.md). Changes to wording do not create a new creative tool version.
+The public homepage and tool pages use the owner-reviewed editorial layer in `data/editorial.json`, with stable tool IDs and exact creative revision bindings in `data/editorial-bindings.json`. The creative catalogue uses `data/tools.json` and `data/fx-afe-i2.json` (20 GEN + 42 FX); the original `data/tools.json` and `data/fx.json` are byte-pinned for Benchmark 0.4.2 (20 GEN + 38 FX). The editorial inventory v13 covers 62 tools and 424 controls. Intentional blank notes are not displayed. See [editorial maintenance and validation](labs/editorial-review/INTEGRATION.md). Changes to wording do not create a new creative tool version.
+
+## Advanced FX Engine
+
+Original-input access, bounded clocks, explicit HDR multipass targets, independent history chains and fixed Tracking analysis extend the provisional FX API. The five-layer BG and Dual FX model and generator contract v1.0 remain unchanged. See [engine contract and qualification boundary](docs/ADVANCED-FX-ENGINE.md) and [0.27.0 candidate notes](docs/releases/0.27.0.md). Motion Mask I2 retains its documented M5 reference-parity reservation. Native integration smoke passed 12/12 on Intel and M5; owner final UI and hosted candidate checks are separate gates.
 
 ## Tool contract
 
 The canonical manifest is `window.INDEX_TOOL`, with `indexDraw(state, hostContext)` and `indexResize(width, height)` for generator tools. Each manifest declares `role`, `toolId`, `capabilities`, controls and defaults. See [INDEX Tool Contract](docs/INDEX-TOOL-CONTRACT.md).
 
-All 20 generators also expose a Sketch-compatible *derived mirror* (`SKETCH_TOOL`, `sketchDraw`, `sketchResize`) inside the same HTML. INDEX provides backwards compatibility for legacy Sketch manifests; new development uses INDEX as the source of truth. The current 20 generators require either Canvas2D or WebGL1; host capabilities determine support. The Playground includes an experimental `fragment-webgl2` FX API for local multipass and per-instance GPU history ([provisional FX documentation](docs/labs/FX-WEBGL2-PROVISIONAL-API.md)); this FX contract is **not frozen**, is not proven numerically equivalent to Bridge, and supports the 38 specifically adapted OpenMosh exports; compatibility with other OpenMosh versions, arbitrary FX or Bridge is not certified. Two-input compositors and direct audio-driven engines remain future work.
+All 20 generators also expose a Sketch-compatible *derived mirror* (`SKETCH_TOOL`, `sketchDraw`, `sketchResize`) inside the same HTML. INDEX provides backwards compatibility for legacy Sketch manifests; new development uses INDEX as the source of truth. The current 20 generators require either Canvas2D or WebGL1; host capabilities determine support. The Playground includes an experimental `fragment-webgl2` FX API for local multipass and per-instance GPU history ([provisional FX documentation](docs/labs/FX-WEBGL2-PROVISIONAL-API.md)); this FX contract is **not frozen**, is not proven numerically equivalent to Bridge, and supports the 38 original OpenMosh exports and four additional INDEX adaptations; compatibility with other OpenMosh versions, arbitrary FX or Bridge is not certified. Two-input compositors and direct audio-driven engines remain future work.
 
 The tool's color `hostContext.colorOpacity` values range from 0 to 1 without consuming numeric parameter slots. The INDEX schema itself is not limited by the present 12-parameter/4-color Bridge UI.
 
@@ -37,7 +41,7 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 
 ## OpenMosh FX
 
-38 standalone effects adapted and exported by [zivavu](https://github.com/zivavu) from [OpenMosh](https://github.com/zivavu/OpenMosh), preserved under MIT with upstream notices. They have their own catalogue and can be previewed, downloaded individually and loaded into the Playground. Download All remains a generator-only bundle.
+38 standalone effects adapted and exported by [zivavu](https://github.com/zivavu) from [OpenMosh](https://github.com/zivavu/OpenMosh), plus four INDEX adaptations (Ink Fade, Motion Mask, Datamosh and Tracking), preserved under MIT with upstream notices. They have their own catalogue and can be previewed, downloaded individually and loaded into the Playground. Download All remains a generator-only bundle.
 
 ## INDEX Benchmark — 0.4.2 / Current Revision Only & Partial Import
 
@@ -45,7 +49,7 @@ The tool's color `hostContext.colorOpacity` values range from 0 to 1 without con
 
 The [benchmark](labs/benchmark/) consolidates the earlier local Global and Serial FX laboratories into a static browser-local interface. Single, Paired FX, Standard, Global and Serial FX modes require no account or result submission service. Experimental A/B requires a separate trusted local installation. The public website has no automatic contribution or dataset write path.
 
-[Performance evidence and maintainer workflow](performance/README.md): 4,046 compact reference observations across seven reviewed runs from Intel and Apple M5, covering all 58 current tool revisions. The 2,088 retained records are unchanged; the new live Global 8 s matrices contribute 978 Intel PASS observations (two failed generator loads excluded through explicit partial admission) and 980 M5 PASS observations. The default import remains strict. Original full diagnostics stay private; no automatic contribution or dataset write path. Cadence anomalies remain under investigation. Benchmark versioning is independent of the platform build.
+[Performance evidence and maintainer workflow](performance/README.md): 4,046 compact reference observations across seven reviewed runs from Intel and Apple M5, covering the 58 revisions in the frozen Benchmark reference scope. The 2,088 retained records are unchanged; the new live Global 8 s matrices contribute 978 Intel PASS observations (two failed generator loads excluded through explicit partial admission) and 980 M5 PASS observations. The default import remains strict. Original full diagnostics stay private; no automatic contribution or dataset write path. Cadence anomalies remain under investigation. Benchmark versioning is independent of the platform build.
 
 ## Project structure
 
@@ -80,7 +84,7 @@ For 0.25.0, the maintainer accepted the complete editorial inventory and reporte
 
 For 0.23.0, PRs #16–19 preserve original OpenMosh ancestry and the 20 generator modules. The consolidated Benchmark passed 92/92 CI checks (72 Node contract/data/UI checks and 20 real Chromium checks); the accepted Intel/M5 acquisitions are separate evidence. No new native matrix or A/B performance claim. Broad browser/GPU parity and Bridge FX compatibility remain unverified; CF-001 remains open. See [integration gate](https://github.com/BeerBelgio/index-html/actions/runs/46639400224).
 
-Platform build metadata is carried by the public page `index-html-build` meta tag and used by Download All. The generator catalogue now identifies the current platform (`project.releaseBuild` 0.26.0). Historical acquisition provenance remains immutable; current catalogue and module hashes are bound by the separate acquisition manifest.
+Platform build metadata is carried by the public page `index-html-build` meta tag and used by Download All. The pinned generator catalogue retains `project.releaseBuild` 0.26.0 for historical acquisition identity; Download All uses the current page build 0.27.0. Historical acquisition provenance remains immutable; current catalogue and module hashes are bound by the separate acquisition manifest.
 
 ## License and provenance
 

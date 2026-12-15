@@ -2,6 +2,13 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
+## [0.27.0] — Advanced FX Engine
+
+- Added four OpenMosh-derived FX: Ink Fade, Motion Mask, Datamosh and Tracking. Creative catalogue: 20 GEN / 42 FX; editorial v13 covers 424 controls.
+- Extended provisional FX API with original input, HDR multipass, bounded clocks, private history chains and fixed CPU/GPU Tracking; existing generator contract, BG and Dual FX preserved.
+- Native standalone integration: Intel 12/12 and M5 12/12. Motion Mask I2 M5 original-reference parity REVIEW retained with owner-approved reservation; no claim of complete cross-platform parity.
+- Benchmark 0.4.2, 58-tool reference scope and all acquisition/provenance pins unchanged. Historical evidence NO_CREDIT; no MC02 enrollment. GitHub Release publication is separate.
+
 ## [0.26.0] — FINAL (Generator Optimization)
 - Integrates eleven owner-accepted optimized generator revisions (ten WebGL1 and one Canvas2D), preserving controls and the generator contract. No experimental alternatives, FX or compositor changes.
 - Benchmark 0.4.1: Current Revision Only. Excludes 220 superseded observations, retains 2,088 unchanged observations across 47 measured tools; eleven new revisions were initially unmeasured by the reference protocol, before the 0.4.2 LIVE acquisitions. A/B evidence is separate. Historical releases remain available in Git.

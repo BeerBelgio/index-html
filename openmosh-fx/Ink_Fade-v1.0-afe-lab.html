@@ -1,0 +1,191 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 OpenMosh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en"><meta charset="utf-8"><title>Ink Fade — AFE lab candidate</title><h1>Ink Fade</h1><p>Experimental INDEX manifest. Use the accompanying laboratory, not the current production Playground.</p><script>
+window.INDEX_TOOL = {
+  "schemaVersion": 1,
+  "role": "effect",
+  "name": "Ink Fade",
+  "version": "v1.0-afe-lab",
+  "author": "OpenMosh",
+  "capabilities": {
+    "requires": {
+      "renderer": "fragment-webgl2",
+      "visualInput": "lower-composite",
+      "audioInput": "none",
+      "originalInput": "instance-input",
+      "advancedPasses": "scaled-targets",
+      "composition": "replace",
+      "clockBindings": "rate-affine"
+    },
+    "supports": {
+      "colorOpacity": false
+    }
+  },
+  "params": [
+    {
+      "key": "amount",
+      "label": "Amount",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.35
+    },
+    {
+      "key": "softness",
+      "label": "Softness",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.35
+    },
+    {
+      "key": "reach",
+      "label": "Reach",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.3
+    },
+    {
+      "key": "tone",
+      "label": "Tone",
+      "min": -1,
+      "max": 1,
+      "step": 0.01,
+      "default": -0.5
+    },
+    {
+      "key": "colorPull",
+      "label": "Color pull",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.5
+    },
+    {
+      "key": "grain",
+      "label": "Grain",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.5
+    },
+    {
+      "key": "stain",
+      "label": "Stain",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.3
+    },
+    {
+      "key": "flow",
+      "label": "Flow",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 0
+    }
+  ],
+  "colors": [
+    {
+      "key": "color",
+      "label": "Color",
+      "default": "#000000"
+    }
+  ],
+  "audio": [
+    "amount",
+    "softness",
+    "reach",
+    "tone",
+    "colorPull",
+    "detail",
+    "grain",
+    "stain",
+    "flow"
+  ],
+  "effect": {
+    "apiVersion": 2,
+    "type": "fragment-webgl2",
+    "moduleId": "openmosh-ink-fade",
+    "moduleVersion": "v1.0-afe-lab",
+    "history": false,
+    "originalInput": true,
+    "advancedPasses": true,
+    "composition": "replace",
+    "clockBindings": {
+      "rateParam": "flow",
+      "restsAtZeroRate": true,
+      "derived": [
+        {
+          "uniform": "u_radius",
+          "param": "detail",
+          "scale": -12,
+          "offset": 14
+        }
+      ]
+    },
+    "passes": [
+      {
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_radius;\nvoid main() {\n  if (u_radius \u003c= 0.001) { outColor = omLinear(u_texture, v_uv); return; }\n  // Pixel size from the effect frame, so blur width ignores pre-pass downsampling.\n  vec2 px = 1.0 / u_resolution;\n  float spread = u_radius * 3.0;\n  float sigma = spread * 0.4;\n  float invSigma2 = 1.0 / max(sigma * sigma, 0.001);\n  vec4 sum = omLinear(u_texture, v_uv);\n  float totalW = 1.0;\n  const int R = 16;\n  float step = spread / float(R);\n  for (int i = 1; i \u003c= R; i++) {\n    float fi = float(i) * step;\n    float w = exp(-fi * fi * invSigma2);\n    vec2 off = vec2(fi * px.x, 0.0);\n    sum += (omLinear(u_texture, v_uv + off) + omLinear(u_texture, v_uv - off)) * w;\n    totalW += 2.0 * w;\n  }\n  outColor = sum / totalW;\n}",
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        }
+      },
+      {
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_radius;\nvoid main() {\n  if (u_radius \u003c= 0.001) { outColor = omLinear(u_texture, v_uv); return; }\n  vec2 px = 1.0 / u_resolution;\n  float spread = u_radius * 3.0;\n  float sigma = spread * 0.4;\n  float invSigma2 = 1.0 / max(sigma * sigma, 0.001);\n  vec4 bloom = omLinear(u_texture, v_uv);\n  float totalW = 1.0;\n  const int R = 16;\n  float step = spread / float(R);\n  for (int i = 1; i \u003c= R; i++) {\n    float fi = float(i) * step;\n    float w = exp(-fi * fi * invSigma2);\n    vec2 off = vec2(0.0, fi * px.y);\n    bloom += (omLinear(u_texture, v_uv + off) + omLinear(u_texture, v_uv - off)) * w;\n    totalW += 2.0 * w;\n  }\n  outColor = bloom / totalW;\n}",
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        }
+      },
+      {
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nfloat hash(vec2 p) {\n  return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);\n}\nfloat vnoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),\n             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);\n}\nfloat fbm(vec2 p) {\n  return vnoise(p) * 0.55 + vnoise(p * 2.13 + 5.0) * 0.3\n       + vnoise(p * 4.41 + 9.0) * 0.15;\n}\nuniform sampler2D uOriginal;\n#define u_original uOriginal\n#define u_mediaFill 1.0\nuniform float u_amount;\nuniform float u_softness;\nuniform float u_reach;\nuniform float u_tone;\nuniform vec4 u_color;\nuniform float u_colorPull;\nuniform float u_grain;\nuniform float u_stain;\nvoid main() {\n  float aspect = u_resolution.x / max(u_resolution.y, 1.0);\n  vec2 P = vec2(v_uv.x * aspect, v_uv.y);\n  float t = u_time * 0.15;\n  vec2 q = P * 2.2;\n  vec2 warp = vec2(fbm(q + vec2(t, 0.0)), fbm(q + 31.7 - vec2(0.0, t))) - 0.5;\n\n  // 0 in the middle, 1 at the media's sides (not the bleed margin's), past 1 in the corners.\n  vec2 d = abs(v_uv + warp * 0.08 * u_grain - 0.5) * 2.0 / u_mediaFill;\n  float edge = pow(pow(d.x, 6.0) + pow(d.y, 6.0), 1.0 / 6.0);\n\n  vec3 region = omLinear(u_texture, v_uv).rgb;\n  float lum = dot(region, vec3(0.299, 0.587, 0.114));\n  float near = 1.0 - smoothstep(0.08, 0.55, distance(region, u_color.rgb));\n  // Positive gives way sooner: dark parts for a negative tone, bright for a positive one.\n  float content = u_tone * (lum * 2.0 - 1.0) + u_colorPull * near * 1.5;\n  // The picture always steers the ink near the edges; Reach lets it steer deep inside.\n  float steer = mix(smoothstep(0.3, 1.0, edge), 1.0, u_reach);\n  float ragged = (fbm(P * 9.0 + t * 0.6) - 0.5) * 0.18 + (vnoise(P * 40.0) - 0.5) * 0.04;\n  float score = edge + content * 0.6 * steer + ragged * u_grain;\n\n  float threshold = mix(1.5, -0.8, u_amount);\n  float width = mix(1.5 / u_resolution.y, 0.6, u_softness * u_softness);\n  float cover = smoothstep(threshold - width, threshold, score);\n  // The ends of the slider are exact: none of it at 0, all of it at 1.\n  cover *= smoothstep(0.0, 0.04, u_amount);\n  cover = max(cover, smoothstep(0.96, 1.0, u_amount));\n\n  // A wet rim on the side that stays, darkened toward the picture's own colour.\n  float rim = exp(-max(threshold - score, 0.0) / 0.04) * (1.0 - cover);\n  vec4 c = omNearest(u_original, v_uv + warp * rim * 0.015 * u_grain);\n  vec3 ink = mix(vec3(0.02, 0.02, 0.035), region * 0.2, 0.6);\n  float paper = 0.7 + 0.3 * vnoise(P * 120.0);\n  vec3 col = mix(c.rgb, ink, clamp(rim * u_stain * 0.9 * paper, 0.0, 0.9));\n  outColor = vec4(col, c.a * (1.0 - cover));\n}",
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        }
+      }
+    ],
+    "provenance": {
+      "author": "OpenMosh",
+      "source": "https://github.com/zivavu/OpenMosh/blob/7117aff5683bc74c870cc6c34b1f9cd7e2c80780/src/lib/effects/catalog/ink-fade.ts",
+      "adaptation": "INDEX AFE01\u201304 lab: UV, filtering, 720px logical frame, original input, affine radius, Flow phase, full-frame mediaFill=1, vec4 color, replacement",
+      "license": "MIT",
+      "notice": "Copyright (c) 2026 OpenMosh"
+    }
+  }
+};
+</script></html>

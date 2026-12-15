@@ -1,0 +1,186 @@
+<!doctype html><meta charset="utf-8"><title>Motion Mask — AFE-05 LAB</title>
+<!-- MIT License
+
+Copyright (c) 2026 OpenMosh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<script>
+window.INDEX_TOOL = {
+  "schemaVersion": 1,
+  "role": "effect",
+  "name": "Motion Mask",
+  "version": "v1.0-afe05-lab",
+  "author": "OpenMosh",
+  "capabilities": {
+    "requires": {
+      "renderer": "fragment-webgl2",
+      "visualInput": "lower-composite",
+      "audioInput": "none",
+      "originalInput": "instance-input",
+      "advancedPasses": "scaled-targets",
+      "composition": "replace",
+      "passHistory": "first-rgba8"
+    }
+  },
+  "params": [
+    {
+      "key": "threshold",
+      "label": "Threshold",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.25,
+      "type": "range"
+    },
+    {
+      "key": "persistence",
+      "label": "Persistence",
+      "min": 0.9,
+      "max": 1,
+      "step": 0.001,
+      "default": 0.95,
+      "type": "range"
+    },
+    {
+      "key": "erode",
+      "label": "Erode",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0,
+      "type": "range"
+    },
+    {
+      "key": "blur",
+      "label": "Blur",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0,
+      "type": "range"
+    },
+    {
+      "key": "still",
+      "label": "Still",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0,
+      "type": "range"
+    },
+    {
+      "key": "showMask",
+      "label": "Output Mask",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 0,
+      "type": "checkbox"
+    },
+    {
+      "key": "hardCutoff",
+      "label": "Hard Cutoff",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1,
+      "type": "checkbox"
+    }
+  ],
+  "colors": [],
+  "audio": [
+    "threshold",
+    "persistence",
+    "erode",
+    "blur",
+    "still"
+  ],
+  "effect": {
+    "apiVersion": 2,
+    "type": "fragment-webgl2",
+    "moduleId": "motion-mask",
+    "moduleVersion": "1.0-afe05-lab",
+    "history": false,
+    "originalInput": true,
+    "advancedPasses": true,
+    "composition": "replace",
+    "passHistory": "first-rgba8",
+    "passes": [
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_persistence;\nuniform sampler2D uPassHistory;\nvoid main() {\n  outColor = mix(omNearest(u_texture, v_uv), omNearest(uPassHistory, v_uv), u_persistence);\n}"
+      },
+      {
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size) + vec2(0.000, 0.001))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform sampler2D uOriginal;\nvoid main() {\n  vec3 s = omNearest(uOriginal, v_uv).rgb;\n  vec3 b = omNearest(u_texture, v_uv).rgb;\n  outColor = vec4(abs(s.r - b.r) + abs(s.g - b.g) + abs(s.b - b.b));\n}"
+      },
+      {
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_erode;\nvoid main() {\n  int r = int(min(floor(u_erode), 6.0));\n  if (r <= 0) { outColor = vec4(omLinear(u_texture, v_uv).r); return; }\n  vec2 px = 1.0 / vec2(textureSize(u_texture, 0));\n  float m = 1e9;\n  for (int i = -r; i <= r; i++) {\n    m = min(m, omLinear(u_texture, v_uv + vec2(float(i) * px.x, 0.0)).r);\n  }\n  outColor = vec4(m);\n}"
+      },
+      {
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_erode;\nvoid main() {\n  int r = int(min(floor(u_erode), 6.0));\n  if (r <= 0) { outColor = vec4(omLinear(u_texture, v_uv).r); return; }\n  vec2 px = 1.0 / vec2(textureSize(u_texture, 0));\n  float m = 1e9;\n  for (int i = -r; i <= r; i++) {\n    m = min(m, omLinear(u_texture, v_uv + vec2(0.0, float(i) * px.y)).r);\n  }\n  outColor = vec4(m);\n}"
+      },
+      {
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_blur;\nvoid main() {\n  int ri = int(min(floor(u_blur), 6.0));\n  if (ri <= 0) { outColor = vec4(omLinear(u_texture, v_uv).r); return; }\n  vec2 px = 1.0 / vec2(textureSize(u_texture, 0));\n  float sum = 0.0;\n  for (int i = -ri; i <= ri; i++) {\n    sum += omLinear(u_texture, v_uv + vec2(float(i) * px.x, 0.0)).r;\n  }\n  outColor = vec4(sum / (2.0 * float(ri) + 1.0));\n}"
+      },
+      {
+        "target": {
+          "scale": 0.5,
+          "format": "RGBA16F"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_blur;\nvoid main() {\n  int ri = int(min(floor(u_blur), 6.0));\n  if (ri <= 0) { outColor = vec4(omLinear(u_texture, v_uv).r); return; }\n  vec2 px = 1.0 / vec2(textureSize(u_texture, 0));\n  float sum = 0.0;\n  for (int i = -ri; i <= ri; i++) {\n    sum += omLinear(u_texture, v_uv + vec2(0.0, float(i) * px.y)).r;\n  }\n  outColor = vec4(sum / (2.0 * float(ri) + 1.0));\n}"
+      },
+      {
+        "target": {
+          "scale": 1,
+          "format": "RGBA8"
+        },
+        "fragment": "#version 300 es\nprecision highp float;\nuniform sampler2D uInput;\nuniform vec2 uResolution;\nuniform float uTime;\nin vec2 vUV;\nout vec4 outColor;\n#define u_texture uInput\n#define v_uv vec2(vUV.x, 1.0 - vUV.y)\n#define u_time uTime\n#define u_resolution (uResolution * (720.0 / max(min(uResolution.x, uResolution.y), 1.0)))\nvec2 omMirror(vec2 uv) {\n  vec2 m = mod(uv, 2.0);\n  return mix(m, 2.0 - m, step(1.0, m));\n}\nvec4 omLinear(sampler2D s, vec2 uv) {\n  vec2 m = omMirror(uv);\n  return texture(s, vec2(m.x, 1.0 - m.y));\n}\nvec4 omNearest(sampler2D s, vec2 uv) {\n  ivec2 size = textureSize(s, 0);\n  ivec2 q = clamp(ivec2(floor(omMirror(uv) * vec2(size))), ivec2(0), size - 1);\n  return texelFetch(s, ivec2(q.x, size.y - 1 - q.y), 0);\n}\nuniform float u_threshold;\nuniform float u_still;\nuniform float u_showMask;\nuniform float u_hardCutoff;\nuniform sampler2D uOriginal;\nvoid main() {\n  vec4 src = omNearest(uOriginal, v_uv);\n  float m = omLinear(u_texture, v_uv).r;\n  // What holds still shows through at u_still; nothing at all at 0.\n  vec4 base = src * u_still;\n  if (m <= u_threshold) {\n    outColor = base;\n    return;\n  }\n  vec4 moving = u_showMask > 0.5 ? vec4(1.0) : src;\n  float w = u_hardCutoff > 0.5 ? 1.0 : clamp(m, 0.0, 1.0);\n  outColor = mix(base, moving, w);\n}"
+      }
+    ],
+    "provenance": {
+      "author": "OpenMosh",
+      "source": "zivavu/OpenMosh@7117aff5683bc74c870cc6c34b1f9cd7e2c80780 src/lib/effects/catalog/motion-mask.ts (6ff8dd2b968ae2e59a46f66f01458e74530af676)",
+      "adaptation": "INDEX v2 AFE-05 laboratory: explicit targets, first pass history, mirrored sampling, logical top-left UV and replacement. INDEX lifecycle.",
+      "license": "MIT",
+      "notice": "Copyright (c) 2026 OpenMosh; MIT license in PORT/LICENSE.txt"
+    }
+  }
+};
+</script>
+<p>Experimental INDEX AFE-05 manifest. Use the local laboratory; not supported by the production Playground.</p>

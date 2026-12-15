@@ -2429,6 +2429,193 @@
           "audioEligible": true
         }
       ]
+    },
+    {
+      "toolId": "openmosh-ink-fade",
+      "version": "v1.0-afe-lab",
+      "file": "openmosh-fx/Ink_Fade-v1.0-afe-lab.html",
+      "sha256": "4ba3130215cbca635ed6452f3e81d84d845567ba20ac3eb198c8a33e909689f3",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "audioEligible": true
+        },
+        {
+          "key": "softness",
+          "label": "Softness",
+          "audioEligible": true
+        },
+        {
+          "key": "reach",
+          "label": "Reach",
+          "audioEligible": true
+        },
+        {
+          "key": "tone",
+          "label": "Tone",
+          "audioEligible": true
+        },
+        {
+          "key": "colorPull",
+          "label": "Color pull",
+          "audioEligible": true
+        },
+        {
+          "key": "detail",
+          "label": "Detail",
+          "audioEligible": true
+        },
+        {
+          "key": "grain",
+          "label": "Grain",
+          "audioEligible": true
+        },
+        {
+          "key": "stain",
+          "label": "Stain",
+          "audioEligible": true
+        },
+        {
+          "key": "flow",
+          "label": "Flow",
+          "audioEligible": true
+        },
+        {
+          "key": "color",
+          "label": "Color",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-motion-mask",
+      "version": "v1.0-afe05-lab",
+      "file": "openmosh-fx/Motion_Mask-v1.0-afe05-lab.html",
+      "sha256": "3e06230687f227de52eae3b9f723207b2d598d5132edc858568bcc917c82f884",
+      "controls": [
+        {
+          "key": "threshold",
+          "label": "Threshold",
+          "audioEligible": true
+        },
+        {
+          "key": "persistence",
+          "label": "Persistence",
+          "audioEligible": true
+        },
+        {
+          "key": "erode",
+          "label": "Erode",
+          "audioEligible": true
+        },
+        {
+          "key": "blur",
+          "label": "Blur",
+          "audioEligible": true
+        },
+        {
+          "key": "still",
+          "label": "Still",
+          "audioEligible": true
+        },
+        {
+          "key": "showMask",
+          "label": "Output Mask",
+          "audioEligible": false
+        },
+        {
+          "key": "hardCutoff",
+          "label": "Hard Cutoff",
+          "audioEligible": false
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-datamosh",
+      "version": "v1.0-afe06-lab",
+      "file": "openmosh-fx/Datamosh-v1.0-afe06-lab.html",
+      "sha256": "170f3f930dbba7fb0352c5f9a6ee5cae48d040b32b853f68e75092605132d27b",
+      "controls": [
+        {
+          "key": "amount",
+          "label": "Mosh",
+          "audioEligible": true
+        },
+        {
+          "key": "smear",
+          "label": "Smear",
+          "audioEligible": true
+        },
+        {
+          "key": "bloom",
+          "label": "Bloom",
+          "audioEligible": false
+        },
+        {
+          "key": "cuts",
+          "label": "Mosh through cuts",
+          "audioEligible": false
+        },
+        {
+          "key": "speed",
+          "label": "Keyframes / s",
+          "audioEligible": true
+        }
+      ]
+    },
+    {
+      "toolId": "openmosh-tracking",
+      "version": "v1.3-afe07f-lab",
+      "file": "openmosh-fx/Tracking-v1.3-afe07f-lab.html",
+      "sha256": "3777b26df9659ab803218e5d758580f4a31bbda8064e3c2bedaa75a3578b6f66",
+      "controls": [
+        {
+          "key": "count",
+          "label": "Targets",
+          "audioEligible": false
+        },
+        {
+          "key": "follow",
+          "label": "Follows",
+          "audioEligible": false
+        },
+        {
+          "key": "sensitivity",
+          "label": "Sensitivity",
+          "audioEligible": false
+        },
+        {
+          "key": "size",
+          "label": "Box Size",
+          "audioEligible": false
+        },
+        {
+          "key": "fill",
+          "label": "Fill",
+          "audioEligible": false
+        },
+        {
+          "key": "thickness",
+          "label": "Line Width",
+          "audioEligible": false
+        },
+        {
+          "key": "labels",
+          "label": "Labels",
+          "audioEligible": false
+        },
+        {
+          "key": "textSize",
+          "label": "Text Size",
+          "audioEligible": false
+        },
+        {
+          "key": "color",
+          "label": "Color",
+          "audioEligible": false
+        }
+      ]
     }
   ]
 }

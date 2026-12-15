@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
 const {reconcile,load}=require('../assets/js/index-editorial.js');
 const base=[...json('data/tools.json').tools,...json('data/fx.json').tools],candidate=[...json('labs/editorial-review/tools.candidate.json').tools,...json('labs/editorial-review/fx.candidate.json').tools],receipt=json('labs/editorial-review/source-receipt.json'),owner=json('labs/editorial-review/owner-final.json');
-const overlay=json('data/editorial.json'),bindings=json('data/editorial-bindings.json'),pins=json('labs/benchmark/acquisition.json').files;
+const fullOverlay=json('data/editorial.json'),fullBindings=json('data/editorial-bindings.json'),ids=new Set(base.map(t=>t.toolId)),overlay={...fullOverlay,tools:fullOverlay.tools.filter(t=>ids.has(t.toolId))},bindings={...fullBindings,tools:fullBindings.tools.filter(t=>ids.has(t.toolId))},pins=json('labs/benchmark/acquisition.json').files;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 let n=0;const ck=(ok,name)=>{assert.ok(ok,name);console.log('PASS '+name);n++;};
