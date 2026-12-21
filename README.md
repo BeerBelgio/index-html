@@ -18,6 +18,8 @@ Platform build **0.27.0 — Advanced FX Engine (FINAL)** offers 20 original gene
 
 The Playground lets you compose visuals from independent tools. Compatible WebGL2 layers support two effects in sequence, with independent controls, Dry/Wet and history. The optional background sits behind the five layers, not inside the layer count.
 
+<img src="labs/benchmark/wordmark.svg" alt="INDEX Benchmark" width="640">
+
 INDEX Benchmark measures how tools behave on a particular browser and computer. Its public modes run locally without an account or automatic dataset submission. Experimental A/B comparisons require a separate trusted local setup. [Performance evidence](performance/README.md).
 
 ## Compatibility and status
