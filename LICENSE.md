@@ -12,11 +12,9 @@ Canonical terms:
 
 https://polyformproject.org/licenses/noncommercial/1.0.0/
 
-Required notice:
+Required Notice: Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://beerbelgio.github.io/
 
-**Copyright © 2026 Matteo Belgiovine / BeerBelgio — https://beerbelgio.github.io/**
-
-Non-commercial use, modification and redistribution are permitted subject to the PolyForm terms. Commercial use is not granted by this repository.
+Noncommercial use, modification and redistribution are permitted under the standard PolyForm terms. Uses outside those permissions require separate agreement. The expressly permitted uses in the standard license and rights independently granted under applicable law remain unaffected.
 
 ## 2. Original documentation and creative material — CC BY-NC 4.0
 
@@ -34,7 +32,7 @@ If modified, reuse should also indicate that changes were made where required by
 
 ## 3. Commercial use
 
-Commercial use, monetised reuse, resale, paid client work, incorporation into commercial products/services, or other use primarily intended for commercial advantage or monetary compensation is not authorised under the repository licences above.
+Commercial use of original material outside the permissions of its applicable license requires a separate agreement. This does not restrict uses permitted by the standard PolyForm terms, rights under applicable law, or reuse independently permitted by upstream licenses, including the MIT-licensed OpenMosh effects.
 
 For commercial licensing, contact Matteo Belgiovine:
 
@@ -44,9 +42,9 @@ matteo.sonodgtl@gmail.com
 
 The licences above apply only to material for which Matteo Belgiovine / BeerBelgio owns the applicable rights.
 
-The current INDEX HTML tool set has been audited against its documented lineage sources. No distributed tool is currently identified as retaining meaningful third-party implementation code or structure (`adapted-from` = 0).
+The original INDEX generator set has been audited against its documented lineage sources. That generator-specific review did not identify distributed generator implementation code or structure retained from those third-party sources. The separately distributed OpenMosh effects are third-party implementation code under their own [MIT license](openmosh-fx/LICENSE.md), including upstream notices for adapted effects. Original INDEX code, including its compositor, remains within its own licensing scope. Third-party fonts and other materials retain their own terms.
 
-Several tools were nevertheless created after studying public creative-coding projects. Those relationships are documented as **inspired-by** creative/conceptual lineage in `docs/THIRD_PARTY_NOTICES.md` and in the individual tool READMEs.
+Creative and conceptual references, same-owner lineage and third-party implementation provenance are distinguished in [third-party notices](docs/THIRD_PARTY_NOTICES.md) and tool-specific documentation. The generator audit statement does not cover the separately licensed FX.
 
 If a future tool includes or adapts third-party code or material, the applicable upstream licence and required notices must be preserved for that material; this repository's licence applies only to original portions to the extent legally permitted.
 
