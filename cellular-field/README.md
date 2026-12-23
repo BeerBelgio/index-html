@@ -1,7 +1,7 @@
 # Cellular Field
 Part of **[INDEX HTML](../README.md)** — a standalone HTML visual tool.
 
-**Current file:** `Cellular_Field-v1.5.html`  
+**Current file:** `Cellular_Field-v1.6.html`  
 **Version:** v1.5  
 **Tool ID:** `IDX-004`  
 **Tool type:** `generator`  
@@ -27,7 +27,7 @@ Drift BPM sets the base temporal clock; Cell Count changes field density; Core S
 | Cell Count | `cell_count` | 0–50 | 0.1 | 10 | Yes |
 | Core Size | `core` | 0–3 | 0.01 | 0.4 | Yes |
 | Inner Gap | `inner_gap` | 0–100 | 0.1 | 25 | Yes |
-| Membrane | `membrane` | 0–200 | 0.1 | 10 | Yes |
+| Membrane | `membrane` | 0–200 | 0.1 | 5 | Yes |
 | Warp | `warp` | 0–100 | 1 | 15 | Yes |
 | Warp Scale | `warp_scale` | 0–100 | 1 | 35 | Yes |
 | Warp Drift | `warp_drift` | 0–100 | 1 | 30 | Yes |
