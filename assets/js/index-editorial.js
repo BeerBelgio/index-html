@@ -57,7 +57,8 @@
     try{
       const read=async p=>{const r=await fetcher(p,{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
       const [o,b]=await Promise.all([read('data/editorial.json'),read('data/editorial-bindings.json')]);
-      result=reconcile(base,o,b);
+      const revisions=root.IndexCatalogues?.editorial;
+      result=reconcile(base,...(revisions ? revisions(base,o,b) : [o,b]));
     }catch(e){result={view:t=>t,diagnostics:[{toolId:null,reason:e.message}],status:'fallback'};}
     if(root.document){
       root.document.documentElement.dataset.editorialStatus=result.status;

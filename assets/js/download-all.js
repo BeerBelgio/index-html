@@ -133,9 +133,9 @@
   }
 
   async function buildBundleEntries(onProgress) {
-    const catalogueResponse = await fetch('data/tools.json', { cache: 'no-store' });
-    if (!catalogueResponse.ok) throw new Error(`tools.json returned HTTP ${catalogueResponse.status}`);
-    const catalogue = await catalogueResponse.json();
+    const loader = typeof module === 'object' && module.exports
+      ? require('./index-catalogues-afe-i2.js') : globalThis.IndexCatalogues;
+    const catalogue = await loader.generators();
     // Site build metadata is independent of the byte-pinned reference catalogue.
     const platformBuild = globalThis.document?.querySelector('meta[name="index-html-build"]')?.content;
     if (/^\d+\.\d+\.\d+$/.test(platformBuild || '')) catalogue.project = {...catalogue.project, releaseBuild: platformBuild};
