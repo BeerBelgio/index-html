@@ -2,7 +2,7 @@
 Part of **[INDEX HTML](../README.md)** — a standalone HTML visual tool.
 
 **Current file:** `Cellular_Field-v1.6.html`  
-**Version:** v1.5  
+**Version:** v1.6
 **Tool ID:** `IDX-004`  
 **Tool type:** `generator`  
 **Renderer:** WebGL  

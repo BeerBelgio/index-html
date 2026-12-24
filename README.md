@@ -41,7 +41,7 @@ Original-input access, bounded clocks, explicit HDR multipass targets, independe
 
 ### Catalogue and project layout
 
-- `data/tools.json` and `data/fx-afe-i2.json`: creative catalogue (20 GEN + 42 FX). `data/tools.json` and `data/fx.json` remain byte-pinned for Benchmark 0.4.2 (20 GEN + 38 FX). Read control defaults from the HTML manifest.
+- The [public loader](assets/js/index-catalogues-afe-i2.js) combines 20 generators and 42 FX. It selects Cellular Field v1.6 for the site, Playground and Download All. The editorial text is unchanged. The benchmark still measures v1.5. `data/tools.json` and `data/fx.json` remain byte-pinned for Benchmark 0.4.2 (20 GEN + 38 FX). Read control defaults from the HTML manifest.
 - data/editorial.json, data/editorial-bindings.json: wording bound to creative revisions (editorial inventory v13: 62 tools, 424 controls). Intentional blank notes are not displayed. Editorial changes do not create new tool versions. [Maintenance](labs/editorial-review/INTEGRATION.md).
 - Tool directories and openmosh-fx/: standalone generator and adapted FX exports; see [FX credits](openmosh-fx/README.md).
 - assets/, index.html, tool.html, playground.html, about.html: site assets and public interface. sitemap.xml: catalogue discovery.

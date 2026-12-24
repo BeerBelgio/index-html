@@ -1,0 +1,43 @@
+'use strict';
+const fs = require('node:fs'), assert = require('node:assert/strict');
+const path = require('node:path'), {createHash} = require('node:crypto');
+const read = p => fs.readFileSync(path.join(__dirname, '..', p));
+const json = p => JSON.parse(read(p));
+const cf = t => t.toolId === 'IDX-004';
+const loader = require('../assets/js/index-catalogues-afe-i2.js');
+const {reconcile} = require('../assets/js/index-editorial.js');
+(async () => {
+  global.fetch = async p => ({ok:true, json:async()=>json(p), arrayBuffer:async()=>read(p)});
+  const base = json('data/tools.json'), {tools} = await loader.load();
+  assert.equal(tools.length,62);
+  assert.deepEqual(tools.filter(t=>!cf(t)),[...base.tools.filter(t=>!cf(t)),...json('data/fx-afe-i2.json').tools]);
+  const t = tools.find(cf);
+  assert.equal(t.file,'cellular-field/Cellular_Field-v1.6.html');
+  assert.equal(t.version,'v1.6');
+  const hash = createHash('sha256').update(read(t.file)).digest('hex');
+  const contract = file => read(file).toString().match(/window\.INDEX_TOOL = ([\s\S]*?);\s*\/\/ Sketch-compatible/)[1];
+  assert.equal(contract(t.file),contract(base.tools.find(cf).file).replace('Cellular Field v1.5','Cellular Field v1.6'));
+  for(const page of ['index','about','tool','playground']){
+    const html = read(page+'.html').toString();
+    assert(html.includes('index-catalogues-afe-i2.js?v=cf16'));
+    if(page==='about')assert(html.indexOf('index-catalogues-afe-i2.js') < html.indexOf('download-all.js?v=cf16'));
+  }
+  const original = [json('data/editorial.json'),json('data/editorial-bindings.json')];
+  const [o,b] = loader.editorial(tools,...original);
+  assert.equal(b.tools.find(cf).sha256,hash);
+  assert.equal(o.tools.find(cf).fileSha256,hash);
+  assert.equal(reconcile(tools,o,b).status,'approved');
+  assert.equal(original[0].tools.find(cf).version,'v1.5');
+  original[1].tools.find(cf).sha256='0'.repeat(64);
+  assert.equal(reconcile(tools,...loader.editorial(tools,...original)).status,'fallback');
+  require('../assets/js/download-all.js');
+  const {entries,catalogue} = await INDEX_DOWNLOAD_ALL.buildBundleEntries();
+  assert.equal(catalogue.tools.length,20);
+  assert.deepEqual(catalogue.tools.find(cf),t);
+  const files=entries.filter(x=>x.name.includes('Cellular_Field'));
+  assert.equal(files.length,1);
+  assert(files[0].name.endsWith('/Cellular_Field-v1.6.html'));
+  assert.deepEqual(Buffer.from(files[0].bytes),read(t.file));
+  assert.equal(base.tools.find(cf).version,'v1.5');
+  console.log('PASS Cellular Field v1.6 / 62 public entries / stale binding rejected / ZIP bytes / benchmark v1.5');
+})().catch(error=>{console.error(error);process.exitCode=1;});
