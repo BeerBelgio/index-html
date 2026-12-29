@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://beerbelgio.github.io/index-html/assets/branding/index-html-og.png" />
 
   <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/css/home-page.css?v=fx-int04" />
+  <link rel="stylesheet" href="assets/css/home-page.css?v=hp-category-01" />
 <link rel="stylesheet" href="labs/benchmark/site-nav.css">
 </head>
 <body>
@@ -80,17 +80,9 @@
 
     <section class="home-section catalogue-section">
       <div class="catalogue-heading">
-        <div class="catalogue-filters" aria-label="Filter tools">
-          <div class="tool-search" id="tool-search-shell" role="search">
-            <button id="tool-search-toggle" class="tool-search-toggle" type="button" aria-expanded="false" aria-controls="tool-search-field" aria-label="Search tools">
-              <span class="search-glyph" aria-hidden="true"></span>
-            </button>
-            <div id="tool-search-field" class="tool-search-field" hidden>
-              <input id="tool-search" type="search" autocomplete="off" placeholder="Name or tag" aria-label="Search tools by name or concept tag" />
-            </div>
-          </div>
-          <select id="tool-category-filter" aria-label="Tool category"><option value="all">ALL TOOLS</option><option value="generator">GENERATORS</option><option value="effect">FX</option></select>
-          <div id="tool-tag-filters" class="tool-tag-filters" aria-label="Concept tags"></div>
+        <div class="catalogue-filters" role="group" aria-label="Filter tools by category">
+          <button class="tool-category-button" type="button" data-category="generator" aria-pressed="false" aria-controls="tools" disabled>GENERATORS</button>
+          <button class="tool-category-button" type="button" data-category="effect" aria-pressed="false" aria-controls="tools" disabled>FX</button>
         </div>
       </div>
       <p id="tool-filter-empty" class="tool-filter-empty" hidden>No tools match this filter.</p>
@@ -126,6 +118,6 @@
 <script src="assets/tracking/sensitivity.js"></script>
 <script src="assets/tracking/host.js"></script>
 <script src="assets/js/index-fx-preview-afe.js?v=afe-rc1"></script>
-  <script src="assets/js/home-page.js?v=editorial-v13"></script>
+  <script src="assets/js/home-page.js?v=hp-category-01"></script>
 </body>
 </html>

@@ -3,11 +3,7 @@
 
   const grid = document.getElementById('tools');
   const errorBox = document.getElementById('home-error');
-  const searchInput = document.getElementById('tool-search');
-  const searchToggle = document.getElementById('tool-search-toggle');
-  const searchField = document.getElementById('tool-search-field');
-  const searchShell = document.getElementById('tool-search-shell');
-  const tagFilters = document.getElementById('tool-tag-filters');
+  const categoryButtons = [...document.querySelectorAll('.tool-category-button')];
   const emptyState = document.getElementById('tool-filter-empty');
   const canHover = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
   const homeHeader = document.getElementById('home-header');
@@ -21,10 +17,7 @@
   let heroVisible = true;
 
   const catalogue = {
-    tools: [],
     cards: [],
-    query: '',
-    tag: 'all',
     category: 'all'
   };
 
@@ -49,23 +42,6 @@
     errorBox.textContent = message;
     errorBox.hidden = false;
   }
-
-  function setSearchOpen(open) {
-    if (!searchToggle || !searchField || !searchShell) return;
-    searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    searchField.hidden = !open;
-    searchShell.classList.toggle('is-open', open);
-    document.getElementById('tool-category-filter').hidden = open;
-    if (tagFilters) tagFilters.hidden = open;
-    searchToggle.setAttribute('aria-label', open ? 'Close search' : 'Search tools');
-    if (!open && searchInput?.value) {
-      searchInput.value = '';
-      catalogue.query = '';
-      applyFilters();
-    }
-    if (open) requestAnimationFrame(() => searchInput?.focus());
-  }
-
 
   function syncStickyHeader() {
     if (!homeHeader) return;
@@ -576,49 +552,30 @@
     return a;
   }
 
-  function buildTagFilters(tools) {
-    if (!tagFilters) return;
-    const tags = [...new Set(tools.flatMap((tool) => tool.conceptTags || []))]
-      .map(String)
-      .sort((a, b) => a.localeCompare(b));
-
-    const makeButton = (label, value) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'tool-tag-filter';
-      button.dataset.tag = value;
-      button.textContent = label;
-      button.addEventListener('click', () => {
-        catalogue.tag = value;
-        tagFilters.querySelectorAll('.tool-tag-filter').forEach((item) => {
-          item.classList.toggle('is-active', item.dataset.tag === value);
-        });
-        applyFilters();
-      });
-      return button;
-    };
-
-    const all = makeButton('ALL', 'all');
-    all.classList.add('is-active');
-    tagFilters.appendChild(all);
-    for (const tag of tags) tagFilters.appendChild(makeButton(tag, tag.toLowerCase()));
-  }
-
   function applyFilters() {
-    const query = catalogue.query.trim().toLowerCase();
     let visible = 0;
-
     for (const card of catalogue.cards) {
-      const haystack = `${card.dataset.toolName} ${card.dataset.toolTags}`;
-      const queryMatch = !query || haystack.includes(query);
-      const tagMatch = catalogue.tag === 'all' || card.dataset.toolTags.split(/\s+/).includes(catalogue.tag);
-      const categoryMatch = catalogue.category === 'all' || card.dataset.toolType === catalogue.category;
-      const show = queryMatch && tagMatch && categoryMatch;
+      const show = catalogue.category === 'all' || card.dataset.toolType === catalogue.category;
       card.hidden = !show;
       if (show) visible += 1;
     }
-
+    for (const button of categoryButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.category === catalogue.category));
+    }
     if (emptyState) emptyState.hidden = visible !== 0;
+  }
+
+  function bindCategoryFilters() {
+    for (const button of categoryButtons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.category;
+        // A second press on the active category restores the entire catalogue.
+        catalogue.category = catalogue.category === category ? 'all' : category;
+        applyFilters();
+      });
+      button.disabled = false;
+    }
+    applyFilters();
   }
 
   async function boot() {
@@ -632,10 +589,7 @@
       const tools = Array.isArray(data.tools) ? data.tools : [];
       if (!tools.length) throw new Error('No tools are defined.');
 
-      catalogue.tools = tools;
       void initialiseHeroPreview(tools.filter(t=>t.toolType==='generator'));
-      document.getElementById('tool-category-filter').addEventListener('change',event=>{catalogue.category=event.target.value;applyFilters();});
-      buildTagFilters(tools);
 
       const frag = document.createDocumentFragment();
       for (const tool of shuffledCatalogue(tools)) {
@@ -644,39 +598,12 @@
         frag.appendChild(card);
       }
       grid.replaceChildren(frag);
+      bindCategoryFilters();
 
       // Native anchor scrolling can run before this async grid exists.
       if (window.location.hash === '#tools') {
         requestAnimationFrame(() => focusCatalogueRow(false));
       }
-
-      searchToggle?.addEventListener('click', () => {
-        const open = searchToggle.getAttribute('aria-expanded') === 'true';
-        setSearchOpen(!open);
-      });
-
-      searchInput?.addEventListener('input', () => {
-        catalogue.query = searchInput.value;
-        applyFilters();
-      });
-
-      searchInput?.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        if (searchInput.value) {
-          searchInput.value = '';
-          catalogue.query = '';
-          applyFilters();
-        }
-        setSearchOpen(false);
-        searchToggle?.focus();
-      });
-
-      searchInput?.addEventListener('blur', () => {
-        if (searchInput.value) return;
-        window.setTimeout(() => {
-          if (!searchShell?.contains(document.activeElement)) setSearchOpen(false);
-        }, 80);
-      });
     } catch (error) {
       showError(`INDEX HTML catalogue could not start: ${error.message}`);
     }
