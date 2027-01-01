@@ -1,0 +1,11 @@
+{
+  "schema": "MC01_ATTRIBUTION_V1",
+  "repository_id": 1383674086,
+  "pull_request": 41,
+  "mandate_ref": "ATTR-009-R3-MC01-RETIREMENT",
+  "executor_role": "OWNER_DELEGATED",
+  "executors": ["Echo"],
+  "collaboration": "NONE_DECLARED",
+  "acceptance": "OWNER_AUTHENTICATED_MERGE",
+  "scope": "EXACT_PR_HEAD"
+}
