@@ -2,6 +2,11 @@
 
 Changes to the INDEX HTML site, Playground, public contract and tool collection. Versions here are **independent** from INDEX-HTML Bridge and from each individual tool's creative version.
 
+## Post-0.27.0 maintenance — 1 January 2027 (ATTR-009 r3; governance procedure only)
+
+- Retires the unenrolled `MC01 source attribution candidate` caller (`.github/workflows/mc01-attribution.yml`): candidate bootstrap with no source enrollment, no active receipt, credit or consumer, superseded for commit-identity verification by the hosted DES `attribution / authorized identity` gate.
+- Preserves historical `.des/MC01-NOTICE.md`, `.des/attribution/mandates/` declarations and `commits-frontier.json`; the separate release receipt template remains unchanged. No site, tool, benchmark, release, Pages configuration or rights are changed.
+
 ## [0.27.0] — Advanced FX Engine
 
 - Added four OpenMosh-derived FX: Ink Fade, Motion Mask, Datamosh and Tracking. Creative catalogue: 20 GEN / 42 FX; editorial v13 covers 424 controls.
