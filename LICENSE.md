@@ -1,6 +1,6 @@
 # INDEX HTML — Licensing
 
-Copyright © 2026 Matteo Belgiovine / BeerBelgio.
+Copyright © 2026–2027 Matteo Belgiovine / BeerBelgio.
 
 **INDEX HTML** is a source-available project by Matteo Belgiovine / BeerBelgio. It intentionally allows non-commercial reuse under the terms below; it is not presented as an open-source licence grant.
 
@@ -58,4 +58,4 @@ No affiliation with or endorsement by those third parties is implied.
 
 Unless otherwise stated in a tool-specific README or source file:
 
-**Copyright © 2026 Matteo Belgiovine / BeerBelgio.**
+**Copyright © 2026–2027 Matteo Belgiovine / BeerBelgio.**
